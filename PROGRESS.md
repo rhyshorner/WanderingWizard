@@ -24,9 +24,9 @@ Acceptance: recovery files exist; installed SDK/workloads and missing prerequisi
 | M4 Android integration | Build/package verified; device runtime blocked |
 | M5 Visual design | Implemented and captured; manual accessibility/device review open |
 | M6 Verification | 26 core + 3 UI tests passed; hardware/certification checks open |
-| M7 Distribution | ZIP/MSIX/APK/AAB built; final collection/audit completing |
-| M8 Documentation/portfolio | Implemented; final handover completing |
-| M9 Release audit | Open acceptance gates explicitly tracked |
+| M7 Distribution | ZIP/MSIX/APK/AAB built and final integrity/payload audits passed; installation/signing gates open |
+| M8 Documentation/portfolio | Completed, including owner handover |
+| M9 Release audit | Completed audit; release remains blocked by explicit acceptance gates |
 
 ## Work package M1/M2 — scaffolding and inference proof
 
@@ -64,4 +64,6 @@ Acceptance: both hosts compile; genuine inference, stop/new/error paths exercise
 
 Objective: complete accurate build/architecture/privacy/model/legal/store/portfolio documentation, audit concrete artifacts against the original brief, and leave a clean recoverable local history.
 
-Acceptance: all requirement areas mapped to evidence or explicit open gates; checksums match collected artifacts; README and owner handover link real files; no binaries/secrets committed; no unverified success claims; next work precise. Final Android licensing rebuild/audits are the last active tool work. Public release is blocked by model quality, hardware acceptance, AI developer-reporting policy and owner legal/signing/identity decisions.
+Acceptance: all requirement areas mapped to evidence or explicit open gates; checksums match collected artifacts; README and owner handover link real files; no binaries/secrets committed; no unverified success claims; next work precise.
+
+Final integrity: both Windows package payload/model/native/notices checks passed, both Android final native/model checks passed, final APK ZIP/API/permission checks passed, bundletool AAB validation passed, unsigned AAB signature absence/notice inventory confirmed, and both platforms' release checksums independently rehashed. Exact byte counts/SHA-256 in docs/ARTIFACTS.json. Locked full solution restore passed. Local source/verification milestone 2483aa1; final documentation/handover follows. Public release remains blocked by model quality, hardware acceptance, AI developer-reporting policy and owner legal/signing/identity decisions.

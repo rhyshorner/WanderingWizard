@@ -1,0 +1,28 @@
+﻿{
+    "applicationVersion":  "0.1.0",
+    "sourceMilestone":  "2483aa18e9a277846f06fe44418ceca32fa9a434",
+    "modelManifest":  "models/qwen15.json",
+    "status":  "engineering-preview",
+    "artifacts":  [
+                      {
+                          "path":  "artifacts/windows/WanderingWizard-0.1.0-win-x64-portable.zip",
+                          "bytes":  1060573522,
+                          "sha256":  "93bf2681447b446d5b23e82ec7983a0263963523616e84c220b1c74551ee436a"
+                      },
+                      {
+                          "path":  "artifacts/windows/WanderingWizard-0.1.0-win-x64-unsigned.msix",
+                          "bytes":  1053806704,
+                          "sha256":  "48511c12c8ed484ef6998a0c086696144de879308ab2f5b7436706eebd935801"
+                      },
+                      {
+                          "path":  "artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk",
+                          "bytes":  1037483085,
+                          "sha256":  "cf2af35dcee7fea615d75ba996d3991af1ffccd66bca94042a4635b0aed625d1"
+                      },
+                      {
+                          "path":  "artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab",
+                          "bytes":  1016188746,
+                          "sha256":  "29119a5316b515212f4631cb4e12db1a62b8d84713a77c73f7988eb0db7b1f74"
+                      }
+                  ]
+}

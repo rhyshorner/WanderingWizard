@@ -1,0 +1,66 @@
+<p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
+
+Your inbox has become a council. Your printer has chosen darkness. Your Monday has packed for Mordor.
+
+**The Wandering Wizard** is a small offline chatbot that connects everyday predicaments to Tolkien's Middle-earth through locally generated analogies. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry.
+
+**Status: engineering preview, not release ready.** Windows inference and shared UI automation work; Windows ZIP/MSIX and Android ARM64 APK/AAB packaging are implemented. Android has not run on a device. The evaluated small models repeatedly invent lore and produce weak comparisons, so the personality's quality target remains unmet. Nothing has been published or submitted to a store. See [current progress](PROGRESS.md), [verification](docs/VERIFICATION.md) and [owner handover](docs/OWNER_HANDOVER.md).
+
+<p align="center"><img src="docs/screenshots/desktop-welcome.png" width="720" alt="Compiled desktop welcome screen with forest green and antique gold styling" /></p>
+
+These are actual compiled Avalonia controls captured using Skia on the headless Windows test platform. [Compact layout](docs/screenshots/compact-welcome.png) and [real inference chat capture](docs/screenshots/desktop-chat.png) are also available. The compact view is not an Android device screenshot. [Capture provenance](docs/screenshots/README.md).
+
+### What works
+
+- Shared desktop and touch layout with original path-and-staff artwork.
+- Genuine CPU generation with streamed text, Stop, New and Copy reply.
+- Bounded recent conversation context; completed turns only.
+- Integrity checks, loading/error states, a simple About page and visible app/model versions.
+- Limited English urgent-situation guards that bypass the entertainment model.
+- Bundled model, no runtime downloads and no saved conversation files.
+
+The model is prompted, not custom-trained. It can be repetitive, irrelevant or wrong. For example, the retained evaluation sometimes compares too many unrelated situations to Frodo carrying the Ring, and sometimes invents events. Passing structural tests does not make those answers good. All [original prompts, outputs and rubric](docs/evaluation/RUBRIC.md) are available for inspection.
+
+### Try the preview
+
+Local artifacts are under `artifacts/`; this repository has no public release/download URL.
+
+Windows: verify SHA256SUMS.txt, extract the entire portable ZIP and run `WanderingWizard.exe`. The self-contained build includes .NET, CPU native libraries, app-local Visual C++ runtime files and the verified model. Keep the extracted files together. Delete that directory to uninstall. The unsigned MSIX is for owner testing; see [Windows instructions](docs/store/MICROSOFT_STORE.md) before installation.
+
+Android: use the test-signed ARM64 APK on Android 12/API 31 or newer. Target SDK is API 36. Installation and runtime testing are still pending. The unsigned AAB uses an install-time model pack and requires owner signing/testing before any submission. Uninstall through Android Settings. See [Android instructions](docs/store/GOOGLE_PLAY.md).
+
+The selected model is approximately 986 MB before packaging. Android additionally copies it into private storage for mmap inference. No validated minimum RAM specification exists. Tests used an Intel Core 5 210H with about 31.6 GiB installed RAM; 8 GB/4 GB Windows and mobile performance remain untested. The final 60-case Windows evaluation measured roughly **1.94 seconds median per generated reply** and **1.11 GiB peak process working set**, using four CPU threads. These are observations on the development machine, not device guarantees or decode-only benchmarks. See [model evaluation](MODEL_CARD.md).
+
+### Build and test
+
+```powershell
+./scripts/Get-Models.ps1
+dotnet restore WanderingWizard.slnx --locked-mode
+dotnet test tests/WanderingWizard.Tests -c Release
+dotnet test tests/WanderingWizard.UiTests -c Release
+dotnet run --project src/WanderingWizard.Desktop -c Release
+```
+
+.NET SDK 10.0.400 is pinned. Android additionally requires the Android workload, SDK API 36, NDK r28c, JDK 21, CMake and Ninja. [Full build, genuine inference evaluation and packaging commands](docs/BUILD.md) include prerequisites and paths. CI is prepared and deliberately never publishes releases or submits to stores; remote CI execution has not occurred.
+
+### Inside the wizard
+
+```mermaid
+flowchart LR
+    Windows[Windows x64] --> UI[Shared Avalonia UI]
+    Android[Android ARM64] --> UI
+    UI --> Core[Bounded conversation and safety guard]
+    Core --> Binding[LLamaSharp 0.30.0]
+    Binding --> Engine[llama.cpp CPU]
+    Engine --> Model[Local verified GGUF]
+```
+
+The [architecture notes](docs/architecture/ARCHITECTURE.md) explain cancellation, native ownership, context bounds and Android lifecycle handling. Models are acquired reproducibly at immutable revisions and excluded from Git. Preview model: Qwen2.5-1.5B-Instruct, bartowski Q4_K_M, Apache-2.0. Five candidates were investigated with real inference; three received full 60-case evaluation. [Model card](MODEL_CARD.md).
+
+### Privacy, limitations and the experiment
+
+Prompts/replies stay in memory on the device. Android backgrounding cancels generation and releases conversation context. Copy uses the system clipboard; OS clipboard history/sync is outside this app's control. [Privacy policy](PRIVACY.md), [safety limitations](docs/SAFETY.md), [security](SECURITY.md).
+
+This repository was produced from a single detailed human specification as an autonomous engineering experiment. Its useful result includes evidence of what failed: a working inference pipeline and attractive UI did not automatically yield an entertaining small model. The [case study — One Prompt, Two Platforms](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) separates AI implementation, automated checks, owner input and unverified work.
+
+Original code/artwork: [MIT](LICENSE). Models, fonts, runtimes and dependencies retain their [separate licences](THIRD_PARTY_NOTICES.md). The working name and Tolkien references require [owner/IP review](docs/LEGAL_CONSIDERATIONS.md). Unofficial and unaffiliated; not endorsed by the Tolkien Estate, publishers or film rights holders.
