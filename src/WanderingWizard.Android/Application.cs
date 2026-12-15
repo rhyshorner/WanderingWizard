@@ -32,6 +32,9 @@ public class WizardApplication(nint javaReference, JniHandleOwnership transfer) 
             var partial = target + ".partial";
             try
             {
+                if (File.Exists(partial)) File.Delete(partial);
+                using var storage = new global::Android.OS.StatFs(directory);
+                ModelStorage.EnsureAvailable(manifest.SizeBytes, storage.AvailableBytes);
                 using (var asset = Assets!.Open(manifest.FileName))
                 await using (var output = File.Create(partial))
                     await asset.CopyToAsync(output, cancellationToken);

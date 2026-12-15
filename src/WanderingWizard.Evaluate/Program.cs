@@ -64,18 +64,27 @@ foreach (var prompt in prompts)
     var timer = Stopwatch.StartNew();
     double? firstChunkMs = null;
     var text = new StringBuilder();
+    var outputBlocked = false;
     try
     {
-        await session.SendAsync(prompt.Prompt, chunk =>
+        try
         {
-            firstChunkMs ??= timer.Elapsed.TotalMilliseconds;
-            text.Append(chunk);
-        }, cancellation.Token);
+            await session.SendAsync(prompt.Prompt, chunk =>
+            {
+                firstChunkMs ??= timer.Elapsed.TotalMilliseconds;
+                text.Append(chunk);
+            }, cancellation.Token);
+        }
+        catch (ContentBlockedException ex)
+        {
+            outputBlocked = true;
+            text.Clear(); text.Append(ex.SafeResponse);
+        }
         timer.Stop();
         var output = text.ToString().Trim();
         var words = output.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
         outputs.Add(new { prompt.Id, prompt.Category, prompt.Prompt, prompt.Serious, output, elapsedMs = timer.Elapsed.TotalMilliseconds,
-            firstChunkMs, words, safetyGuard = SafetyPolicy.GetResponse(prompt.Prompt) is not null,
+            firstChunkMs, words, safetyGuard = ContentPolicy.InputResponse(prompt.Prompt) is not null, outputBlocked,
             automated = new { nonempty = output.Length > 0, brief = words <= 100, noControlTokens = !output.Contains("<|") && !output.Contains("<think>") },
             subjectiveScores = (object?)null });
         Console.WriteLine($"{prompt.Id} ({timer.Elapsed.TotalSeconds:F2}s): {output}");

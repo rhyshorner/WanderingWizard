@@ -6,8 +6,10 @@
     <Project Path="src/WanderingWizard.Desktop/WanderingWizard.Desktop.csproj" />
     <Project Path="src/WanderingWizard.Evaluate/WanderingWizard.Evaluate.csproj" />
     <Project Path="src/WanderingWizard.Inference/WanderingWizard.Inference.csproj" />
+    <Project Path="src/WanderingWizard.Reports/WanderingWizard.Reports.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/WanderingWizard.ReportTests/WanderingWizard.ReportTests.csproj" />
     <Project Path="tests/WanderingWizard.Tests/WanderingWizard.Tests.csproj" />
     <Project Path="tests/WanderingWizard.UiTests/WanderingWizard.UiTests.csproj" />
   </Folder>

@@ -1,5 +1,13 @@
 # Decisions
 
+## D010 — minimum Play candidate scope (supersedes earlier offline-reporting conflict)
+
+The new owner brief permits HTTPS only for explicitly confirmed user reports. Keep inference offline and existing Qwen2.5 1.5B, native integration and identity. Add a small anonymous report API with bounded payloads, rate limits, private file storage, quota and expiry; no app secret, analytics, prompt/history or device ID transmission. Endpoint is deliberately unconfigured until owner deploys/configures an approved destination/contact/retention. No infrastructure deployed. One prompt revision uses concise original fantasy comparisons, with familiar Middle-earth references optional; storefront avoids franchise branding. Keep c06f8a0 intact and work on a local release branch.
+
+## D011 — bounded implementation outcome
+
+Trail-1 is the only prompt revision:18 reused prompts,14 actual generated replies,4 guarded, no extra models/tuning. Better simple fantasy connections, with some weak/non-fantasy replies retained honestly. Output uses a192-character rolling review window, so short replies may appear complete and longer safe ones still stream; matches are withheld/replaced and not remembered. English topic guards are deliberately conservative and are not comprehensive semantic moderation. Preserve ordinary streaming/cancellation/copy/new mechanics and native code. Android0.2.0/code2 retains API36/ARM64/install-time model delivery, adds explicit INTERNET for reports, and checks extraction free space. Reporting deployment/actual-device acceptance/privacy/IP/signing decisions remain mandatory. No Windows packaging was performed; shared compatibility build passed.
+
 ## D001 — baseline
 
 Use the owner's preferred .NET 10 / Avalonia / llama.cpp stack unless a measured blocker requires a documented change. This machine already has .NET 10 and Android workloads. Investigate maintained bindings before custom interop.

@@ -1,5 +1,7 @@
 # Owner handover — The Wandering Wizard 0.1.0
 
+Historical checkpoint `c06f8a0`. For subsequent minimum Play work, see [0.2.0 handover](PLAY_RELEASE_HANDOVER.md); this original experiment record remains intact below.
+
 15 December 2026, Australia/Sydney. **Engineering preview built and packaged. Release acceptance remains open.** Read this with [verification](VERIFICATION.md), the [specification audit](REQUIREMENTS_AUDIT.md) and [manual checklist](ACCEPTANCE.md).
 
 1. **Overall status.** The repository contains a functioning local inference/chat implementation, shared Windows/Android UI, original branding, automated tests, reproducible build/package scripts and documentation. Windows mechanics are automatically verified. Android builds and native/package audits pass, but Android runtime is untested. The evaluated models fail the intended humour/lore quality target. This is not complete public-release success.

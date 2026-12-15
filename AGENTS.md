@@ -2,6 +2,8 @@
 
 Read SPECIFICATION.md, PROGRESS.md, RESUME.md, DECISIONS.md and git status before continuing. The complete owner brief is preserved verbatim in SPECIFICATION.md.
 
+Current scope is superseded by docs/PLAY_RELEASE_BRIEF.md: minimum Google Play candidate, existing model/stack/assets, one bounded prompt improvement, targeted safeguards and explicit voluntary HTTPS reporting only. No further models, tuning, optional features or Windows-specific work. Preserve c06f8a0. Do not push, deploy, incur costs or submit to stores; completed work is committed locally. Owner endpoint/contact/retention/signing/device configuration remains an explicit release gate.
+
 Build The Wandering Wizard: C#/.NET 10, shared Avalonia Windows x64 and Android ARM64 application, genuine offline llama.cpp inference, short original Middle-earth analogies. MIT original source; model/dependency licences remain separate. Provisional name; unofficial and unaffiliated.
 
 Priorities: real inference, reliable lifecycle/cancellation, simple UI, both platforms, reproducible packaging, maintainability, visual quality and accurate documentation. Never substitute canned answers for inference or invent tests, benchmarks, screenshots or Android runtime acceptance. Deterministic safety responses are permitted and must be clearly documented as safeguards.

@@ -1,5 +1,7 @@
 # Model card — preview selection
 
+0.2.0 retains this exact model/quantisation/hash. Its one bounded prompt revision and representative comparison are in [PLAY_COMPARISON.md](docs/evaluation/PLAY_COMPARISON.md); the earlier shire-3/full-dataset measurements below document c06f8a0. No new model or fine-tuning was used for the Play candidate.
+
 The application is a **prompted pretrained model**, not a newly trained model. No fine-tuning, retrieval, network tools or vision inputs are implemented. Public release quality acceptance has not passed.
 
 Selected preview artifact: **Qwen2.5-1.5B-Instruct**, Q4_K_M, quantised by bartowski. Original: [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct). [Quantised source and licence declaration](https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/tree/9eadc66189c7641e1ddd226b8267a9119b2ce2d4). Filename Qwen2.5-1.5B-Instruct-Q4_K_M.gguf, **986,048,768 bytes**, SHA-256 `1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370`. Base licence Apache-2.0; full text/copyright retained under docs/licenses. Upstream base attribution Alibaba Cloud / Qwen; modified quantised representation attributed to bartowski. This project bundles the weights unmodified.

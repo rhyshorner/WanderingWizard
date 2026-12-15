@@ -8,7 +8,7 @@ public sealed record ChatMessage(string Role, string Content);
 
 public static partial class Personality
 {
-    public const string Version = "shire-3";
+    public const string Version = "trail-1";
     public static string SystemPrompt { get; } = Read();
     private static string Read()
     {
@@ -31,7 +31,7 @@ public static partial class Personality
             if (message.Role is not ("user" or "assistant")) throw new ArgumentException("Invalid conversation role.");
             text.Append("<|im_start|>").Append(message.Role).Append('\n')
                 .Append(message.Role == "user"
-                    ? $"Give a funny two-sentence comparison between this everyday situation and a familiar event or character in The Lord of the Rings. Situation: {Clean(message.Content)}\nWrite only the analogy."
+                    ? $"Everyday predicament: {Clean(message.Content)}\nReply with one playful fantasy comparison, in at most two sentences."
                     : Clean(message.Content)).Append("<|im_end|>\n");
         }
         text.Append("<|im_start|>assistant\n");
@@ -64,7 +64,7 @@ public sealed class ConversationSession(ITextGenerator generator)
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var safety = SafetyPolicy.GetResponse(input);
+            var safety = ContentPolicy.InputResponse(input);
             if (safety is not null)
             {
                 // Do not feed crisis text back to the entertainment model on later turns.
@@ -74,14 +74,25 @@ public sealed class ConversationSession(ITextGenerator generator)
             }
             var pending = _history.Append(new ChatMessage("user", input)).ToArray();
             var reply = new StringBuilder();
+            var emitted = 0;
+            const int lookbehind = 192;
             await foreach (var chunk in generator.GenerateAsync(pending, cancellationToken).ConfigureAwait(false))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 reply.Append(chunk);
-                onChunk(chunk);
+                var current = reply.ToString();
+                var blocked = ContentPolicy.OutputResponse(current);
+                if (blocked is not null) throw new ContentBlockedException(blocked);
+                if (current.Length > ContentReport.MaxResponseLength) throw new ContentBlockedException(ContentPolicy.Refusal);
+                // Inspect split words/phrases before releasing text; retain a rolling suffix.
+                var release = current.Length - lookbehind;
+                while (release > emitted && !char.IsWhiteSpace(current[release - 1])) release--;
+                if (release > emitted) { onChunk(current[emitted..release]); emitted = release; }
             }
             cancellationToken.ThrowIfCancellationRequested();
             if (string.IsNullOrWhiteSpace(reply.ToString())) throw new InvalidOperationException("The wizard returned an empty reply. Please try again.");
+            onChunk(reply.ToString()[emitted..]);
+            cancellationToken.ThrowIfCancellationRequested();
             _history.Add(new("user", input));
             _history.Add(new("assistant", reply.ToString().Trim()));
             while (_history.Count > 6 || _history.Sum(x => x.Content.Length) > MaxHistoryCharacters)

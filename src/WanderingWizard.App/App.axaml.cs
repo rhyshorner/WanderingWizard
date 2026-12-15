@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using WanderingWizard.Core;
+using System.Text.Json;
 
 namespace WanderingWizard.App;
 
@@ -10,6 +11,18 @@ public record ModelLocation(string Path, ModelManifest Manifest);
 
 public partial class App : Application
 {
+    private static IReportSender? _reporting;
+    public static IReportSender Reporting
+    {
+        get
+        {
+            if (_reporting is not null) return _reporting;
+            using var stream = Avalonia.Platform.AssetLoader.Open(new Uri("avares://WanderingWizard.App/Assets/reporting.json"));
+            var settings = JsonSerializer.Deserialize<ReportingSettings>(stream, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+            return _reporting = new HttpReportSender(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }), settings);
+        }
+        set => _reporting = value;
+    }
     public static Func<CancellationToken, Task<ModelLocation>> ResolveModelAsync { get; set; } = _ =>
     {
         var directory = Path.Combine(AppContext.BaseDirectory, "models");

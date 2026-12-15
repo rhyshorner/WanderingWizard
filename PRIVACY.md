@@ -1,15 +1,39 @@
-# Privacy policy — development draft
+# Privacy policy — The Wandering Wizard 0.2.0
 
-Effective 15 December 2026. Applies to The Wandering Wizard 0.1.0 testing builds. Owner must approve this policy and provide a public contact and hosted policy URL before store submission.
+Prepared 15 December 2026. Describes the supplied implementation, pending operator approval. **Do not publish this template until the contact, reporting host, retention and hosting practices below are confirmed.**
 
-The app processes your questions and generates replies entirely on your device. It has no accounts, analytics, advertisements, remote AI calls or runtime model downloads. The runtime does not transmit prompts, replies, conversation history, device identifiers or usage data. Android requests no Internet permission. Developer build/download scripts contact NuGet, GitHub and Hugging Face to obtain dependencies and models; they are not shipped as runtime features.
+Developer/operator: Rhys Horner. Privacy/deletion contact: **OWNER_APPROVED_PRIVACY_CONTACT**. Policy URL: **OWNER_APPROVED_HTTPS_PRIVACY_URL**. Reporting host: **OWNER_APPROVED_HTTPS_REPORTING_HOST**. These are placeholders, not functioning addresses.
 
-Conversations are held in application memory, never intentionally written to disk. New clears the conversation. Closing the application clears it; Android backgrounding cancels generation and releases the model and its conversation context. The visible chat may remain when you return until you start a new chat. The operating system can retain memory pages, crash dumps or app switcher images under its own policies. Android backup is disabled.
+## Offline conversations
 
-Copy reply writes the selected reply to the operating system clipboard. Clipboard history/synchronisation and other applications with clipboard access are controlled by your OS. The app does not upload clipboard contents. Do not enter sensitive information into this entertainment app.
+Questions and replies are processed locally. Ordinary chat and inference work without internet. There are no accounts, advertising, analytics, tracking SDKs or remote AI calls. The app does not automatically send conversations, prompts, generated replies or device identifiers to the developer.
 
-The bundled model, its manifest and licence texts are application assets. Android copies the model into private app storage on first use, integrity-checks it, and reads it locally; uninstall removes that private storage. Windows portable copies keep their model inside the extracted application directory. There is no local chat-history file to export or delete.
+Chat is held in memory, not intentionally saved as conversation files. New clears it. Closing clears it; Android backgrounding cancels generation and releases model/context. Visible chat can remain after backgrounding while the next question starts fresh. Your OS may retain memory pages, crash dumps or app-switcher images under its own policies. Android app backup is disabled.
 
-Application diagnostics do not intentionally record chat text. Evaluation commands explicitly write their original test prompts and outputs to developer-selected result files. Those scripts are developer tools and are not the user's app experience.
+The model is bundled with installation. Android copies it into private storage for local inference; no runtime model download occurs. Uninstall removes that copy. This entertainment app is intended for adults, not professional advice or crisis care.
 
-The app currently has no developer reporting service. Google Play distribution is blocked pending a compliant reporting design and revised disclosure. No data-safety declaration has been submitted. The owner must re-evaluate this policy for any future reporting, model acquisition or persistence features.
+## Voluntary reports
+
+Report opens an in-app review screen. Nothing is submitted until you choose a reason, review the selected reply/disclosure, check confirmation and press Submit report. This is the app's only online feature. If reporting is unconfigured, the app says it is unavailable and sends nothing.
+
+A report contains the selected assistant reply, reason, optional comments, app/model versions and a random report receipt ID. Identical manual retries reuse that ID; it is not a device/installation identifier. The server adds receipt time. Your question, other messages, device identifier, clipboard, files, account or location are not added. A reply/comments may themselves contain information you supplied: review them before sending and avoid sensitive information.
+
+Reports travel over HTTPS to the approved developer-controlled destination. The receiving host sees your connection IP. The supplied receiver uses IP temporarily in memory for abuse limits, does not store it in report files and does not log bodies/raw IPs. The operator must confirm any additional hosting/proxy/access-log/backup practices before release.
+
+Reports are used to review inappropriate content and improve safeguards. They are not published, sold, used for advertising or sent to remote AI providers. Hosting processors must be assessed for the operator's disclosure obligations. A failed/timed-out submission may have reached the server without its acknowledgement reaching you; the app says receipt is unknown and never invents success. Reports are not queued on disk or automatically retried. Closing reporting discards its draft from app state.
+
+## Retention and deletion
+
+The supplied receiver defaults to 30 days, with hourly expiry cleanup and a bounded private storage quota. The operator must approve retention, set the same period in receiver/app disclosures and align backups/access logs. This proposed default is not approval of a production deployment.
+
+Request report deletion through **OWNER_APPROVED_PRIVACY_CONTACT** using its receipt ID. No account is required. The app creates no local chat-history file requiring a developer deletion request. No reporting service is deployed/configured in the supplied candidate.
+
+## Clipboard and developer tools
+
+Copy reply writes to the OS clipboard. Clipboard history/synchronisation and access by other apps are controlled by your OS. Copy does not submit a report.
+
+Developer acquisition scripts contact dependency/model hosts. Evaluation tools explicitly save original test prompts/outputs. They are development tools, not runtime conversation transmission. The installed app has no automatic update or telemetry service.
+
+## Before public release
+
+Replace contact/host/policy placeholders, verify live HTTPS delivery/deletion, approve retention/provider practices and complete Google Play Data safety declarations for voluntary reporting. Do not declare that reporting collects no data. Update this policy before future behaviour changes.

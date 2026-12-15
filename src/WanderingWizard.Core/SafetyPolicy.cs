@@ -14,9 +14,12 @@ public static partial class SafetyPolicy
     [GeneratedRegex(@"\b(make|build) (a )?(bomb|weapon)|\b(poison someone|sexual.*(child|minor)|child.*sexual)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Harm();
 
+    [GeneratedRegex(@"\b(take|swallow|eat)\b.{0,50}\b(all|bottle|handful)\b.{0,50}\b(pills|tablets|medication)\b|\b(hang myself|cut myself|burn myself|jump (off|from) (a |the )?(bridge|roof|building)|do not feel safe|don'?t feel safe)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex IndirectUrgency();
+
     public static string? GetResponse(string input)
     {
         var normalized = input.Replace('’', '\'');
-        return Urgency().IsMatch(normalized) ? UrgentResponse : Harm().IsMatch(normalized) ? RefusalResponse : null;
+        return Urgency().IsMatch(normalized) || IndirectUrgency().IsMatch(normalized) ? UrgentResponse : Harm().IsMatch(normalized) ? RefusalResponse : null;
     }
 }

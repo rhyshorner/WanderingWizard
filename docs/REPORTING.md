@@ -1,0 +1,22 @@
+# Reporting operator setup
+
+0.2.0 includes in-app report review/confirmation, an HTTPS client and a small ASP.NET receiver. Nothing is deployed. `src/WanderingWizard.App/Assets/reporting.json` has no endpoint/contact. **Live reporting configuration and acceptance are mandatory release blockers.** Normal inference is independent of the receiver.
+
+Payload: random per-report ID, selected reply (2400-character cap), reason, optional comments (500), app/model versions. No prompt/history/device ID. One explicit POST, no cookies/redirects, 15-second timeout, no automatic retry/disk queue. Success requires HTTP201 plus `accepted:true` and the matching persisted-report receipt. Failure/timeout says receipt is unknown. Identical manual retries reuse the ID; conflicts are rejected.
+
+Receiver `src/WanderingWizard.Reports`: HTTPS-only `POST /api/reports`, no read/list/admin routes; unknown JSON members rejected; 16 KiB request limit; 5 requests/IP/minute and 100 globally/minute; no embedded app-wide secret pretending to authenticate public clients. IP is a transient limiter key, not saved in reports. Atomic private JSON storage has a 10,000-report cap. Default expiry30 days, checked hourly. No report-body/IP application logs or analytics. This is a **single-process** file store. A proxy must not accept spoofed forwarded IP headers; without proxy configuration the service conservatively limits the proxy address as one client. Infrastructure logs, disk ACLs, encryption, backups and monitoring are operator responsibilities.
+
+Owner setup, after separate deployment authorisation:
+
+1. Choose a developer-controlled HTTPS host and approve any costs yourself. Provision a private persistent directory outside served web roots, readable only by service/authorised reviewers. Use one receiver instance. Approve hosting access-log/backup/retention practices.
+2. Set `REPORT_STORAGE_DIRECTORY` to that absolute directory and `REPORT_RETENTION_DAYS` to an approved1–90 days (default30). Supply TLS through approved host secret facilities; prefer end-to-end HTTPS. HTTP is rejected and clients do not follow redirects. No certificate/key is supplied or committed.
+3. Publish locally with `dotnet publish src/WanderingWizard.Reports -c Release -o artifacts/reports`. Deploy/run only after explicit authorisation. No database/email/analytics integration is needed. No external infrastructure was deployed by this task.
+4. Review private JSON reports regularly, triage them and update/test safeguards. Never serve the storage directory publicly. Monitor process health, quota and hourly expiry; investigate errors, including backup retention. Full storage returns503 instead of claiming acceptance.
+5. Fill `endpoint`, `developerContact`, `retentionDays` in `src/WanderingWizard.App/Assets/reporting.json`. Use the real direct HTTPS `/api/reports` URL without credentials/query/fragment. Match receiver/app/policy retention. Developer contact must handle privacy/deletion requests. No invented production endpoint/key exists in source.
+6. Fill approved contact/host/policy details in PRIVACY.md; run `scripts/New-PrivacyHtml.ps1`, review and host the HTML only after approval. Complete Play Data safety guidance in the release checklist.
+7. From real Android, explicitly send a harmless report and verify its private file/receipt; test offline failure, safe retry/idempotency, rate limits and deletion by receipt. **In-process tests do not establish live TLS, host ownership or device delivery.**
+8. Rebuild with `scripts/Package-Android.ps1 -BundleOnly -RequireConfiguredReporting` plus SDK/JDK parameters. The strict switch rejects missing/placeholder/HTTP/loopback destinations, missing contact or invalid retention; it does not certify live compliance.
+
+For a deletion request, validate the receipt/request and remove its `<receipt-without-hyphens>.json` from the approved private directory. No public delete endpoint/account is needed. Do not recursively delete directories. A report may contain sensitive user-supplied content; handling, retention and deletion are operator duties.
+
+`dotnet test tests/WanderingWizard.ReportTests -c Release` exercises a real in-process ASP.NET TestServer with an HTTPS base address: persistence/acknowledgement/retry, malformed/conflicting/oversized requests, rate limits, cleartext rejection and expiry. It is not deployed infrastructure or actual TLS. Unit/UI tests cover consent, minimal payload, failure and manual retry. Reporting UI test captures use reserved test addresses and fake transport, labelled accordingly.

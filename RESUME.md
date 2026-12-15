@@ -1,5 +1,7 @@
 # Resume
 
+Current authorised scope: docs/PLAY_RELEASE_BRIEF.md, local branch play-release-candidate, original c06f8a0 preserved/tagged. Read docs/PLAY_RELEASE_HANDOVER.md and docs/REPORTING.md first. Keep the existing Qwen2.5 model and engine; the single prompt improvement is complete (trail-1,18 retained cases). Do not optimise further or add models/features/Windows work. Report UI/client/receiver, guards, privacy policy and Android0.2/code2 are implemented. Endpoint/contact/policyURL remain deliberately null pending owner deployment/approval; no external deployment, push or store submission authorised. Existing0.1 recovery context below is historical.
+
 1. Read AGENTS.md, SPECIFICATION.md, PROGRESS.md, DECISIONS.md and EXPERIMENT_LOG.md.
 2. Inspect `git status --short`, `git log -5 --oneline`, existing source and artifacts before repeating work.
 3. The project is an engineering preview with complete chat mechanics, real Windows inference, shared UI, native Android build, portable ZIP/MSIX/test APK/unsigned AAB. Read docs/OWNER_HANDOVER.md, docs/VERIFICATION.md and docs/REQUIREMENTS_AUDIT.md. Do not restart scaffolding. Tests: 26 core + 4 UI passed. Real native lifecycle checks passed.

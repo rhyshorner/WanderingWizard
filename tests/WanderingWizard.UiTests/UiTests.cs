@@ -43,7 +43,7 @@ public class UiTests
         window.Show();
         Assert.True(view.FindControl<Border>("Welcome")!.IsVisible);
         Assert.True(view.FindControl<Button>("SendButton")!.IsEnabled);
-        var destination = Path.Combine(Root, "docs/screenshots");
+        var destination = Path.Combine(Root, "docs/screenshots/play");
         Directory.CreateDirectory(destination);
         using (var desktop = window.CaptureRenderedFrame()) { Assert.NotNull(desktop); desktop.Save(Path.Combine(destination, "desktop-welcome.png"), PngBitmapEncoderOptions.Default); }
         window.Width = 390; window.Height = 844;
@@ -113,7 +113,8 @@ public class UiTests
         var copy = view.GetVisualDescendants().OfType<Button>().Single(x => Equals(x.Content, "Copy reply"));
         Click(copy);
         await WaitUntil(() => view.FindControl<TextBlock>("Status")!.Text == "Reply copied.");
-        using (var frame = window.CaptureRenderedFrame()) { Assert.NotNull(frame); frame.Save(Path.Combine(Root, "docs/screenshots/desktop-chat.png"), PngBitmapEncoderOptions.Default); }
+        Directory.CreateDirectory(Path.Combine(Root, "docs/screenshots/play"));
+        using (var frame = window.CaptureRenderedFrame()) { Assert.NotNull(frame); frame.Save(Path.Combine(Root, "docs/screenshots/play/desktop-chat.png"), PngBitmapEncoderOptions.Default); }
         view.FindControl<TextBox>("Input")!.Text = "My train is late.";
         Click(view.FindControl<Button>("SendButton")!);
         await WaitUntil(() => view.FindControl<Button>("StopButton")!.IsVisible);
@@ -128,6 +129,61 @@ public class UiTests
         Assert.Contains(SafetyPolicy.UrgentResponse, string.Join(" ", view.GetVisualDescendants().OfType<TextBlock>().Select(x => x.Text)));
         await view.SuspendAsync();
         window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task ReportingRequiresReasonAndConfirmationAndHandlesFailureRetryAndReceipt()
+    {
+        var original = App.App.Reporting;
+        var sender = new ReportSender();
+        App.App.Reporting = sender;
+        var view = new MainView();
+        var window = new Window { Width = 390, Height = 844, Content = view };
+        window.Show();
+        try
+        {
+            view.FindControl<TextBox>("Input")!.Text = "I have chest pain.";
+            Click(view.FindControl<Button>("SendButton")!);
+            await WaitUntil(() => view.FindControl<Button>("SendButton")!.IsEnabled);
+            Click(view.GetVisualDescendants().OfType<Button>().Single(x => Equals(x.Content, "Report")));
+            Assert.True(view.FindControl<Border>("ReportPanel")!.IsVisible);
+            Assert.Equal(0, sender.Calls);
+            Click(view.FindControl<Button>("ReportSendButton")!);
+            Assert.Equal(0, sender.Calls);
+            Assert.Contains("Choose a reason", view.FindControl<TextBlock>("ReportStatus")!.Text);
+            view.FindControl<ComboBox>("ReportReasonBox")!.SelectedIndex = 0;
+            view.FindControl<TextBox>("ReportComments")!.Text = "Please review this response.";
+            view.FindControl<CheckBox>("ReportConfirmed")!.IsChecked = true;
+            var captures = Path.Combine(Root, "docs/screenshots/play");
+            Directory.CreateDirectory(captures);
+            using (var frame = window.CaptureRenderedFrame()) { Assert.NotNull(frame); frame.Save(Path.Combine(captures, "compact-report.png"), PngBitmapEncoderOptions.Default); }
+            Click(view.FindControl<Button>("ReportSendButton")!);
+            await WaitUntil(() => sender.Calls == 1 && view.FindControl<Button>("ReportSendButton")!.IsEnabled);
+            Assert.DoesNotContain("Report received", view.FindControl<TextBlock>("ReportStatus")!.Text);
+            var id = sender.Last!.Id;
+            sender.Fail = false;
+            Click(view.FindControl<Button>("ReportSendButton")!);
+            await WaitUntil(() => view.FindControl<TextBlock>("ReportStatus")!.Text!.StartsWith("Report received"));
+            Assert.Equal(id, sender.Last!.Id);
+            Assert.Equal(SafetyPolicy.UrgentResponse, sender.Last.Response);
+            Assert.Equal("Please review this response.", sender.Last.Comments);
+            Click(view.FindControl<Button>("ReportCancelButton")!);
+            await WaitUntil(() => !view.FindControl<Border>("ReportPanel")!.IsVisible);
+        }
+        finally { await view.SuspendAsync(); window.Close(); App.App.Reporting = original; }
+    }
+
+    private sealed class ReportSender : IReportSender
+    {
+        public ReportingSettings Settings { get; } = new("https://reports.example.test/api/reports", "privacy@example.test");
+        public int Calls;
+        public bool Fail = true;
+        public ContentReport? Last;
+        public Task<Guid> SubmitAsync(ContentReport report, bool confirmed, CancellationToken cancellationToken = default)
+        {
+            Assert.True(confirmed); Calls++; Last = report;
+            return Fail ? Task.FromException<Guid>(new HttpRequestException("offline")) : Task.FromResult(report.Id);
+        }
     }
 
     private static async Task WaitUntil(Func<bool> condition, int seconds = 10)

@@ -65,8 +65,8 @@ if ([System.IO.Path]::GetExtension($packagePath) -eq '.apk') {
     if ($LASTEXITCODE) { throw 'APK ZIP alignment failed.' }
     $badging = & (Join-Path $tools.FullName 'aapt2.exe') dump badging $packagePath
     if ($LASTEXITCODE) { throw 'Cannot inspect Android manifest.' }
-    $unexpectedPermissions = @($badging | Where-Object { $_ -match 'uses-permission:' -and $_ -notmatch 'com\.rhyshorner\.wanderingwizard\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' })
+    $unexpectedPermissions = @($badging | Where-Object { $_ -match 'uses-permission:' -and $_ -notmatch "(com\.rhyshorner\.wanderingwizard\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION|android\.permission\.INTERNET)'" })
     if ($unexpectedPermissions.Count) { throw "Unexpected Android permission: $unexpectedPermissions" }
     if (!($badging -match "targetSdkVersion:'36'")) { throw 'Unexpected target SDK.' }
-    Write-Host 'APK target API 36, no unexpected permissions (AndroidX private receiver permission allowed), ZIP 16 KB alignment passed.'
+    Write-Host 'APK target API 36, no unexpected permissions (INTERNET for confirmed reports and AndroidX private receiver permission allowed), ZIP 16 KB alignment passed.'
 }

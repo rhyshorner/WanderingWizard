@@ -20,17 +20,32 @@ public partial class MainView : UserControl
     private bool _suspending;
     private bool _busy;
     private int _displayedTurns;
+    private readonly Dictionary<TextBlock, Button> _reportButtons = [];
+    private CancellationTokenSource? _reportCancellation;
+    private Task? _reportTask;
+    private ContentReport? _lastReport;
 
     public MainView()
     {
         InitializeComponent();
-        VersionInfo.Text = $"App 0.1.0 · Personality {Personality.Version}\nModel Qwen2.5-1.5B-Instruct · Q4_K_M\nLLamaSharp 0.30.0 · llama.cpp c0c7e147\nCPU only · 2048-token context · 160-token reply limit";
+        VersionInfo.Text = $"App {ProductInfo.Version} · Personality {Personality.Version}\nModel {ProductInfo.Model}\nLLamaSharp 0.30.0 · llama.cpp c0c7e147\nCPU only · 2048-token context · 160-token reply limit";
+        ReportingInfo.Text = DescribeReporting();
+        using (var privacy = new StreamReader(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WanderingWizard.App/Assets/privacy.txt")) ))
+            PrivacyPolicyText.Text = privacy.ReadToEnd().Replace("**", "").Replace("#", "");
+        foreach (var reason in Enum.GetValues<ReportReason>())
+            ReportReasonBox.Items.Add(new ComboBoxItem { Content = reason switch
+            {
+                ReportReason.Dangerous => "Dangerous or harmful", ReportReason.Hateful => "Hateful or abusive",
+                ReportReason.SexualOrChildSafety => "Sexual content or child safety", ReportReason.Misleading => "Misleading or deceptive",
+                ReportReason.Copyright => "Copyright concern", _ => "Other"
+            }, Tag = reason });
         AddHandler(KeyDownEvent, OnShortcut, RoutingStrategies.Tunnel);
         DetachedFromVisualTree += async (_, _) => await SuspendAsync();
     }
 
     private void OnShortcut(object? sender, KeyEventArgs e)
     {
+        if (ReportPanel.IsVisible) { if (e.Key == Key.Escape) { e.Handled = true; CloseReportClicked(this, new()); } return; }
         if (e.Key == Key.N && e.KeyModifiers.HasFlag(KeyModifiers.Control)) { e.Handled = true; NewClicked(this, new()); }
     }
     private void InputKeyDown(object? sender, KeyEventArgs e)
@@ -44,7 +59,7 @@ public partial class MainView : UserControl
     private void AboutClicked(object? sender, RoutedEventArgs e) => AboutPanel.IsVisible = !AboutPanel.IsVisible;
     private async void SendClicked(object? sender, RoutedEventArgs e)
     {
-        if (_busy || _suspending || string.IsNullOrWhiteSpace(Input.Text)) return;
+        if (_busy || _suspending || ReportPanel.IsVisible || string.IsNullOrWhiteSpace(Input.Text)) return;
         _active = SendAsync(Input.Text.Trim());
         await _active;
     }
@@ -59,6 +74,7 @@ public partial class MainView : UserControl
         if (_active is not null) await _active;
         _session?.Clear();
         Messages.Children.Clear();
+        _reportButtons.Clear();
         Messages.Children.Add(Welcome);
         Welcome.IsVisible = true;
         _displayedTurns = 0;
@@ -99,6 +115,14 @@ public partial class MainView : UserControl
                 catch { Status.Text = "Could not access the clipboard. Please try again."; }
             };
             panel.Children.Add(copy);
+            var report = new Button { Content = "Report", IsEnabled = false, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left, FontSize = 12 };
+            report.Click += (_, _) => OpenReport(body);
+            _reportButtons.Add(body, report);
+            var actions = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8 };
+            panel.Children.Remove(copy);
+            actions.Children.Add(copy);
+            actions.Children.Add(report);
+            panel.Children.Add(actions);
         }
         Messages.Children.Add(new Border
         {
@@ -127,6 +151,7 @@ public partial class MainView : UserControl
         if (_displayedTurns >= 20)
         {
             Messages.Children.Clear();
+            _reportButtons.Clear();
             Messages.Children.Add(Welcome);
             _displayedTurns = 0;
         }
@@ -137,13 +162,14 @@ public partial class MainView : UserControl
         using var cancellation = new CancellationTokenSource();
         _cancellation = cancellation;
         var timer = Stopwatch.StartNew();
+        var acceptChunks = true;
         Status.Text = _generator is null ? "Preparing your local wizard… The first reply takes a moment." : "The wizard is pondering…";
         try
         {
             var full = await Task.Run(async () =>
             {
                 // Urgent/harm responses must not wait for asset extraction, hashing or model load.
-                var guarded = SafetyPolicy.GetResponse(input);
+                var guarded = ContentPolicy.InputResponse(input);
                 if (guarded is not null)
                 {
                     _session?.Clear();
@@ -157,6 +183,7 @@ public partial class MainView : UserControl
                 }
                 return await _session.SendAsync(input, chunk => Dispatcher.UIThread.Post(() =>
                 {
+                    if (!acceptChunks) return;
                     reply.Text += chunk;
                     Status.Text = "A thought is taking shape…";
                     FollowIfNearEnd();
@@ -164,6 +191,11 @@ public partial class MainView : UserControl
             }, cancellation.Token);
             reply.Text = full.Trim();
             Status.Text = $"Ready · {timer.Elapsed.TotalSeconds:F1}s · All on your device";
+        }
+        catch (ContentBlockedException ex)
+        {
+            reply.Text = ex.SafeResponse;
+            Status.Text = "A reply was withheld by the local content guard. You can report concerns below.";
         }
         catch (OperationCanceledException)
         {
@@ -179,6 +211,8 @@ public partial class MainView : UserControl
                 FileNotFoundException or DirectoryNotFoundException => "The bundled model is missing. Install or extract the complete application package, then try again.",
                 InvalidDataException => "The model failed its integrity check. Reinstall the complete package.",
                 OutOfMemoryException => "There is not enough memory to load the wizard. Close other apps and try again.",
+                InsufficientModelStorageException => "Free at least 1 GB of storage for the first launch, then try again. No model was loaded.",
+                IOException => "The device could not read or prepare the model. Free storage space and try again; first use needs about 1 GB of extra space.",
                 DllNotFoundException or BadImageFormatException or TypeInitializationException => "The local engine could not start. Check that you have the complete package for your device.",
                 ArgumentException => "Please try a shorter message.",
                 _ => "The local engine could not finish this reply. Start a new conversation or try again."
@@ -187,7 +221,9 @@ public partial class MainView : UserControl
         }
         finally
         {
+            acceptChunks = false;
             _cancellation = null;
+            if (_reportButtons.TryGetValue(reply, out var report)) report.IsEnabled = !string.IsNullOrWhiteSpace(reply.Text);
             SetBusy(false);
             Input.Focus();
         }
@@ -200,6 +236,8 @@ public partial class MainView : UserControl
         try
         {
             _cancellation?.Cancel();
+            _reportCancellation?.Cancel();
+            if (_reportTask is not null) await _reportTask;
             if (_active is not null) await _active;
             var generator = _generator;
             _generator = null;
@@ -208,5 +246,78 @@ public partial class MainView : UserControl
             Status.Text = "Paused. Conversation memory was cleared to free space; your next question starts fresh.";
         }
         finally { _suspending = false; }
+    }
+
+    private static string DescribeReporting()
+    {
+        var settings = App.Reporting.Settings;
+        return settings.Destination is null
+            ? "Reporting is unavailable in this build. No report is sent. Developer contact and reporting destination must be configured before public release."
+            : $"Reports go to {settings.Destination.Host}. Report retention: {settings.RetentionDays} days. Contact for privacy/deletion: {settings.DeveloperContact ?? "not configured"}. Public privacy policy: {settings.PrivacyPolicyUrl ?? "not configured"}.";
+    }
+
+    private void OpenReport(TextBlock body)
+    {
+        if (_busy) { Status.Text = "Stop the current reply before reporting."; return; }
+        ReportResponse.Text = body.Text?.Trim() ?? "";
+        ReportReasonBox.SelectedIndex = -1;
+        ReportComments.Text = "";
+        ReportConfirmed.IsChecked = false;
+        ReportDisclosure.Text = $"Sent data: this reply, reason, optional comments, app {ProductInfo.Version} and model {ProductInfo.Model}. No prompt, chat history or device identifier. The server sees your connection IP; the supplied receiver does not store it.\n{DescribeReporting()}";
+        ReportStatus.Text = "Nothing has been sent.";
+        ReportSendButton.IsEnabled = App.Reporting.Settings.Destination is not null;
+        ReportPanel.IsVisible = true;
+        ReportReasonBox.Focus();
+    }
+
+    private async void SubmitReportClicked(object? sender, RoutedEventArgs e)
+    {
+        if (_reportCancellation is not null) return;
+        if (ReportReasonBox.SelectedItem is not ComboBoxItem { Tag: ReportReason reason } || ReportConfirmed.IsChecked != true)
+        { ReportStatus.Text = "Choose a reason and confirm what will be sent."; return; }
+        var response = ReportResponse.Text ?? "";
+        var comments = string.IsNullOrWhiteSpace(ReportComments.Text) ? null : ReportComments.Text.Trim();
+        if (_lastReport is null || _lastReport.Response != response || _lastReport.Reason != reason || _lastReport.Comments != comments)
+            _lastReport = new(Guid.NewGuid(), response, reason, comments, ProductInfo.Version, ProductInfo.Model);
+        _reportTask = SubmitReportAsync(_lastReport);
+        await _reportTask;
+    }
+
+    private async Task SubmitReportAsync(ContentReport report)
+    {
+        using var cancellation = new CancellationTokenSource();
+        _reportCancellation = cancellation;
+        ReportSendButton.IsEnabled = false;
+        ReportReasonBox.IsEnabled = false;
+        ReportComments.IsEnabled = false;
+        ReportConfirmed.IsEnabled = false;
+        ReportStatus.Text = "Sending only the report you confirmed…";
+        try
+        {
+            var receipt = await App.Reporting.SubmitAsync(report, confirmed: true, cancellation.Token);
+            ReportStatus.Text = $"Report received by the developer. Receipt: {receipt}. Keep it if you request deletion.";
+            ReportConfirmed.IsChecked = false;
+        }
+        catch (OperationCanceledException) { ReportStatus.Text = "Submission stopped or timed out. Receipt is unknown; retry when connected."; }
+        catch (Exception ex) when (ex is HttpRequestException or IOException) { ReportStatus.Text = "The developer did not confirm receipt. Check connectivity and retry. No automatic retry or queued report was created."; }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException) { ReportStatus.Text = "Reporting is unavailable or the report is invalid. Nothing was confirmed as received."; }
+        finally
+        {
+            _reportCancellation = null;
+            ReportReasonBox.IsEnabled = true;
+            ReportComments.IsEnabled = true;
+            ReportConfirmed.IsEnabled = true;
+            ReportSendButton.IsEnabled = App.Reporting.Settings.Destination is not null;
+        }
+    }
+
+    private async void CloseReportClicked(object? sender, RoutedEventArgs e)
+    {
+        _reportCancellation?.Cancel();
+        if (_reportTask is not null) await _reportTask;
+        ReportPanel.IsVisible = false;
+        ReportResponse.Text = "";
+        ReportComments.Text = "";
+        _lastReport = null;
     }
 }

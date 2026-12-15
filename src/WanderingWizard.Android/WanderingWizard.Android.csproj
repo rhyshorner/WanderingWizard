@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net10.0-android36.0</TargetFramework>
     <SupportedOSPlatformVersion>31</SupportedOSPlatformVersion><RuntimeIdentifier>android-arm64</RuntimeIdentifier>
-    <ApplicationId>com.rhyshorner.wanderingwizard</ApplicationId><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationId>com.rhyshorner.wanderingwizard</ApplicationId><ApplicationVersion>2</ApplicationVersion><ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
     <AndroidPackageFormats>apk;aab</AndroidPackageFormats><AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     <RunAOTCompilation>false</RunAOTCompilation><PublishTrimmed>false</PublishTrimmed>
     <Optimize>true</Optimize><AndroidNeedsInternetPermission>false</AndroidNeedsInternetPermission>

@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-15 — subsequent minimum Google Play release brief
+
+Human supplied a second bounded release brief (docs/PLAY_RELEASE_BRIEF.md), permitting only explicit reporting network use and relaxing perfect lore/humour requirements. Preserved original experiment c06f8a0/tag, new local play-release-candidate branch. Implemented report review/confirmation, strict HTTPS receipt client and small undeployed ASP.NET receiver with private atomic storage, idempotency, size/rate/quota limits and expiry. Added English input/output guards, Unicode normalisation, rolling output review, extraction-space handling and full offline/HTML privacy. One trail-1 prompt revision, same model/engine:18 reused cases,14 real replies/4 guards; retained improvements and misses without claiming exceptional quality. No further models or tuning.
+
+60 Core +4 receiver +5 UI tests passed, including real inference UI and consent/failure/retry/persistence/expiry cases. Android0.2/code2 AAB built unsigned; release-derived test-key APK generated with SDK bundletool and explicit aapt2 (the SDK jar omits bundled aapt2). Native/model/ZIP/manifest/version/permission/bundle validation and checksums passed. No connected device, live reporting, production signing, costs, push, deployment or store submission. Original artwork reused; Play feature format converted to opaque24-bit without visual changes. Store/privacy/contact/retention/device/IP/signing gates explicitly retained. This work is subsequent to, not part of, the original one-prompt experiment.
+
 ## 2026-12-15 — M0 started
 
 Human input: comprehensive original specification supplied as one attachment; repository/environment context supplied by owner. Agent: Codex, GPT-6 per execution instructions; exact service configuration and credit use unavailable. No human implementation assistance at this point.

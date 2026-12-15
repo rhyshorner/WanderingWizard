@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
 
+**Current work: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** adds explicitly confirmed reports, content guards and a bounded personality improvement. Reporting deployment/contact/retention, actual Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. The engineering-preview description and measurements below document the preserved original experiment at `c06f8a0`; see the candidate handover for current behaviour.
+
 Your inbox has become a council. Your printer has chosen darkness. Your Monday has packed for Mordor.
 
 **The Wandering Wizard** is a small offline chatbot that connects everyday predicaments to Tolkien's Middle-earth through locally generated analogies. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry.

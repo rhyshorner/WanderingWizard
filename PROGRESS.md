@@ -1,5 +1,11 @@
 # Progress
 
+## Google Play minimum candidate — current work
+
+Owner brief: docs/PLAY_RELEASE_BRIEF.md; baseline c06f8a0 preserved by local tag experiment-c06f8a0. Objective: implement voluntary in-app report/confirmation and small undeployed HTTPS receiver, proportionate input/output safeguards, one existing-model prompt revision, privacy/store updates and unsigned Android candidate. Acceptance: targeted client/server/UI/safety tests; representative real inference comparison against retained baseline; Android release/AAB/native/asset/hash validation; accurate blockers/contact/deployment/device checklist. No external deployment, push, signing secrets or additional models. API36/16KB/asset limits and AI/reporting/privacy policy rechecked against official sources. No connected Android device listed by adb.
+
+Completed local implementation: consent/review/reason/comments/receipt UI; HTTPS-only client with no automatic sends/retries; undeployed private bounded/rate-limited/idempotent/expiring report receiver; conservative English input/output guards and split-output holdback; space check; one trail-1 personality revision; offline full privacy view plus HTML; accurate listing/ratings/Data safety/operator setup. Tests:60 Core,4 receiver,5 UI passed. Eighteen reused prompt comparisons:14 genuinely generated,4 guarded,18 nonempty/brief; outputs/qualitative limits retained. Android AAB unsigned and release-derived test-key APK built; both native/model audits and APK ZIP/API/permission checks passed, bundletool validation passed. Base114,761,355 bytes and model pack986,049,431 bytes uncompressed. No device connected at final check; runtime/16KB/real reporting not claimed. Strict production configuration switch rejects current null endpoint/contact/policy URL. Preserve all original0.1 artifacts; no new models/native changes/Windows packaging, no push/deployment/publication. Final candidate handover and metadata in docs/PLAY_RELEASE_HANDOVER.md and docs/PLAY_ARTIFACTS.json.
+
 ## Initial work package: M0 — environment and feasibility
 
 Objective: preserve requirements, inspect tools, research maintained bindings, models and current platform requirements.

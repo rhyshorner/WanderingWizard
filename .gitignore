@@ -17,3 +17,4 @@ native/build/
 *.jks
 *.log
 local.settings.*
+reports-data/
