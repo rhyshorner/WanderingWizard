@@ -5,6 +5,9 @@
     <ApplicationId>com.rhyshorner.wanderingwizard</ApplicationId><ApplicationVersion>2</ApplicationVersion><ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
     <AndroidPackageFormats>apk;aab</AndroidPackageFormats><AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     <RunAOTCompilation>false</RunAOTCompilation><PublishTrimmed>false</PublishTrimmed>
+    <!-- SDK 36.1.135 loses static JNI callbacks on incremental untrimmed builds.
+         Use supported dynamic registration; physical regression evidence: docs/ANDROID_STARTUP_FIX.md. -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
     <Optimize>true</Optimize><AndroidNeedsInternetPermission>false</AndroidNeedsInternetPermission>
     <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore><EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <_ApkDebugKeyStore>$(MSBuildProjectDirectory)/../../.cache/android/debug.keystore</_ApkDebugKeyStore>

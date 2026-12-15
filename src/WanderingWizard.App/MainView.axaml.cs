@@ -28,7 +28,7 @@ public partial class MainView : UserControl
     public MainView()
     {
         InitializeComponent();
-        VersionInfo.Text = $"App {ProductInfo.Version} · Personality {Personality.Version}\nModel {ProductInfo.Model}\nLLamaSharp 0.30.0 · llama.cpp c0c7e147\nCPU only · 2048-token context · 160-token reply limit";
+        VersionInfo.Text = $"App {ProductInfo.Version} · Personality {Personality.Version}\nModel {ProductInfo.Model}\nLLamaSharp 0.30.0 · llama.cpp 815a2a59\nCPU only · 2048-token context · 160-token reply limit";
         ReportingInfo.Text = DescribeReporting();
         using (var privacy = new StreamReader(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WanderingWizard.App/Assets/privacy.txt")) ))
             PrivacyPolicyText.Text = privacy.ReadToEnd().Replace("**", "").Replace("#", "");

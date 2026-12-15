@@ -6,7 +6,7 @@ Original application source and original path/star/staff artwork: © 2026 Rhys H
 |---|---|
 | Avalonia 12.2.1 and Fluent2 | MIT, AvaloniaUI Project |
 | LLamaSharp 0.30.0 | MIT, SciSharp contributors; docs/licenses/LLamaSharp-MIT.txt |
-| llama.cpp c0c7e147e7efa6c5858754b47259ba4880f8a906 | MIT, upstream contributors; docs/licenses/llama.cpp-MIT.txt |
+| llama.cpp 815a2a5915f22ce6a760c676389c5dfe8535c08f | MIT, upstream contributors; docs/licenses/llama.cpp-MIT.txt |
 | Qwen2.5-1.5B-Instruct, selected preview model | Apache-2.0, Alibaba Cloud / Qwen; quantisation by bartowski; immutable models/qwen15.json; docs/licenses/Qwen2.5-1.5B-Apache-2.0.txt |
 | Qwen2.5 0.5B and Qwen3 0.6B/1.7B, evaluation candidates | Apache-2.0 base models; exact model/quantiser attribution in manifests/model card |
 | Inter, bundled by Avalonia.Fonts.Inter | SIL Open Font License 1.1; preserve upstream font notice |
