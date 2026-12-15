@@ -1,12 +1,14 @@
 # Reporting operator setup
 
+Current preferred deployment is the [prepared Supabase backend](../supabase/README.md) for project `ioaeedofjucocjetdkmb`: private RLS-protected storage, anonymous submit-report function, persistent global limiter/receipts and30-day cleanup. It is not deployed; current app configuration/artifacts remain unchanged and unconfigured. Follow its deployment/verification/Free-pausing instructions. The C# implementation below is retained as an **undeployed alternative**, not the preferred hosting plan. Both use the existing client consent/receipt contract.
+
 0.2.0 includes in-app report review/confirmation, an HTTPS client and a small ASP.NET receiver. Nothing is deployed. `src/WanderingWizard.App/Assets/reporting.json` has no endpoint/contact. **Live reporting configuration and acceptance are mandatory release blockers.** Normal inference is independent of the receiver.
 
 Payload: random per-report ID, selected reply (2400-character cap), reason, optional comments (500), app/model versions. No prompt/history/device ID. One explicit POST, no cookies/redirects, 15-second timeout, no automatic retry/disk queue. Success requires HTTP201 plus `accepted:true` and the matching persisted-report receipt. Failure/timeout says receipt is unknown. Identical manual retries reuse the ID; conflicts are rejected.
 
 Receiver `src/WanderingWizard.Reports`: HTTPS-only `POST /api/reports`, no read/list/admin routes; unknown JSON members rejected; 16 KiB request limit; 5 requests/IP/minute and 100 globally/minute; no embedded app-wide secret pretending to authenticate public clients. IP is a transient limiter key, not saved in reports. Atomic private JSON storage has a 10,000-report cap. Default expiry30 days, checked hourly. No report-body/IP application logs or analytics. This is a **single-process** file store. A proxy must not accept spoofed forwarded IP headers; without proxy configuration the service conservatively limits the proxy address as one client. Infrastructure logs, disk ACLs, encryption, backups and monitoring are operator responsibilities.
 
-Owner setup, after separate deployment authorisation:
+Alternative C# receiver setup, only if separately selected and deployment-authorised:
 
 1. Choose a developer-controlled HTTPS host and approve any costs yourself. Provision a private persistent directory outside served web roots, readable only by service/authorised reviewers. Use one receiver instance. Approve hosting access-log/backup/retention practices.
 2. Set `REPORT_STORAGE_DIRECTORY` to that absolute directory and `REPORT_RETENTION_DAYS` to an approved1–90 days (default30). Supply TLS through approved host secret facilities; prefer end-to-end HTTPS. HTTP is rejected and clients do not follow redirects. No certificate/key is supplied or committed.

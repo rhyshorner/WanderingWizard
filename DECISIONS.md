@@ -1,5 +1,9 @@
 # Decisions
 
+## D014 — Supabase instead of planned self-hosted reporting
+
+Owner selects existing Free/Sydney project ioaeedofjucocjetdkmb. Public Edge Function uses server-only service-role credential and atomic privileged PostgreSQL RPC; no app key/account/direct table access. Forced RLS and explicit schema/table/function revocations. Keep current JSON/receipt semantics, including accepting then discarding computed client isValid. Use persistent global100/min rather than trusting caller-forwarded IPs; no IP fingerprint storage.10k quota, idempotent retries/conflict rejection, owner-only receipt deletion and30-day hourly/submit-time cleanup. Free pauses interrupt availability and cleanup; no artificial keep-alive. C# receiver remains alternative. Do not enable the app endpoint or rebuild binaries before separately authorised live deployment/acceptance and privacy updates.
+
 ## D013 — final usability and original general fantasy
 
 Owner authorised fast-forward to main and accepted current response quality for initial release subject to safety. Use Avalonia12.2.1's existing InputPaneAwareDecorator only on Android, clear mobile focus on Send/New, and retain desktop automatic focus. Keep normal manual focus/Back and multiline input. General fantasy personalityfantasy-1 removes franchise-specific direction without model changes or optimisation. Public source/About/listings updated; historical evidence preserved. Same native engine, identity assets, tagline, privacy/reporting/safety and packaging architecture. Targeted S22 acceptance plus70 tests passed; publication gates remain separate.

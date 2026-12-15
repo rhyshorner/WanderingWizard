@@ -18,3 +18,8 @@ native/build/
 *.log
 local.settings.*
 reports-data/
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+supabase/functions/.env*
+supabase/**/.env*

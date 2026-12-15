@@ -1,5 +1,7 @@
 # Google Play candidate handover — 0.2.0
 
+16 December2026 backend update: [Supabase reporting is prepared locally](../supabase/README.md) and supersedes the planned self-hosted deployment below. Nothing is deployed, app reporting remains unconfigured, and Android/native artifacts/hashes were deliberately not rebuilt or changed. Follow the Supabase owner steps, including Free-plan pausing and deferred cleanup limitations, before a future configured Android release. The C# receiver remains an alternative; the15 December device/package evidence below is unchanged.
+
 Updated after final Android usability/general fantasy work on15 December2026. **Requested S22 keyboard/inference checks passed; submission remains blocked.** Reporting has no production destination and the AAB is unsigned. This task is local only: no push, service deployment, artifact publication or store submission. Previous source pushes through6aef833 were separately owner-authorised.
 
 Implementation commit: `4d69bbd446c9984df70f17324a271447268b3ad9`, branch `main`, after fast-forward integration of play-release-candidate at6aef833. Tag `experiment-c06f8a0` still identifies the original checkpoint; no history was rewritten. Original0.1 artifacts/evaluations remain intact. This handover's documentation commit follows the implementation.

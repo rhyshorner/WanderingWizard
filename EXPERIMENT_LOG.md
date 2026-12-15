@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Supabase reporting preparation
+
+Owner requested a minimal backend for existing Free Sydney project, without deployment or Android/native rebuilds. Added private PostgreSQL migration, forced RLS/restrictive grants, service-role-only atomic storage RPC, public submit-report Edge Function and30-day Cron migration. Reused ContentReport/receipt/version/length semantics; actual C# integration exposed its serialized computed isValid getter, now accepted and ignored server-side. Persistent global100/min limit avoids trusting spoofable IP headers; duplicates/quota/expiry/deletion are serialized in PostgreSQL. C# receiver retained unchanged as an alternative.
+
+Focused local verification used isolated loopback PostgreSQL17.11, Deno2.9.7 and the actual C# HttpReportSender.6 Deno tests plus SQL assertions passed for persistence, invalid/oversize rejection, concurrent duplicates/conflicts, persistent counters/429, unauthorised grants/RLS, deletion,30-day expiry and quota. Local PostgREST boundary adapted to psql; hosted TLS/gateway and pg_cron scheduler not tested. Type/format/lint checks passed. Prepared explicit owner CLI/login/deployment steps and Free-pausing/retention caveat; no keep-alive, project deployment, costs, secrets in chat, app changes, artifact rebuild or remote push.
+
 ## 2026-12-15 — final Android usability and fantasy positioning
 
 Owner requested local integration into main, keyboard corrections and original general fantasy positioning, accepting initial quality subject to safety. Verified clean tree and fast-forwarded main fromc06f8a0 to6aef833 without rewriting history/tag. Reused built-in Avalonia keyboard resizing and Android-only focus changes; preserved desktop focus. Personalityfantasy-1/public text remove franchise direction; no model research/tuning, new dependencies or native rebuild.70 regressions passed. Small model-free diagnostic reused prepared private model; one final full AAB/test APK pair rebuilt and structurally validated.

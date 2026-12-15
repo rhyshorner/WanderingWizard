@@ -1,0 +1,16 @@
+project_id = "wanderingwizard-reports"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+port = 54322
+major_version = 17
+
+[functions.submit-report]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/submit-report/index.ts"
