@@ -1,5 +1,11 @@
 # Progress
 
+## Final Android usability and general fantasy positioning — current task
+
+Owner authorises local fast-forward integration and implementation on main, app-scoped S22 verification, final unsigned artifacts and local commits only. Clean tree verified; main fast-forwarded to6aef833, experiment-c06f8a0 preserved. Objective: keyboard-aware Android composer, dismiss on submission/no automatic focus, general fantasy wording with existing brand/model/engine/safety/reporting. Acceptance: targeted UI/core tests, observed S22 launch/typing/multiline/send/inference/scroll/refocus/New/relaunch, then one full AAB/APK regeneration and audits/hashes. Use model-free diagnostics with existing private model. Owner accepts initial response quality; no research/tuning, push/deployment/publication.
+
+Completed source commit4d69bbd on main. Existing Avalonia keyboard-aware resize control plus Android-only focus handling; desktop focus retained. Current personalityfantasy-1 and public text use original general fantasy; historical experiments unchanged.70 tests passed (60 Core,4 receiver,6 UI). One full final AAB/test APK pair rebuilt/validated; same model/native/API/ARM64/install-time pack/16KB structural checks passed. Final APK installed on S22: launchIMEfalse, visible two-line input/Send withIMEtrue, submitIMEfalse, real reply24.1s without reopening, response scrolling/refocus/Back/New/cold relaunch all observed; no fatal app logs. Four app-only cropped RGB captures retained. Updated hashes/handover reflect main/current artifacts. Actual16KB runtime, split delivery, live reporting, broader device/safety and owner publication/signing/privacy gates remain. No push/deployment/publication.
+
 ## Android startup blocker — physical S22 investigation
 
 Owner authorises app-scoped ADB installation/logs/UI testing on the connected S22; no unrelated apps/data. Objective: reproduce the Release JNI startup crash, establish the cause from runtime/generated-binding evidence, apply the smallest fix and verify corrected release-derived APK startup/UI/model/inference/relaunch. Preserve ARM64/API36/asset packs/16KB alignment and baseline c06f8a0. Use small diagnostic builds if needed, then rebuild/audit final artifacts and commit locally; no push/deploy/publication. Acceptance is observed physical behaviour, not compilation.

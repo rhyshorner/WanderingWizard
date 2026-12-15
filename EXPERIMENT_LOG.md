@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-15 — final Android usability and fantasy positioning
+
+Owner requested local integration into main, keyboard corrections and original general fantasy positioning, accepting initial quality subject to safety. Verified clean tree and fast-forwarded main fromc06f8a0 to6aef833 without rewriting history/tag. Reused built-in Avalonia keyboard resizing and Android-only focus changes; preserved desktop focus. Personalityfantasy-1/public text remove franchise direction; no model research/tuning, new dependencies or native rebuild.70 regressions passed. Small model-free diagnostic reused prepared private model; one final full AAB/test APK pair rebuilt and structurally validated.
+
+Final APK on physical S22 passed launch without IME, visible multiline composer/Send above IME, dismissal on submission, real reply without automatic reopening (one24.1s turn), response scrolling, manual refocus, Back, New and cold relaunch. App-PID logs had no fatal events. Four captures exclude system bars/notification icons and contain only controlled test text. App remains installed. Source4d69bbd and following evidence commit are local only. Broader device/safety,16KB runtime/splits, live reporting/privacy and owner signing/declarations remain mandatory; no push/deployment/publication.
+
 ## 2026-12-15 — owner-reported physical Android crash
 
 Owner reported a reproducible startup JNI exception and authorised app-scoped testing on an attached S22. Captured app-PID runtime messages and generated bindings; a model-free Release comparison isolated loss of static JNI exports during manifest-triggered incremental builds. Explicit dynamic registration fixed startup. Real inference then exposed the original engine pin mistake: c0c7e147 is the0.28 ABI, while installed LLamaSharp0.30 requires815a2a59. Native diagnostics showed invalid context values, unsupported context type and a null-context SIGSEGV. Corrected the pin/checksum, rebuilt only the existing Android CPU libraries with the same16KB/ARM64 flags, removed temporary logging and verified a real diagnostic reply using retained model storage.

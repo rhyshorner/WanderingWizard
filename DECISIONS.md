@@ -1,5 +1,9 @@
 # Decisions
 
+## D013 — final usability and original general fantasy
+
+Owner authorised fast-forward to main and accepted current response quality for initial release subject to safety. Use Avalonia12.2.1's existing InputPaneAwareDecorator only on Android, clear mobile focus on Send/New, and retain desktop automatic focus. Keep normal manual focus/Back and multiline input. General fantasy personalityfantasy-1 removes franchise-specific direction without model changes or optimisation. Public source/About/listings updated; historical evidence preserved. Same native engine, identity assets, tagline, privacy/reporting/safety and packaging architecture. Targeted S22 acceptance plus70 tests passed; publication gates remain separate.
+
 ## D012 — physical Android JNI and native ABI correction
 
 S22 testing reproduced missing startup JNI callbacks in incremental static marshal-method output. Disable AndroidEnableMarshalMethods using supported dynamic registration; keep trimming/AOT settings. Real inference then exposed the original native pin error: c0c7e147 matches LLamaSharp0.28, not the installed0.30. Correct the source/checksum to815a2a5915f22ce6a760c676389c5dfe8535c08f per the actual NuGet README. This supersedes D004's incorrect revision assertion. Rebuild the same CPU ARM64 libraries with16KB flags; retain model/personality/API/asset delivery. See docs/ANDROID_STARTUP_FIX.md for observed evidence and acceptance scope.

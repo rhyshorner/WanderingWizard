@@ -20,7 +20,7 @@ This draft describes current shared source; previous0.1 Windows artifacts are hi
 
 Owner submission checklist:
 
-- Resolve model quality, safety review and IP/name review; complete docs/ACCEPTANCE.md.
+- Complete safety/IP/name review and Windows acceptance in docs/ACCEPTANCE.md; initial response quality is owner-accepted subject to safety.
 - Confirm seller identity, ownership/contact details and appropriate distribution markets.
 - Set Partner Center package identity; remove testing OID for Store/signed packages.
 - Sign using owner-approved credentials outside Git; validate package with Windows App Certification Kit and clean Windows install/update/uninstall tests.
