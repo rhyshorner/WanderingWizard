@@ -1,6 +1,14 @@
 # Progress
 
+## Android startup blocker — physical S22 investigation
+
+Owner authorises app-scoped ADB installation/logs/UI testing on the connected S22; no unrelated apps/data. Objective: reproduce the Release JNI startup crash, establish the cause from runtime/generated-binding evidence, apply the smallest fix and verify corrected release-derived APK startup/UI/model/inference/relaunch. Preserve ARM64/API36/asset packs/16KB alignment and baseline c06f8a0. Use small diagnostic builds if needed, then rebuild/audit final artifacts and commit locally; no push/deploy/publication. Acceptance is observed physical behaviour, not compilation.
+
+Completed and committed implementation at7b745b2: incremental static JNI generation omitted lifecycle callbacks; dynamic registration fixes startup. First inference exposed the original native pin error (c0c7e147 is0.28 ABI, installed binding is0.30). Corrected source/checksum to815a2a59 and rebuilt the same CPU/ARM64/16KB libraries. All69 tests passed (Core60, receiver4, UI5). Final full AAB and release-derived test APK rebuilt and validated, model/native/ELF/RELRO/ZIP/API/permission checks passed, hashes refreshed in docs/PLAY_ARTIFACTS.json. Physical S22/API36/4KB: visible startup, preparation/recovery, real generated reply (one26.0s turn), and force-stop/cold relaunch passed; accepted processes had no fatal logs. Actual captures retained. Broader low-memory/space,16KB runtime, Play split delivery, live reporting and owner release gates remain open. Original experiment preserved; no push/deployment/publication. Evidence: docs/ANDROID_STARTUP_FIX.md and ignored .cache/android/startup-fix/.
+
 ## Google Play minimum candidate — current work
+
+The original candidate evidence below predates the subsequent physical-device correction above; current artifact/runtime evidence is in docs/PLAY_RELEASE_HANDOVER.md.
 
 Owner brief: docs/PLAY_RELEASE_BRIEF.md; baseline c06f8a0 preserved by local tag experiment-c06f8a0. Objective: implement voluntary in-app report/confirmation and small undeployed HTTPS receiver, proportionate input/output safeguards, one existing-model prompt revision, privacy/store updates and unsigned Android candidate. Acceptance: targeted client/server/UI/safety tests; representative real inference comparison against retained baseline; Android release/AAB/native/asset/hash validation; accurate blockers/contact/deployment/device checklist. No external deployment, push, signing secrets or additional models. API36/16KB/asset limits and AI/reporting/privacy policy rechecked against official sources. No connected Android device listed by adb.
 

@@ -1,5 +1,9 @@
 # Decisions
 
+## D012 — physical Android JNI and native ABI correction
+
+S22 testing reproduced missing startup JNI callbacks in incremental static marshal-method output. Disable AndroidEnableMarshalMethods using supported dynamic registration; keep trimming/AOT settings. Real inference then exposed the original native pin error: c0c7e147 matches LLamaSharp0.28, not the installed0.30. Correct the source/checksum to815a2a5915f22ce6a760c676389c5dfe8535c08f per the actual NuGet README. This supersedes D004's incorrect revision assertion. Rebuild the same CPU ARM64 libraries with16KB flags; retain model/personality/API/asset delivery. See docs/ANDROID_STARTUP_FIX.md for observed evidence and acceptance scope.
+
 ## D010 — minimum Play candidate scope (supersedes earlier offline-reporting conflict)
 
 The new owner brief permits HTTPS only for explicitly confirmed user reports. Keep inference offline and existing Qwen2.5 1.5B, native integration and identity. Add a small anonymous report API with bounded payloads, rate limits, private file storage, quota and expiry; no app secret, analytics, prompt/history or device ID transmission. Endpoint is deliberately unconfigured until owner deploys/configures an approved destination/contact/retention. No infrastructure deployed. One prompt revision uses concise original fantasy comparisons, with familiar Middle-earth references optional; storefront avoids franchise branding. Keep c06f8a0 intact and work on a local release branch.

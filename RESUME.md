@@ -1,5 +1,7 @@
 # Resume
 
+Latest owner task completed: physical S22 startup crash fixed, source commit7b745b2; no push/deploy/publication. See docs/ANDROID_STARTUP_FIX.md and docs/PLAY_RELEASE_HANDOVER.md. Dynamic JNI registration and correct815a2a59 native ABI are implemented. Final release-derived APK passed startup/UI/model/real inference/cold-relaunch checks on S22/API36/4KB;69 regression tests and package audits passed. Current hashes are in docs/PLAY_ARTIFACTS.json. Remaining16KB runtime, split delivery, live reporting, broader memory/storage/safety and owner signing/privacy/IP gates remain. Do not resume model/prompt optimisation or claim complete release acceptance.
+
 Current authorised scope: docs/PLAY_RELEASE_BRIEF.md, local branch play-release-candidate, original c06f8a0 preserved/tagged. Read docs/PLAY_RELEASE_HANDOVER.md and docs/REPORTING.md first. Keep the existing Qwen2.5 model and engine; the single prompt improvement is complete (trail-1,18 retained cases). Do not optimise further or add models/features/Windows work. Report UI/client/receiver, guards, privacy policy and Android0.2/code2 are implemented. Endpoint/contact/policyURL remain deliberately null pending owner deployment/approval; no external deployment, push or store submission authorised. Existing0.1 recovery context below is historical.
 
 1. Read AGENTS.md, SPECIFICATION.md, PROGRESS.md, DECISIONS.md and EXPERIMENT_LOG.md.

@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "preparedDate": "2026-12-15",
-  "implementationCommit": "1d8d14137b69b27d37f67d9468df3965e4e4a530",
+  "implementationCommit": "7b745b2f6375a87dd55a44ba27bcc30043aa7df0",
   "baselineCommit": "c06f8a039596ddc34a26a3febed552b9208b6213",
   "branch": "play-release-candidate",
   "applicationId": "com.rhyshorner.wanderingwizard",
@@ -10,28 +10,38 @@
   "targetApi": 36,
   "abi": "arm64-v8a",
   "reportingConfigured": false,
-  "deviceRuntimeVerified": false,
+  "deviceRuntimeVerified": true,
+  "nativeEngineRevision": "815a2a5915f22ce6a760c676389c5dfe8535c08f",
+  "jniRegistration": "dynamic; AndroidEnableMarshalMethods=false",
+  "deviceAcceptance": {
+    "model": "Samsung Galaxy S22 SM-S901E",
+    "androidApi": 36,
+    "pageSizeBytes": 4096,
+    "scope": "final release-derived APK: startup, visible UI, model preparation, real local reply, force-stop/cold relaunch; app-PID logs contain no fatal events",
+    "fullReleaseAcceptance": false,
+    "evidence": "docs/ANDROID_STARTUP_FIX.md"
+  },
   "published": false,
   "artifacts": [
     {
       "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab",
-      "bytes": 1016521759,
-      "sha256": "d6d1c521e61e7cc11ba15c322e5560e9a3990c553a046ec310f1d7de2cb1b9fc",
+      "bytes": 1017940888,
+      "sha256": "02e6bd4ff4926bf16775c2f474fbc2c0c780181cc3d5653a7b0c6a43117e9d73",
       "signing": "unsigned; no signing certificates",
       "delivery": "base plus install-time wizard_model asset pack",
       "bundletoolValidation": "passed (1.17.0)"
     },
     {
       "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk",
-      "bytes": 1037409132,
-      "sha256": "0d9f870260cf0ae1e00617e89545705a352fd6343a508d9ad989f105fc6ac4d9",
+      "bytes": 1038830444,
+      "sha256": "90fa057777eade2af80f9aa8753d1abccb11b9efc3d7a2228cbab9c54e08aae0",
       "signing": "existing ignored Android debug test key; not production",
       "delivery": "bundletool universal APK derived from this release AAB",
       "zipAlignment16KiB": "passed"
     }
   ],
   "modules": [
-    { "name": "base", "uncompressedBytes": 114761355, "zipCompressedBytes": 51010760 },
+    { "name": "base", "uncompressedBytes": 119871675, "zipCompressedBytes": 52429889 },
     { "name": "wizard_model", "uncompressedBytes": 986049431, "zipCompressedBytes": 965286679 }
   ],
   "sizeNote": "ZIP entry totals are not Play Console calculated download sizes.",

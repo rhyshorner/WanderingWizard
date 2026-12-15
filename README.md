@@ -1,12 +1,12 @@
 <p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
 
-**Current work: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** adds explicitly confirmed reports, content guards and a bounded personality improvement. Reporting deployment/contact/retention, actual Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. The engineering-preview description and measurements below document the preserved original experiment at `c06f8a0`; see the candidate handover for current behaviour.
+**Current work: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** adds explicitly confirmed reports, content guards and a bounded personality improvement. [Physical S22 startup, model preparation, real inference and cold relaunch now pass](docs/ANDROID_STARTUP_FIX.md). Live reporting/contact/retention,16KB runtime/split delivery, broader Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. The engineering-preview description and measurements below document the preserved original experiment at `c06f8a0`; see the candidate handover for current behaviour.
 
 Your inbox has become a council. Your printer has chosen darkness. Your Monday has packed for Mordor.
 
 **The Wandering Wizard** is a small offline chatbot that connects everyday predicaments to Tolkien's Middle-earth through locally generated analogies. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry.
 
-**Status: engineering preview, not release ready.** Windows inference and shared UI automation work; Windows ZIP/MSIX and Android ARM64 APK/AAB packaging are implemented. Android has not run on a device. The evaluated small models repeatedly invent lore and produce weak comparisons, so the personality's quality target remains unmet. Nothing has been published or submitted to a store. See [current progress](PROGRESS.md), [verification](docs/VERIFICATION.md) and [owner handover](docs/OWNER_HANDOVER.md).
+**Original experiment status at c06f8a0: engineering preview, not release ready.** Windows inference and shared UI automation worked; Windows ZIP/MSIX and Android ARM64 APK/AAB packaging were implemented. Android was not device-tested at that checkpoint. The evaluated small models repeatedly invented lore and produced weak comparisons, so the original personality quality target remained unmet. Nothing was submitted to a store. See [current progress](PROGRESS.md), [baseline verification](docs/VERIFICATION.md) and [original owner handover](docs/OWNER_HANDOVER.md).
 
 <p align="center"><img src="docs/screenshots/desktop-welcome.png" width="720" alt="Compiled desktop welcome screen with forest green and antique gold styling" /></p>
 

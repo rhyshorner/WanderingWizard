@@ -2,6 +2,8 @@
 
 Current0.2.0 Play candidate commands/configuration are in [PLAY_RELEASE_HANDOVER.md](PLAY_RELEASE_HANDOVER.md) and [REPORTING.md](REPORTING.md). Android packaging now writes `artifacts/android/play-0.2.0/` and supports `-BundleOnly`/`-RequireConfiguredReporting`. The Windows and original preview instructions below remain historical compatibility references; this release task performs no new Windows packaging.
 
+Android startup correction: dynamic JNI registration is explicit in the project. When switching from the old static mode, clean the Android Release intermediates once before rebuilding. The native script now pins the actual LLamaSharp0.30-compatible engine `815a2a59`; the old c0c7 Android libraries have incompatible parameter layouts and must be rebuilt. A CMake cache from the old source directory must be archived or cleaned before configuring the corrected revision. See [physical investigation](ANDROID_STARTUP_FIX.md).
+
 Windows host baseline verified: .NET SDK 10.0.400, .NET Android workload 36.1.135 (workload set 10.0.405.1), API 36, build-tools 36.0.0, NDK 28.2.13676358, JDK 21, CMake/Ninja from installed Visual Studio. global.json pins SDK feature band; central packages and checked-in NuGet lock files pin dependencies. Tool downloads and packaging still depend on upstream availability. Byte-identical signed packages are not claimed.
 
 Use PowerShell from the repository root. On systems restricting local scripts, use `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Get-Models.ps1` for a process-scoped script run; this does not change machine execution policy. Build scripts require network for dependency/model acquisition only. Runtime uses bundled assets offline.
