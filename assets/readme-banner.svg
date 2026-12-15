@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="The Wandering Wizard. A little perspective. A rather long journey.">
+  <rect width="1200" height="320" rx="24" fill="#101b18"/>
+  <path d="M0 267Q160 167 320 267T640 267T960 267T1280 267" fill="none" stroke="#253e2e" stroke-width="2"/>
+  <circle cx="160" cy="160" r="95" fill="#14271e" stroke="#607354" stroke-width="2"/>
+  <path d="M115 218c-3-37 60-40 55-72-3-14-19-18-14-35" fill="none" stroke="#d9ba78" stroke-width="11" stroke-linecap="round"/>
+  <path d="M199 112v95" stroke="#e8dfc8" stroke-width="8" stroke-linecap="round"/>
+  <path d="m199 83 6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#d9ba78"/>
+  <text x="310" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="18" letter-spacing="5" fill="#d9ba78">LOCAL WISDOM. QUESTIONABLE DIRECTIONS.</text>
+  <text x="307" y="180" font-family="Georgia,serif" font-size="58" fill="#f3eddf">The Wandering Wizard</text>
+  <text x="310" y="226" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#bac8bd">A little perspective. A rather long journey.</text>
+</svg>

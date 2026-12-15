@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>31</SupportedOSPlatformVersion><RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <ApplicationId>com.rhyshorner.wanderingwizard</ApplicationId><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormats>apk;aab</AndroidPackageFormats><AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <RunAOTCompilation>false</RunAOTCompilation><PublishTrimmed>false</PublishTrimmed>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore><EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WanderingWizard.App/WanderingWizard.App.csproj" />
+    <PackageReference Include="Avalonia.Android" />
+    <AndroidAsset Include="../../models/qwen15.json" Link="model.json" />
+    <AndroidAsset Include="../../models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" Link="Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" />
+    <AndroidAsset Include="../../docs/licenses/*" Link="licenses/%(Filename)%(Extension)" />
+    <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libllama.so" Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libggml.so" Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libggml-base.so" Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libggml-cpu.so" Abi="arm64-v8a" />
+  </ItemGroup>
+  <Target Name="CheckNativeBackend" BeforeTargets="Build">
+    <Error Condition="!Exists('../../native/build/android-arm64/bin/libllama.so')" Text="Run scripts/Build-NativeAndroid.ps1 before building Android." />
+  </Target>
+</Project>

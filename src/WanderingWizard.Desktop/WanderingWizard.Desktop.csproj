@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0</TargetFramework><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>../WanderingWizard.App/Assets/wizard.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>WanderingWizard</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WanderingWizard.App/WanderingWizard.App.csproj" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../models/qwen15.json" Link="models/model.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" Condition="Exists('../../models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf')" Link="models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

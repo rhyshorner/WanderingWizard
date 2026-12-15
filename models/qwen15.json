@@ -1,0 +1,11 @@
+{
+  "id": "Qwen2.5-1.5B-Instruct",
+  "fileName": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+  "repository": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "9eadc66189c7641e1ddd226b8267a9119b2ce2d4",
+  "sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370",
+  "sizeBytes": 986048768,
+  "license": "Apache-2.0",
+  "quantization": "Q4_K_M",
+  "qwen3": false
+}

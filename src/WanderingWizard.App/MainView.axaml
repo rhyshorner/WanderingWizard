@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WanderingWizard.App.MainView" Background="#101B18" FontFamily="Inter" FontSize="15">
+  <Grid Margin="20,16" MaxWidth="900" RowDefinitions="Auto,*,Auto,Auto">
+    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <Image Source="/Assets/wizard-128.png" Width="48" Height="48" />
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="THE WANDERING" Classes="eyebrow" FontSize="10" />
+          <TextBlock Text="Wizard" FontSize="28" FontFamily="Georgia,serif" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <Button x:Name="NewButton" Content="New" Click="NewClicked" ToolTip.Tip="Start a new conversation (Ctrl+N)" AutomationProperties.Name="New conversation" />
+        <Button Content="About" Click="AboutClicked" AutomationProperties.Name="About the Wandering Wizard" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1">
+      <ScrollViewer x:Name="ChatScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Messages" Spacing="16" Margin="0,0,4,16">
+          <Border x:Name="Welcome" Background="#182A22" CornerRadius="18" Padding="24" BorderBrush="#344A3B" BorderThickness="1">
+            <StackPanel Spacing="16">
+              <TextBlock Text="A little perspective.&#10;A rather long journey." FontFamily="Georgia,serif" FontSize="28" TextWrapping="Wrap" />
+              <TextBlock Classes="muted" Text="Bring an everyday predicament. Leave with a small, suspiciously Middle-earth-shaped analogy." TextWrapping="Wrap" LineHeight="24" />
+              <WrapPanel Orientation="Horizontal">
+                <Button Content="Too many browser tabs" Margin="0,0,8,8" Click="ExampleClicked" />
+                <Button Content="My code has other plans" Margin="0,0,8,8" Click="ExampleClicked" />
+                <Button Content="Another meeting about meetings" Margin="0,0,8,8" Click="ExampleClicked" />
+              </WrapPanel>
+              <TextBlock Classes="muted" FontSize="12" Text="Entirely on your device. No account. No audience." TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <Border x:Name="AboutPanel" IsVisible="False" Background="#182A22" BorderBrush="#405343" BorderThickness="1" CornerRadius="18" Padding="24">
+        <ScrollViewer>
+          <StackPanel Spacing="18">
+            <TextBlock Text="A wizard of modest means" FontSize="26" FontFamily="Georgia,serif" TextWrapping="Wrap" />
+            <TextBlock Text="The Wandering Wizard turns ordinary life into original Middle-earth analogies. It is a prompted pretrained language model, running on your own CPU." TextWrapping="Wrap" LineHeight="24" />
+            <TextBlock x:Name="VersionInfo" Classes="muted" TextWrapping="Wrap" LineHeight="22" />
+            <TextBlock Text="Your words stay here" Classes="eyebrow" />
+            <TextBlock Text="No network calls, analytics or saved conversations. Chat disappears when you close the app. Copy uses your system clipboard, which may be shared by your operating system. Android backup is disabled." TextWrapping="Wrap" LineHeight="24" />
+            <TextBlock Text="Entertainment, with limits" Classes="eyebrow" />
+            <TextBlock Text="Small models can repeat themselves, miss the joke and invent lore. This is not a factual reference or professional advice. A limited English phrase guard redirects some urgent situations to real-world help; it cannot reliably detect every crisis." TextWrapping="Wrap" LineHeight="24" />
+            <TextBlock Text="Original app and artwork © 2026 Rhys Horner, MIT. Model: Qwen / Alibaba Cloud, Apache-2.0; quantisation by bartowski. Avalonia, LLamaSharp and llama.cpp: MIT. See bundled notices for all dependency licences." TextWrapping="Wrap" Classes="muted" FontSize="13" LineHeight="22" />
+            <TextBlock Text="Unofficial and unaffiliated. Not endorsed by the Tolkien Estate, its publishers or film rights holders. The working name and public distribution remain subject to owner review." TextWrapping="Wrap" Classes="muted" FontSize="13" LineHeight="22" />
+            <Button Content="Back to the journey" Click="AboutClicked" HorizontalAlignment="Left" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Spacing="6" Margin="0,6,0,10">
+      <ProgressBar x:Name="BusyBar" IsVisible="False" IsIndeterminate="True" Height="3" Foreground="#D9BA78" />
+      <TextBlock x:Name="Status" Text="Ready for a small adventure" Classes="muted" FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      <Border x:Name="ErrorPanel" IsVisible="False" Background="#472D28" CornerRadius="10" Padding="12">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="#FFE4D5" AutomationProperties.LiveSetting="Assertive" />
+      </Border>
+    </StackPanel>
+
+    <StackPanel Grid.Row="3" Spacing="8">
+      <Border CornerRadius="14" Background="#1D3027" BorderBrush="#61705C" BorderThickness="1" Padding="8">
+        <Grid RowDefinitions="Auto,Auto">
+          <TextBox x:Name="Input" PlaceholderText="What troubles your corner of the Shire?" AcceptsReturn="True" TextWrapping="Wrap"
+                   MinHeight="64" MaxHeight="140" MaxLength="600" BorderThickness="0" Background="Transparent"
+                   KeyDown="InputKeyDown" AutomationProperties.Name="Your message, up to 600 characters" />
+          <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="4,6,0,0">
+            <TextBlock Text="A short question goes a long way." Classes="muted" FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Button x:Name="StopButton" Grid.Column="1" Content="Stop" IsVisible="False" Click="StopClicked" Margin="0,0,8,0" AutomationProperties.Name="Stop generating" />
+            <Button x:Name="SendButton" Grid.Column="2" Content="Ask the wizard" Classes="primary" Click="SendClicked" AutomationProperties.Name="Send message" />
+          </Grid>
+        </Grid>
+      </Border>
+      <TextBlock Text="Unofficial fantasy entertainment · Replies can be wrong · Ctrl+Enter to send" Classes="muted" FontSize="10" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+    </StackPanel>
+  </Grid>
+</UserControl>

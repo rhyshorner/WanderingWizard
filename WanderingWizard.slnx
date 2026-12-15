@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WanderingWizard.Android/WanderingWizard.Android.csproj" />
+    <Project Path="src/WanderingWizard.App/WanderingWizard.App.csproj" />
+    <Project Path="src/WanderingWizard.Core/WanderingWizard.Core.csproj" />
+    <Project Path="src/WanderingWizard.Desktop/WanderingWizard.Desktop.csproj" />
+    <Project Path="src/WanderingWizard.Evaluate/WanderingWizard.Evaluate.csproj" />
+    <Project Path="src/WanderingWizard.Inference/WanderingWizard.Inference.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WanderingWizard.Tests/WanderingWizard.Tests.csproj" />
+  </Folder>
+</Solution>

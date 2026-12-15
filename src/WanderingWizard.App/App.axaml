@@ -1,0 +1,26 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WanderingWizard.App.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <Fluent2Theme />
+    <Style Selector="TextBlock"><Setter Property="Foreground" Value="#F3EDDF" /></Style>
+    <Style Selector="Button">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Background" Value="#263B31" />
+      <Setter Property="Foreground" Value="#F3EDDF" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#D9BA78" />
+      <Setter Property="Foreground" Value="#14241C" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#BAC8BD" /></Style>
+    <Style Selector="TextBlock.eyebrow">
+      <Setter Property="Foreground" Value="#D9BA78" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="LetterSpacing" Value="2" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Application.Styles>
+</Application>
