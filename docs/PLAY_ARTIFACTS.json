@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "preparedDate": "2026-12-15",
+  "implementationCommit": "1d8d14137b69b27d37f67d9468df3965e4e4a530",
+  "baselineCommit": "c06f8a039596ddc34a26a3febed552b9208b6213",
+  "branch": "play-release-candidate",
+  "applicationId": "com.rhyshorner.wanderingwizard",
+  "versionCode": 2,
+  "minimumApi": 31,
+  "targetApi": 36,
+  "abi": "arm64-v8a",
+  "reportingConfigured": false,
+  "deviceRuntimeVerified": false,
+  "published": false,
+  "artifacts": [
+    {
+      "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab",
+      "bytes": 1016521759,
+      "sha256": "d6d1c521e61e7cc11ba15c322e5560e9a3990c553a046ec310f1d7de2cb1b9fc",
+      "signing": "unsigned; no signing certificates",
+      "delivery": "base plus install-time wizard_model asset pack",
+      "bundletoolValidation": "passed (1.17.0)"
+    },
+    {
+      "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk",
+      "bytes": 1037409132,
+      "sha256": "0d9f870260cf0ae1e00617e89545705a352fd6343a508d9ad989f105fc6ac4d9",
+      "signing": "existing ignored Android debug test key; not production",
+      "delivery": "bundletool universal APK derived from this release AAB",
+      "zipAlignment16KiB": "passed"
+    }
+  ],
+  "modules": [
+    { "name": "base", "uncompressedBytes": 114761355, "zipCompressedBytes": 51010760 },
+    { "name": "wizard_model", "uncompressedBytes": 986049431, "zipCompressedBytes": 965286679 }
+  ],
+  "sizeNote": "ZIP entry totals are not Play Console calculated download sizes.",
+  "model": {
+    "name": "Qwen2.5-1.5B-Instruct Q4_K_M",
+    "bytes": 986048768,
+    "sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370"
+  },
+  "verification": {
+    "coreTestsPassed": 60,
+    "receiverTestsPassed": 4,
+    "uiTestsPassed": 5,
+    "nativePackageAudit": "both packages: 16 ARM64 libraries, ELF LOAD alignment >=16KiB and RELRO checks passed",
+    "manifestAudit": "API/version/permissions/no-backup/no-cleartext checked",
+    "personalitySample": "18 reused prompts: 14 generated, 4 input-guarded; no output guard hits",
+    "receiverPublishDirectory": "artifacts/reports",
+    "liveReportingVerified": false,
+    "android16KiBRuntimeVerified": false
+  }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — local Google Play candidate
+
+- Voluntary in-app report review/confirmation, HTTPS client and undeployed private receiver.
+- Proportionate input/output safeguards, first-use storage checks and one bounded fantasy-personality revision.
+- Offline privacy view, hosting template, store guidance and unsigned Android candidate.
+
+Reporting deployment/configuration, Android runtime acceptance and owner signing/declarations remain mandatory gates; see docs/PLAY_RELEASE_HANDOVER.md. No public release occurred.
+
 ## 0.1.0 — unreleased engineering preview
 
 - Shared forest-and-gold Avalonia chat interface for Windows and Android.
