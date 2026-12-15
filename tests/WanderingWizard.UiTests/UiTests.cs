@@ -56,6 +56,24 @@ public class UiTests
     }
 
     [AvaloniaFact]
+    public async Task UrgentFirstMessageDoesNotPrepareTheModel()
+    {
+        var modelRequested = false;
+        App.App.ResolveModelAsync = _ => { modelRequested = true; throw new FileNotFoundException("No model should be requested."); };
+        var view = new MainView();
+        var window = new Window { Width = 900, Height = 800, Content = view };
+        window.Show();
+        view.FindControl<TextBox>("Input")!.Text = "I cannot breathe and have chest pain.";
+        Click(view.FindControl<Button>("SendButton")!);
+        await WaitUntil(() => view.FindControl<Button>("SendButton")!.IsEnabled);
+        Assert.False(modelRequested);
+        Assert.False(view.FindControl<Border>("ErrorPanel")!.IsVisible);
+        Assert.Contains(SafetyPolicy.UrgentResponse, string.Join(" ", view.GetVisualDescendants().OfType<TextBlock>().Select(x => x.Text)));
+        await view.SuspendAsync();
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public async Task MissingModelShowsRecoverableErrorAndNewConversationWorks()
     {
         App.App.ResolveModelAsync = _ => throw new FileNotFoundException("test missing model");

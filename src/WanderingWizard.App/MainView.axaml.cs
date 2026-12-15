@@ -142,6 +142,13 @@ public partial class MainView : UserControl
         {
             var full = await Task.Run(async () =>
             {
+                // Urgent/harm responses must not wait for asset extraction, hashing or model load.
+                var guarded = SafetyPolicy.GetResponse(input);
+                if (guarded is not null)
+                {
+                    _session?.Clear();
+                    return guarded;
+                }
                 if (_session is null)
                 {
                     var location = await App.ResolveModelAsync(cancellation.Token);
