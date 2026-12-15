@@ -10,13 +10,13 @@ Short description: **A playful offline AI wizard for everyday predicaments and f
 
 Full description:
 
-> Bring an overflowing calendar, a stubborn printer or a mountain of laundry to The Wandering Wizard. This small entertainment chatbot turns everyday predicaments into brief, playful fantasy comparisons using a language model on your device's CPU.
+> Bring an overflowing calendar, a stubborn printer or a mountain of laundry to The Wandering Wizard. Wander through enchanted forests, ancient kingdoms and chaotic taverns, with wizards, dragons and magical quests as playful comparisons for everyday life. This original fantasy-themed novelty AI uses a small language model on your device's CPU.
 >
 > Read replies as they appear, stop a thought, copy an answer or start fresh. Ordinary chat works offline after installation. No account, ads, analytics or remote AI calls. The model is included in the installation; first use needs extra space to prepare it locally.
 >
 > Use Report on a reply to review and voluntarily send that selected reply, a reason, optional comments and app/model versions to the developer over HTTPS. Your question and other chat messages are not included. Nothing is automatically sent.
 >
-> Small models can miss the joke, repeat themselves or invent details. This is adult-oriented fantasy entertainment, not professional advice, crisis care or a reliable factual reference. Content guards have limits. Unofficial and unaffiliated with third-party fictional properties.
+> Small models can miss the joke, repeat themselves or invent details. This is adult-oriented fantasy entertainment, not professional advice, crisis care or a reliable factual reference. Content guards have limits.
 
 Publish only after reporting is configured and accepted. Do not claim guaranteed humour/lore accuracy, comprehensive safety, low-RAM performance, zero data collection, or that every interaction stays offline. No marketing towards children. Category proposal: Entertainment; owner chooses Console category/tags and approves title/markets.
 
@@ -58,7 +58,7 @@ Proposed target audience **18+ only**; not Families/Designed for Families, no ch
 ## Owner submission sequence
 
 1. Deploy/approve the report receiver and configure endpoint/privacy contact/retention/public policy as in REPORTING.md. Do not submit an AAB with unavailable Report.
-2. Approve working name/IP, original assets, model/dependency attribution and listing text. No trademark search or legal clearance is claimed; optional Middle-earth names can still appear in generated text.
+2. Approve working name/IP, original assets, model/dependency attribution and listing text. Current personality requests original general fantasy and avoids named fictional properties; model output cannot be guaranteed to follow every instruction. No trademark search or legal clearance is claimed. Initial response quality is owner-accepted subject to safety; further personality optimisation is not a release requirement.
 3. Complete the concise device checklist in the release handover, including offline first-use/model extraction, streaming/stop, backgrounding, live reporting, low memory/storage and16KB runtime. Capture actual Android screenshots and review content/safety quality.
 4. Rebuild with `Package-Android.ps1 -BundleOnly -RequireConfiguredReporting`; verify integrity. Owner signs the AAB with an approved upload key outside Git using the installed JDK's `jarsigner`, verifies the signature, and configures Play App Signing. Never use `.cache/android/debug.keystore` as production identity. Keep signing passwords/certificates out of shell history, source and this chat.
 5. In Play Console create/select the app, verify permanent ID, upload only the signed AAB to internal testing, inspect delivery/size/page warnings and install all asset splits. No credentials, restricted app access or account are needed to use chat; give reviewers explicit Report steps and disclose the model preparation delay.

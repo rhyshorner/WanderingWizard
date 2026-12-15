@@ -2,6 +2,9 @@
 
 ## 0.2.0 — local Google Play candidate
 
+- Android keyboard-aware composer, dismiss on submission, manual-only mobile input refocusing and preserved desktop focus behaviour.
+- Original general fantasy positioning with personality `fantasy-1`; historical experiment evidence retained.
+
 - Physical-device corrections: dynamic Android JNI registration and the correct llama.cpp ABI revision for LLamaSharp0.30.0.
 
 - Voluntary in-app report review/confirmation, HTTPS client and undeployed private receiver.

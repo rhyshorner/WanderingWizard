@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
 
-**Current work: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** adds explicitly confirmed reports, content guards and a bounded personality improvement. [Physical S22 startup, model preparation, real inference and cold relaunch now pass](docs/ANDROID_STARTUP_FIX.md). Live reporting/contact/retention,16KB runtime/split delivery, broader Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. The engineering-preview description and measurements below document the preserved original experiment at `c06f8a0`; see the candidate handover for current behaviour.
+**Current: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** uses original general fantasy positioning, Android keyboard-aware layout, voluntary reports and local content guards. Initial response quality is owner-accepted subject to safety. Live reporting/contact/retention,16KB runtime/split delivery, broader Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. Original experiment measurements and failures below preserve the `c06f8a0` checkpoint; current evidence is in the handover.
 
-Your inbox has become a council. Your printer has chosen darkness. Your Monday has packed for Mordor.
+Your inbox has become a royal council. Your printer guards a dragon's hoard. Your Monday has wandered into an enchanted forest.
 
-**The Wandering Wizard** is a small offline chatbot that connects everyday predicaments to Tolkien's Middle-earth through locally generated analogies. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry.
+**The Wandering Wizard** is an original fantasy-themed offline novelty AI that turns everyday predicaments into playful comparisons with wizards, dragons, enchanted forests, ancient kingdoms, taverns and magical quests. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry. A little perspective. A rather long journey.
 
 **Original experiment status at c06f8a0: engineering preview, not release ready.** Windows inference and shared UI automation worked; Windows ZIP/MSIX and Android ARM64 APK/AAB packaging were implemented. Android was not device-tested at that checkpoint. The evaluated small models repeatedly invented lore and produced weak comparisons, so the original personality quality target remained unmet. Nothing was submitted to a store. See [current progress](PROGRESS.md), [baseline verification](docs/VERIFICATION.md) and [original owner handover](docs/OWNER_HANDOVER.md).
 
@@ -21,7 +21,7 @@ These are actual compiled Avalonia controls captured using Skia on the headless 
 - Limited English urgent-situation guards that bypass the entertainment model.
 - Bundled model, no runtime downloads and no saved conversation files.
 
-The model is prompted, not custom-trained. It can be repetitive, irrelevant or wrong. For example, the retained evaluation sometimes compares too many unrelated situations to Frodo carrying the Ring, and sometimes invents events. Passing structural tests does not make those answers good. All [original prompts, outputs and rubric](docs/evaluation/RUBRIC.md) are available for inspection.
+The model is prompted, not custom-trained. It can be repetitive, irrelevant or wrong. Current response quality is owner-accepted for the initial release, subject to safety requirements. Historical franchise-specific experiments and failures remain in the [original prompts, outputs and rubric](docs/evaluation/RUBRIC.md). Current personality `fantasy-1` requests original general fantasy comparisons; no further model research or tuning was performed.
 
 ### Try the preview
 
@@ -29,7 +29,7 @@ Local artifacts are under `artifacts/`; this repository has no public release/do
 
 Windows: verify SHA256SUMS.txt, extract the entire portable ZIP and run `WanderingWizard.exe`. The self-contained build includes .NET, CPU native libraries, app-local Visual C++ runtime files and the verified model. Keep the extracted files together. Delete that directory to uninstall. The unsigned MSIX is for owner testing; see [Windows instructions](docs/store/MICROSOFT_STORE.md) before installation.
 
-Android: use the test-signed ARM64 APK on Android 12/API 31 or newer. Target SDK is API 36. Installation and runtime testing are still pending. The unsigned AAB uses an install-time model pack and requires owner signing/testing before any submission. Uninstall through Android Settings. See [Android instructions](docs/store/GOOGLE_PLAY.md).
+Android: use the test-signed ARM64 APK on Android 12/API 31 or newer. Target SDK is API 36. Targeted physical S22 startup/inference checks pass; current keyboard usability and publication evidence are in the [release handover](docs/PLAY_RELEASE_HANDOVER.md). The unsigned AAB uses an install-time model pack and requires owner signing/testing before any submission. Uninstall through Android Settings. See [Android instructions](docs/store/GOOGLE_PLAY.md).
 
 The selected model is approximately 986 MB before packaging. Android additionally copies it into private storage for mmap inference. No validated minimum RAM specification exists. Tests used an Intel Core 5 210H with about 31.6 GiB installed RAM; 8 GB/4 GB Windows and mobile performance remain untested. The final 60-case Windows evaluation measured roughly **1.94 seconds median per generated reply** and **1.11 GiB peak process working set**, using four CPU threads. These are observations on the development machine, not device guarantees or decode-only benchmarks. See [model evaluation](MODEL_CARD.md).
 
@@ -65,4 +65,4 @@ Prompts/replies stay in memory on the device. Android backgrounding cancels gene
 
 This repository was produced from a single detailed human specification as an autonomous engineering experiment. Its useful result includes evidence of what failed: a working inference pipeline and attractive UI did not automatically yield an entertaining small model. The [case study — One Prompt, Two Platforms](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) separates AI implementation, automated checks, owner input and unverified work.
 
-Original code/artwork: [MIT](LICENSE). Models, fonts, runtimes and dependencies retain their [separate licences](THIRD_PARTY_NOTICES.md). The working name and Tolkien references require [owner/IP review](docs/LEGAL_CONSIDERATIONS.md). Unofficial and unaffiliated; not endorsed by the Tolkien Estate, publishers or film rights holders.
+Original code/artwork: [MIT](LICENSE). Models, fonts, runtimes and dependencies retain their [separate licences](THIRD_PARTY_NOTICES.md). The working name, generated content and public distribution require [owner/IP review](docs/LEGAL_CONSIDERATIONS.md); no legal clearance is claimed. Current positioning uses an original general fantasy identity. Historical experiment documents retain their original context.

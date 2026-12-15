@@ -19,7 +19,7 @@ if (args.Length > 2 && args[2] == "--diagnose")
     using var weights = await LLama.LLamaWeights.LoadFromFileAsync(parameters);
     var executor = new LLama.StatelessExecutor(weights, parameters) { ApplyTemplate = true, SystemMessage = "You are a helpful assistant." };
     var settings = new LLama.Common.InferenceParams { MaxTokens = 100, SamplingPipeline = new LLama.Sampling.DefaultSamplingPipeline { Temperature = 0.3f, Seed = 42 } };
-    await foreach (var chunk in executor.InferAsync("Give a funny two-sentence comparison between a very slow computer and the journey to Mordor. /no_think", settings)) Console.Write(chunk);
+    await foreach (var chunk in executor.InferAsync("Give a funny two-sentence comparison between a very slow computer and a quest through an enchanted forest. /no_think", settings)) Console.Write(chunk);
     Console.WriteLine();
     return 0;
 }

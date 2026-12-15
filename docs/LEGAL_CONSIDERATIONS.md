@@ -1,5 +1,7 @@
 # Distribution considerations — owner review required
 
+Current release positioning is original general fantasy; the named-franchise discussion below preserves the original experiment's historical scope. Current prompts and public listing text no longer request franchise references. Working-name, generated-content and distribution review remain owner responsibilities; no legal clearance is claimed.
+
 No legal clearance is claimed. This record identifies engineering provenance and unresolved approval requirements; it is not legal advice. Sources checked 15 December 2026.
 
 The Wandering Wizard is a provisional name. The mark, winding path, star/staff icon and wordmark are original project artwork, under the source MIT licence. No official logos, screenshots, maps, actor likenesses or extracted franchise assets are used. Typeface licences remain separate (Inter SIL OFL; system Georgia is referenced but not copied into packages). Original code uses MIT, not a blanket licence for third-party models or dependencies.

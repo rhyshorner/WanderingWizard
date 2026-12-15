@@ -8,7 +8,7 @@ public sealed record ChatMessage(string Role, string Content);
 
 public static partial class Personality
 {
-    public const string Version = "trail-1";
+    public const string Version = "fantasy-1";
     public static string SystemPrompt { get; } = Read();
     private static string Read()
     {

@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="WanderingWizard.App.MainView" Background="#101B18" FontFamily="Inter" FontSize="15">
+  <InputPaneAwareDecorator x:Name="KeyboardLayout" Behavior="None">
   <Grid Margin="20,16" MaxWidth="900" RowDefinitions="Auto,*,Auto,Auto">
     <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
       <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
@@ -47,7 +48,7 @@
             <TextBlock Text="Entertainment, with limits" Classes="eyebrow" />
             <TextBlock Text="Small models can repeat themselves, miss the joke and invent lore. This is not a factual reference or professional advice. Limited English input/output guards can miss unsafe content and flag harmless text. Use Report for inappropriate replies; it is not an emergency service." TextWrapping="Wrap" LineHeight="24" />
             <TextBlock Text="Original app and artwork © 2026 Rhys Horner, MIT. Model: Qwen / Alibaba Cloud, Apache-2.0; quantisation by bartowski. Avalonia, LLamaSharp and llama.cpp: MIT. See bundled notices for all dependency licences." TextWrapping="Wrap" Classes="muted" FontSize="13" LineHeight="22" />
-            <TextBlock Text="Unofficial and unaffiliated. Not endorsed by the Tolkien Estate, its publishers or film rights holders. The working name and public distribution remain subject to owner review." TextWrapping="Wrap" Classes="muted" FontSize="13" LineHeight="22" />
+            <TextBlock Text="An original fantasy-themed novelty app: wizards, dragons, enchanted forests, ancient kingdoms, taverns and magical quests. The working name and public distribution remain subject to owner review; no legal clearance is claimed." TextWrapping="Wrap" Classes="muted" FontSize="13" LineHeight="22" />
             <Button Content="Back to the journey" Click="AboutClicked" HorizontalAlignment="Left" />
           </StackPanel>
         </ScrollViewer>
@@ -75,7 +76,7 @@
           </Grid>
         </Grid>
       </Border>
-      <TextBlock Text="Unofficial fantasy entertainment · Replies can be wrong · Ctrl+Enter to send" Classes="muted" FontSize="10" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+      <TextBlock Text="Original fantasy entertainment · Replies can be wrong · Ctrl+Enter to send" Classes="muted" FontSize="10" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
     </StackPanel>
 
     <Border x:Name="ReportPanel" Grid.Row="0" Grid.RowSpan="4" IsVisible="False" Background="#182A22" CornerRadius="18" Padding="20" BorderBrush="#61705C" BorderThickness="1" KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.Name="Content report">
@@ -100,4 +101,5 @@
       </ScrollViewer>
     </Border>
   </Grid>
+  </InputPaneAwareDecorator>
 </UserControl>

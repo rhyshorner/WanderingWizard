@@ -1,5 +1,7 @@
 # Model card — preview selection
 
+Current positioning is original general fantasy (`fantasy-1`); the owner accepts initial response quality subject to safety. The comparisons and franchise-specific failures below are historical evidence. This positioning update uses the same model and engine, with no new model research or tuning.
+
 0.2.0 retains this exact model/quantisation/hash. Its one bounded prompt revision and representative comparison are in [PLAY_COMPARISON.md](docs/evaluation/PLAY_COMPARISON.md); the earlier shire-3/full-dataset measurements below document c06f8a0. No new model or fine-tuning was used for the Play candidate.
 
 The application is a **prompted pretrained model**, not a newly trained model. No fine-tuning, retrieval, network tools or vision inputs are implemented. Public release quality acceptance has not passed.

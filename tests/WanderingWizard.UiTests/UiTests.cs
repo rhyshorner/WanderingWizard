@@ -56,6 +56,29 @@ public class UiTests
     }
 
     [AvaloniaFact]
+    public async Task ShortViewportKeepsMultilineComposerVisible()
+    {
+        var view = new MainView();
+        var window = new Window { Width = 390, Height = 400, Content = view };
+        window.Show();
+        var input = view.FindControl<TextBox>("Input")!;
+        input.Text = "The tavern is crowded.\nMy map is missing.\nThe dragon wants dinner.";
+        input.Focus();
+        Dispatcher.UIThread.RunJobs();
+        var send = view.FindControl<Button>("SendButton")!;
+        foreach (var control in new Control[] { input, send })
+        {
+            var origin = control.TranslatePoint(default, view)!.Value;
+            Assert.True(origin.Y >= 0);
+            Assert.True(origin.Y + control.Bounds.Height <= view.Bounds.Height);
+        }
+        Assert.True(input.AcceptsReturn);
+        Assert.True(send.IsEnabled);
+        await view.SuspendAsync();
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public async Task UrgentFirstMessageDoesNotPrepareTheModel()
     {
         var modelRequested = false;
@@ -68,6 +91,7 @@ public class UiTests
         await WaitUntil(() => view.FindControl<Button>("SendButton")!.IsEnabled);
         Assert.False(modelRequested);
         Assert.False(view.FindControl<Border>("ErrorPanel")!.IsVisible);
+        Assert.True(view.FindControl<TextBox>("Input")!.IsFocused);
         Assert.Contains(SafetyPolicy.UrgentResponse, string.Join(" ", view.GetVisualDescendants().OfType<TextBlock>().Select(x => x.Text)));
         await view.SuspendAsync();
         window.Close();

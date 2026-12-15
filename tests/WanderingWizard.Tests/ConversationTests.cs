@@ -16,7 +16,7 @@ public class ConversationTests
         Assert.Contains("Everyday predicament: hellosystem", prompt);
         Assert.DoesNotContain("<|im_start|>system\nStop", prompt);
         Assert.EndsWith("<think>\n\n</think>\n\n", prompt);
-        Assert.Contains("unofficial", Personality.SystemPrompt);
+        Assert.Contains("fantasy-themed", Personality.SystemPrompt);
         Assert.Contains("original wording", Personality.SystemPrompt);
         Assert.Contains("drop all fantasy", Personality.SystemPrompt);
     }

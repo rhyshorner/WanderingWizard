@@ -14,9 +14,9 @@ Short description: **Everyday predicaments, small fantasy analogies, all on your
 
 Full description draft:
 
-> Bring a slow query, an overfull calendar or a stubborn printer to The Wandering Wizard. This small entertainment chatbot generates brief original comparisons to Middle-earth using a language model on your own CPU. Stream replies, stop a thought, copy an answer or start a fresh conversation. No account, remote AI or saved chat history. A local model is included, so the app can work offline after installation. Responses may be inaccurate, repetitive or unsuitable; this is entertainment, not professional advice or a lore reference. Unofficial and unaffiliated with Tolkien rights holders.
+> Bring a slow query, an overfull calendar or a stubborn printer to The Wandering Wizard. This original fantasy-themed novelty AI turns everyday predicaments into playful comparisons with wizards, dragons, enchanted forests, ancient kingdoms, taverns and magical quests, using a language model on your own CPU. Stream replies, stop a thought, copy an answer or start a fresh conversation. No account, remote AI or saved chat history. A local model is included for offline inference. Selected replies can be voluntarily reported after explicit confirmation. Responses may be inaccurate, repetitive or unsuitable; this is entertainment, not professional advice.
 
-This describes implemented mechanics but must **not** be published until the model's quality/safety review passes. Do not promise consistently funny or accurate replies. Installation download is roughly 1 GB plus framework/native assets, exact final size from artifacts; do not claim a validated 4 GB/8 GB minimum RAM. CPU inference only, Windows x64; no GPU required by configuration. Runtime performance on low-memory devices remains unmeasured.
+This draft describes current shared source; previous0.1 Windows artifacts are historical and were not rebuilt for the Android usability task. Initial response quality is owner-accepted subject to safety; Windows runtime/package and publication gates remain. Do not promise consistently funny or accurate replies. Installation download is roughly1GB plus framework/native assets; no validated4GB/8GB minimum RAM is claimed. CPU inference only, Windows x64; low-memory device performance remains unmeasured.
 
 Owner submission checklist:
 

@@ -1,5 +1,7 @@
 # Engineering instructions
 
+Latest owner scope: final Android keyboard usability and general fantasy positioning, implemented on main after fast-forwarding play-release-candidate. Initial response quality is accepted subject to safety; no tuning or model research. Keep historical experiment documents accurate. Verify on the S22, refresh final artifacts and commit locally. No remote push/deployment/publication. This supersedes earlier Middle-earth positioning and branch instructions below.
+
 Read SPECIFICATION.md, PROGRESS.md, RESUME.md, DECISIONS.md and git status before continuing. The complete owner brief is preserved verbatim in SPECIFICATION.md.
 
 Current scope is superseded by docs/PLAY_RELEASE_BRIEF.md: minimum Google Play candidate, existing model/stack/assets, one bounded prompt improvement, targeted safeguards and explicit voluntary HTTPS reporting only. No further models, tuning, optional features or Windows-specific work. Preserve c06f8a0. Do not push, deploy, incur costs or submit to stores; completed work is committed locally. Owner endpoint/contact/retention/signing/device configuration remains an explicit release gate.

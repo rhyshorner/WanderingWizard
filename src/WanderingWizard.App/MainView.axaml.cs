@@ -28,6 +28,7 @@ public partial class MainView : UserControl
     public MainView()
     {
         InitializeComponent();
+        if (OperatingSystem.IsAndroid()) KeyboardLayout.Behavior = InputPaneAwareBehavior.Resize;
         VersionInfo.Text = $"App {ProductInfo.Version} · Personality {Personality.Version}\nModel {ProductInfo.Model}\nLLamaSharp 0.30.0 · llama.cpp 815a2a59\nCPU only · 2048-token context · 160-token reply limit";
         ReportingInfo.Text = DescribeReporting();
         using (var privacy = new StreamReader(Avalonia.Platform.AssetLoader.Open(new Uri("avares://WanderingWizard.App/Assets/privacy.txt")) ))
@@ -82,7 +83,13 @@ public partial class MainView : UserControl
         AboutPanel.IsVisible = false;
         Status.Text = "A fresh page. The road is yours.";
         Input.Text = "";
-        Input.Focus();
+        RestoreDesktopInputFocus();
+    }
+
+    private void RestoreDesktopInputFocus()
+    {
+        if (OperatingSystem.IsAndroid()) TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
+        else Input.Focus();
     }
 
     private void SetBusy(bool value)
@@ -142,6 +149,7 @@ public partial class MainView : UserControl
     private async Task SendAsync(string input)
     {
         if (input.Length > ConversationSession.MaxInputCharacters) return;
+        if (OperatingSystem.IsAndroid()) TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
         SetBusy(true);
         ErrorPanel.IsVisible = false;
         AboutPanel.IsVisible = false;
@@ -225,7 +233,7 @@ public partial class MainView : UserControl
             _cancellation = null;
             if (_reportButtons.TryGetValue(reply, out var report)) report.IsEnabled = !string.IsNullOrWhiteSpace(reply.Text);
             SetBusy(false);
-            Input.Focus();
+            if (!OperatingSystem.IsAndroid()) Input.Focus();
         }
     }
 
