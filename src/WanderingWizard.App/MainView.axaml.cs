@@ -260,8 +260,8 @@ public partial class MainView : UserControl
     {
         var settings = App.Reporting.Settings;
         return settings.Destination is null
-            ? "Reporting is unavailable in this build. No report is sent. Developer contact and reporting destination must be configured before public release."
-            : $"Reports go to {settings.Destination.Host}. Report retention: {settings.RetentionDays} days. Contact for privacy/deletion: {settings.DeveloperContact ?? "not configured"}. Public privacy policy: {settings.PrivacyPolicyUrl ?? "not configured"}.";
+            ? "Reporting is unavailable in this build. Nothing is sent. The full privacy policy and developer contact are available in About."
+            : $"Destination: {settings.Destination.Host}. Report expiry: {settings.RetentionDays} days, subject to service availability; pauses may delay cleanup/deletion or prevent reporting. Request deletion using your receipt: {settings.DeveloperContact ?? "not configured"}. Public privacy policy: {settings.PrivacyPolicyUrl ?? "not configured"}.";
     }
 
     private void OpenReport(TextBlock body)
@@ -271,7 +271,7 @@ public partial class MainView : UserControl
         ReportReasonBox.SelectedIndex = -1;
         ReportComments.Text = "";
         ReportConfirmed.IsChecked = false;
-        ReportDisclosure.Text = $"Sent data: this reply, reason, optional comments, app {ProductInfo.Version} and model {ProductInfo.Model}. No prompt, chat history or device identifier. The server sees your connection IP; the supplied receiver does not store it.\n{DescribeReporting()}";
+        ReportDisclosure.Text = $"Optional report to Rhys Horner over HTTPS through Supabase: this reply, reason, optional comments, app {ProductInfo.Version}, model {ProductInfo.Model}, a random receipt ID and a technical validation flag. Your question, other messages and persistent device identifiers are not added. Supabase stores reports privately in a Sydney database; infrastructure processing can occur elsewhere and may log your IP, request diagnostics and IP-derived location. Used for private safety review, not advertising or model training. Full privacy policy in About.\n{DescribeReporting()}";
         ReportStatus.Text = "Nothing has been sent.";
         ReportSendButton.IsEnabled = App.Reporting.Settings.Destination is not null;
         ReportPanel.IsVisible = true;

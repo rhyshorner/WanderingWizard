@@ -28,6 +28,17 @@ Owner-confirmed natural execution (16 December 2026, 09:17 AEDT); recorded from 
 
 Scheduler acceptance is passed. No schedule change was used to manufacture evidence. Free-plan pauses still interrupt availability and delay expiry as described in [README.md](README.md). The separately prepared health monitor does not monitor Cron execution.
 
+## Health monitoring — owner-confirmed results
+
+Recorded 16 December 2026 from owner confirmation, not new agent requests in this task:
+
+- Hosted health endpoint verification succeeded.
+- GitHub Actions manual run **#1 succeeded**, duration **9 seconds**.
+- Email notifications configured for **failed workflows only**.
+- **Unverified:** natural scheduled GitHub Actions execution and actual failure-email delivery. Configuration alone does not prove an email was sent or received.
+
+This confirms owner activation of the health route/manual workflow; it does not establish uptime, scheduled monitoring or alert delivery. No deliberate failure, notification email, deployment or report submission was triggered in this privacy task.
+
 ## Remaining release checks
 
-Current APK/AAB reporting remains unconfigured. Approved developer contact/privacy/processor/retention disclosures, future authorised application configuration/rebuild and physical-device voluntary reporting acceptance remain separate release gates. This check does not establish uptime or store readiness.
+Current APK/AAB reporting remains unconfigured. Owner-approved developer/contact/endpoint/30-day/Supabase details are now in the prepared policy and Play disclosures. Policy approval/public hosting, final provider-log/Data safety review, future authorised app configuration/rebuild and physical-device voluntary reporting acceptance remain release gates. This check does not establish uptime or store readiness.

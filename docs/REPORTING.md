@@ -1,10 +1,23 @@
 # Reporting operator setup
 
-Current preferred deployment is the [Supabase backend](../supabase/README.md) for project `ioaeedofjucocjetdkmb`: private RLS-protected storage, anonymous submit-report function, persistent global limiter/receipts and30-day cleanup. Owner deployed it; [hosted acceptance](../supabase/HOSTED_ACCEPTANCE.md) passed HTTP/client/storage/access/deletion/expiry checks and owner-confirmed natural Cron execution. The new read-only health monitor is prepared locally and awaits owner activation. Current app configuration/artifacts remain unchanged and unconfigured. Follow its activation/Free-pausing instructions. The C# implementation below is retained as an **undeployed alternative**, not the preferred hosting plan. Both use the existing client consent/receipt contract.
+Current deployment is the [Supabase backend](../supabase/README.md) for project `ioaeedofjucocjetdkmb`: private RLS-protected storage, anonymous submit-report function, persistent global limiter/receipts and30-day cleanup. [Hosted acceptance](../supabase/HOSTED_ACCEPTANCE.md) includes HTTP/client/storage/access/deletion/expiry checks and owner-confirmed natural Cron execution. Owner also confirms healthy endpoint verification/manual Actions run #1 (9 seconds) and failed-workflow-only email configuration; scheduled Actions execution and actual failure-email delivery remain unverified. App reporting configuration/artifacts remain unchanged and unconfigured. The C# implementation below is retained as an **undeployed alternative**. Both use the existing client consent/receipt contract.
 
 0.2.0 includes in-app report review/confirmation, an HTTPS client and a small ASP.NET receiver. The alternative ASP.NET receiver is undeployed. `src/WanderingWizard.App/Assets/reporting.json` has no endpoint/contact. **App reporting/privacy configuration and device acceptance remain mandatory release blockers.** Normal inference is independent of the receiver.
 
-Payload: random per-report ID, selected reply (2400-character cap), reason, optional comments (500), app/model versions. No prompt/history/device ID. One explicit POST, no cookies/redirects, 15-second timeout, no automatic retry/disk queue. Success requires HTTP201 plus `accepted:true` and the matching persisted-report receipt. Failure/timeout says receipt is unknown. Identical manual retries reuse the ID; conflicts are rejected.
+Payload: random per-report ID, selected reply (2400 UTF-16 units), reason, optional comments (500), app/model versions and the serializer's computed isValid flag (discarded by Supabase). No separate prompt/history/persistent device ID field; reply/comments may contain personal information. One explicit POST, no cookies/redirects, 15-second timeout, no automatic retry/disk queue. Success requires HTTP201 plus `accepted:true` and the matching persisted-report receipt. Failure/timeout says receipt is unknown. Identical manual retries reuse the ID; conflicts are rejected. Supabase infrastructure handles IP/request/diagnostic records separately; the backend limiter itself uses global minute counters, not IPs.
+
+Owner-approved future configuration is recorded below **for reference only**. Do not apply it to production reporting.json until the [revised policy](../PRIVACY.md) is approved and publicly accessible at the proposed URL. No policy publication or URL-availability verification was performed. Then separately authorise application configuration/rebuild and physical-device voluntary-report acceptance.
+
+```json
+{
+  "endpoint": "https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report",
+  "developerContact": "rhyshorner@gmail.com",
+  "retentionDays": 30,
+  "privacyPolicyUrl": "https://www.rhyshorner.com/wanderingwizard/privacy/"
+}
+```
+
+Reports target 30-day live-store expiry subject to service availability, not an absolute deletion deadline or a provider-log/backup promise. Review the [proposed Data safety answers and official sources](store/GOOGLE_PLAY.md) before release, including actual provider logs/exports. Developer identity: Rhys Horner; hosting processor: Supabase Free, Sydney database region, with potentially global infrastructure processing.
 
 Receiver `src/WanderingWizard.Reports`: HTTPS-only `POST /api/reports`, no read/list/admin routes; unknown JSON members rejected; 16 KiB request limit; 5 requests/IP/minute and 100 globally/minute; no embedded app-wide secret pretending to authenticate public clients. IP is a transient limiter key, not saved in reports. Atomic private JSON storage has a 10,000-report cap. Default expiry30 days, checked hourly. No report-body/IP application logs or analytics. This is a **single-process** file store. A proxy must not accept spoofed forwarded IP headers; without proxy configuration the service conservatively limits the proxy address as one client. Infrastructure logs, disk ACLs, encryption, backups and monitoring are operator responsibilities.
 

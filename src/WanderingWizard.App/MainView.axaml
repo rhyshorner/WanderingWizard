@@ -83,14 +83,14 @@
       <ScrollViewer>
         <StackPanel Spacing="12">
           <TextBlock Text="Report this reply" FontSize="25" FontFamily="Georgia,serif" />
-          <TextBlock Text="Review what will be sent. Your question and other messages are not included. Avoid adding personal information." TextWrapping="Wrap" Classes="muted" />
+          <TextBlock Text="Reporting is optional. Review this reply: it may repeat information from your question. Your question and other messages are not attached separately. Avoid personal or sensitive information." TextWrapping="Wrap" Classes="muted" />
           <Border Padding="12" Background="#101B18" CornerRadius="10"><ScrollViewer MaxHeight="160" HorizontalScrollBarVisibility="Disabled"><TextBlock x:Name="ReportResponse" TextWrapping="Wrap" /></ScrollViewer></Border>
           <TextBlock Text="Reason" />
           <ComboBox x:Name="ReportReasonBox" HorizontalAlignment="Stretch" MinHeight="44" AutomationProperties.Name="Report reason" />
           <TextBox x:Name="ReportComments" PlaceholderText="Optional comments (up to 500 characters)" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="500" MinHeight="72" MaxHeight="120" AutomationProperties.Name="Optional report comments" />
           <TextBlock x:Name="ReportDisclosure" TextWrapping="Wrap" Classes="muted" FontSize="13" />
-          <CheckBox x:Name="ReportConfirmed" MinHeight="44" AutomationProperties.Name="Confirm selected report data may be sent">
-            <TextBlock Text="I confirm sending this reply, reason, comments and app/model versions to the developer." TextWrapping="Wrap" />
+          <CheckBox x:Name="ReportConfirmed" MinHeight="44" AutomationProperties.Name="Consent to optional report data leaving this device">
+            <TextBlock Text="I choose to send the disclosed report data to Rhys Horner through Supabase. I understand it will leave my device." TextWrapping="Wrap" />
           </CheckBox>
           <TextBlock x:Name="ReportStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
           <WrapPanel>

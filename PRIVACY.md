@@ -1,39 +1,49 @@
-# Privacy policy — The Wandering Wizard 0.2.0
+# Privacy policy — The Wandering Wizard
 
-Prepared 15 December 2026. Describes the supplied implementation, pending operator approval. **Do not publish this template until the contact, reporting host, retention and hosting practices below are confirmed.**
+Last updated: 16 December 2026. Developer and reporting operator: Rhys Horner. Privacy and report-deletion contact: rhyshorner@gmail.com
 
-Developer/operator: Rhys Horner. Privacy/deletion contact: **OWNER_APPROVED_PRIVACY_CONTACT**. Policy URL: **OWNER_APPROVED_HTTPS_PRIVACY_URL**. Reporting host: **OWNER_APPROVED_HTTPS_REPORTING_HOST**. These are placeholders, not functioning addresses.
+Policy address: https://www.rhyshorner.com/wanderingwizard/privacy/
 
-## Offline conversations
+## On-device conversations
 
-Questions and replies are processed locally. Ordinary chat and inference work without internet. There are no accounts, advertising, analytics, tracking SDKs or remote AI calls. The app does not automatically send conversations, prompts, generated replies or device identifiers to the developer.
+AI inference takes place entirely on your device using the model included with the installation. Ordinary chat needs no internet connection or account. There is no advertising, analytics or tracking SDK, remote AI service, or automatic upload of conversations. You can use chat without ever submitting a report. The separate, optional network reporting feature is described below; some builds leave it unavailable.
 
-Chat is held in memory, not intentionally saved as conversation files. New clears it. Closing clears it; Android backgrounding cancels generation and releases model/context. Visible chat can remain after backgrounding while the next question starts fresh. Your OS may retain memory pages, crash dumps or app-switcher images under its own policies. Android app backup is disabled.
+Questions and replies are held in application memory rather than saved as chat-history files. New conversation clears them. Closing the app clears its conversation state; Android backgrounding cancels generation and releases model context, although visible text may remain until the app is closed or a new conversation begins. Your operating system may retain memory pages, crash records or app-switcher images under its own policies. Android app backup is disabled. First use prepares the installed model in private storage, without downloading it; uninstall removes that app-private copy.
 
-The model is bundled with installation. Android copies it into private storage for local inference; no runtime model download occurs. Uninstall removes that copy. This entertainment app is intended for adults, not professional advice or crisis care.
+Copy reply writes text to your operating system clipboard. Clipboard history, synchronisation and access by other apps are controlled by your operating system. Copy does not submit a report. The app has no automatic update or telemetry service. Developer acquisition/evaluation tools are separate from the installed app.
 
-## Voluntary reports
+## Optional content reports
 
-Report opens an in-app review screen. Nothing is submitted until you choose a reason, review the selected reply/disclosure, check confirmation and press Submit report. This is the app's only online feature. If reporting is unconfigured, the app says it is unavailable and sends nothing.
+Report opens a review screen. Nothing is transmitted by the reporting feature unless you select a reason, review the information, check the consent box and press Submit report. Declining has no effect on offline chat. If reporting is unavailable, the app says so and does not attempt a submission. Reading the bundled privacy policy works offline.
 
-A report contains the selected assistant reply, reason, optional comments, app/model versions and a random report receipt ID. Identical manual retries reuse that ID; it is not a device/installation identifier. The server adds receipt time. Your question, other messages, device identifier, clipboard, files, account or location are not added. A reply/comments may themselves contain information you supplied: review them before sending and avoid sensitive information.
+The report request contains the selected assistant reply (up to 2,400 UTF-16 text units), selected reason, optional comments (up to 500), app version, model version and a random per-report ID that becomes your deletion receipt. A technical validation flag, isValid, is also transmitted by the client serializer and discarded by the receiver. Manual retries of the same report reuse its ID; it is not an account, installation or persistent device identifier. The server adds the time it first receives the report.
 
-Reports travel over HTTPS to the approved developer-controlled destination. The receiving host sees your connection IP. The supplied receiver uses IP temporarily in memory for abuse limits, does not store it in report files and does not log bodies/raw IPs. The operator must confirm any additional hosting/proxy/access-log/backup practices before release.
+Your question and other chat messages are not attached separately. No name, email address, account, advertising ID, persistent device ID, files, contacts or GPS location is added to the report payload. However, the selected reply may repeat information from your question, and you control the comments. Review both and avoid personal or sensitive information. Network connection information is processed separately as explained below.
 
-Reports are used to review inappropriate content and improve safeguards. They are not published, sold, used for advertising or sent to remote AI providers. Hosting processors must be assessed for the operator's disclosure obligations. A failed/timed-out submission may have reached the server without its acknowledgement reaching you; the app says receipt is unknown and never invents success. Reports are not queued on disk or automatically retried. Closing reporting discards its draft from app state.
+Reports are sent over HTTPS to https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report for private review by Rhys Horner, using Supabase as the hosting/processing provider. Reports help review inappropriate content and improve safeguards. The developer does not publish or sell reports, use them for advertising or behavioural analytics, train the model on them, or send them to a remote AI service. Reports are not publicly readable; database permissions and row-level security restrict access. HTTPS protects transmission but is not end-to-end encryption against the developer or hosting provider, who process the report.
 
-## Retention and deletion
+A failed or timed-out submission may already have reached storage without its receipt reaching you. The app reports an unknown receipt rather than claiming success. It creates no background upload queue or automatic retry. Closing the report screen discards its draft from app state.
 
-The supplied receiver defaults to 30 days, with hourly expiry cleanup and a bounded private storage quota. The operator must approve retention, set the same period in receiver/app disclosures and align backups/access logs. This proposed default is not approval of a production deployment.
+## Supabase infrastructure and diagnostic records
 
-Request report deletion through **OWNER_APPROVED_PRIVACY_CONTACT** using its receipt ID. No account is required. The app creates no local chat-history file requiring a developer deletion request. No reporting service is deployed/configured in the supplied candidate.
+The reporting database uses Supabase Free in Sydney, Australia. This is the database region, not a promise that all processing stays in Australia: Edge Functions, network delivery, operations and authorised provider support/subprocessors may process information elsewhere.
 
-## Clipboard and developer tools
+Supabase and its infrastructure providers receive the connection IP address and request information needed to deliver, secure and operate the service. Diagnostic records may include request time, path, HTTP status, latency, client/network headers and IP-derived geographical information such as country or city. The application adds no analytics or device-tracking SDK. The reporting function does not deliberately log report bodies, raw IPs or credentials, and does not store IPs in the report table. Its abuse limiter stores shared minute counters rather than IP fingerprints. These application controls do not eliminate provider infrastructure logs or error records.
 
-Copy reply writes to the OS clipboard. Clipboard history/synchronisation and access by other apps are controlled by your OS. Copy does not submit a report.
+Supabase currently documents one day of Free-plan API/database log retention. That published project-log window is not a guarantee that every infrastructure, security, support or legally required record is erased within one day. Those records follow applicable provider practices and terms, separately from the report-expiry rule. Provider details: https://supabase.com/privacy
 
-Developer acquisition scripts contact dependency/model hosts. Evaluation tools explicitly save original test prompts/outputs. They are development tools, not runtime conversation transmission. The installed app has no automatic update or telemetry service.
+The Free plan does not include Supabase's customer automatic-backup feature. This application does not create report exports or backup jobs. That does not establish that no provider-internal recovery copies exist. Deleting a live report does not necessarily erase all provider logs, recovery copies or any separately made exports immediately; they are governed by their applicable retention and deletion practices, not the live report's 30-day timer.
 
-## Before public release
+## Report retention, deletion and availability
 
-Replace contact/host/policy placeholders, verify live HTTPS delivery/deletion, approve retention/provider practices and complete Google Play Data safety declarations for voluntary reporting. Do not declare that reporting collects no data. Update this policy before future behaviour changes.
+The live report store targets automatic expiry 30 days after first receipt. Cleanup runs hourly and when a valid submission is processed while the service is available. Identical retries do not restart retention. Deletion may therefore occur at a later cleanup rather than at the exact 30-day instant.
+
+Supabase Free projects can pause after low activity. Pauses, outages or service limits can make reporting unavailable. Cleanup and requested deletion cannot run while the database is unavailable, so reports may remain beyond 30 days until the service resumes and cleanup or deletion completes. The backend health monitor may help detect problems and mitigate inactivity but cannot guarantee availability or a deletion deadline. Offline inference remains independent of reporting availability.
+
+Email rhyshorner@gmail.com with the report receipt ID to request deletion from the live report store or ask about privacy. No account is required. Keep the receipt: without it, we may not be able to identify a particular report. We use it to locate and delete the report when the service is available; an already expired or absent receipt has nothing further to delete from that store. This process does not promise immediate removal from provider operational records or recovery copies. A later explicit submission can create a report again.
+
+If you email the developer, your email address and message are also received through the developer's Gmail service to handle your request. Correspondence is retained only as needed to handle the request and applicable record-keeping duties, separately from automatic report expiry. The app does not automatically include your email address or send email. Opening a hosted policy in an external browser is likewise a separate website visit subject to that website's and browser's processing.
+
+## Changes and contact
+
+This policy will be updated if the app's data practices change. Contact Rhys Horner at rhyshorner@gmail.com with questions or deletion requests. The Wandering Wizard is fantasy entertainment for adults, not professional advice or crisis care.

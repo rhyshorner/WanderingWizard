@@ -1,5 +1,9 @@
 # Decisions
 
+## D016 — Privacy disclosures before application reporting activation
+
+Use the approved owner/contact and Supabase endpoint in policy/preparation, while keeping production reporting.json disabled until the revised policy is approved and publicly accessible. Separate entirely local inference from optional network reporting and provider connection/diagnostic processing. Thirty days is live-report expiry subject to cleanup/service availability, not a provider-wide deletion guarantee; Sydney is the database region, not universal processing residency. Proposed Play collection is optional, non-ephemeral for retained data, with final provider-log/location/ID and service-provider-exception assessment required before submission. No new processor retention period or legal guarantee is invented.
+
 ## D015 — Read-only reporting health monitoring
 
 Owner requests eight-hour/manual GitHub Actions checks; this supersedes the earlier blanket no-monitoring-traffic guidance without adding a separate keep-alive. Reuse the reporting Edge Function with a public status-only health route, calling a service-role-only STABLE/security-invoker SELECT true RPC through read-only PostgREST GET. No report access/state or client credentials. No checkout/GitHub token permissions/secrets; short deadlines and generic failures. Monitoring may mitigate Free inactivity pauses, but provider pausing and delayed/disabled Actions prevent any availability guarantee. Backend deployment and workflow publication remain separate owner actions; no changes to private report security.

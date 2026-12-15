@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Privacy and release disclosures
+
+Applied approved identity/contact and proposed policy URL to revised source/bundled/HTML privacy disclosures without enabling production reporting. Reused generator, adding safe contact/HTTPS links and ASCII HTML title entity for Windows PowerShell UTF-8 compatibility. Corrected Supabase vs C#-alternative wording, complete report fields (including discarded isValid), explicit voluntary consent, provider IP/diagnostics/global processing, qualified Free log/backup practices, 30-day live-store expiry/availability and receipt deletion. Prepared per-type optional Data safety answers with owner verification gates for actual logs/IDs/location/provider terms/exports. Checked current official Supabase and Google sources linked in docs/store/GOOGLE_PLAY.md; no invented processor-wide retention or legal clearance.
+
+HTML text round-trip, exact bundled hash, links/no placeholders/external resources and unchanged reporting.json/package metadata passed. Existing headless consent/failure/retry/receipt test passed (1 test); its preview kept only in ignored .cache/privacy/, existing published captures restored. Test build warned NuGet audit lookup was unavailable; no dependency audit claimed. Recorded owner-confirmed health success/manual run #1 (9 seconds) and failed-workflow-only email configuration; natural scheduled Actions and actual failure email delivery still unverified. No new hosted calls, report submissions, portfolio edits, publication, deployment, Android/native rebuild or push.
+
 ## 2026-12-16 — Backend health monitoring
 
 Recorded owner-confirmed natural Cron run1/succeeded/1 row,2026-12-15 22:17:00.149724–22:17:00.153549 UTC; scheduler acceptance passed (owner evidence, not newly queried). Prepared eight-hour/manual credential-free GitHub workflow with HTTPS verification, no redirects,10-second deadline, bounded status-only output and failed exit on unhealthy. Reused submit-report Edge runtime; new GET /health calls a service-role-only STABLE/security-invoker SELECT true RPC with3-second deadline. No report access or limiter writes; existing RLS/grants retained.

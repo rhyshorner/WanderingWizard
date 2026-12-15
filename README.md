@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
 
-**Current: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** uses original general fantasy positioning, Android keyboard-aware layout, voluntary reports and local content guards. Initial response quality is owner-accepted subject to safety. Live reporting/contact/retention,16KB runtime/split delivery, broader Android acceptance, signing and store/IP approvals remain mandatory gates. No service was deployed or release submitted. Original experiment measurements and failures below preserve the `c06f8a0` checkpoint; current evidence is in the handover.
+**Current: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** uses original general fantasy positioning, Android keyboard-aware layout, voluntary reports and local content guards. Initial response quality is owner-accepted subject to safety. Supabase backend acceptance is recorded; app reporting remains unconfigured pending policy approval/publication and separately authorised configuration/device checks. 16KB runtime/split delivery, broader Android acceptance, signing and store/IP approvals remain mandatory gates. No release was submitted. Original experiment measurements and failures below preserve the `c06f8a0` checkpoint; current evidence is in the handover.
 
 Your inbox has become a royal council. Your printer guards a dragon's hoard. Your Monday has wandered into an enchanted forest.
 
@@ -61,7 +61,7 @@ The [architecture notes](docs/architecture/ARCHITECTURE.md) explain cancellation
 
 ### Privacy, limitations and the experiment
 
-Prompts/replies stay in memory on the device. Android backgrounding cancels generation and releases conversation context. Copy uses the system clipboard; OS clipboard history/sync is outside this app's control. [Privacy policy](PRIVACY.md), [safety limitations](docs/SAFETY.md), [security](SECURITY.md).
+Inference and unreported conversations stay on the device, with no accounts, advertising, analytics SDKs or automatic conversation uploads. When enabled, optional reporting sends only the reviewed report data over HTTPS to Rhys Horner through Supabase; provider connection/diagnostic processing is described in the [privacy policy](PRIVACY.md). Android backgrounding cancels generation and releases conversation context. Copy uses the system clipboard; OS clipboard history/sync is outside this app's control. [Safety limitations](docs/SAFETY.md), [security](SECURITY.md).
 
 This repository was produced from a single detailed human specification as an autonomous engineering experiment. Its useful result includes evidence of what failed: a working inference pipeline and attractive UI did not automatically yield an entertaining small model. The [case study — One Prompt, Two Platforms](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) separates AI implementation, automated checks, owner input and unverified work.
 
