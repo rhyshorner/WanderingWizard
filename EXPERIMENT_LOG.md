@@ -14,7 +14,7 @@ LLamaSharp CPU package lacks Android natives. Built its exact llama.cpp revision
 
 ## 2026-12-15 — M3–M7 integration and distribution
 
-Windows UI built and native startup smoke executed hidden. Added actual-control headless Skia tests/captures. Final unit count 26; UI count 3, including real model streaming/copy/stop/new and error/safety paths. Native lifecycle check passed cancellation/recovery/multi-turn/idempotent disposal/use-after-disposal. Fixed sampling-chain disposal after inspecting the binding API.
+Windows UI built and native startup smoke executed hidden. Added actual-control headless Skia tests/captures. Final unit count 26; UI count 4, including real model streaming/copy/stop/new and error/safety paths. Native lifecycle check passed cancellation/recovery/multi-turn/idempotent disposal/use-after-disposal. Fixed sampling-chain disposal after inspecting the binding API.
 
 Evaluated Qwen2.5 0.5B, Qwen3 0.6B and Qwen2.5 1.5B against 60 original prompts. Added 1.7B Qwen3 and 0.8B Qwen3.5 ten-case comparisons. Tried long, few-shot and direct-wrapper prompts; inspected binding prompt tokenisation and tried a larger batch; no adequate lore/humour quality. Retained Qwen2.5 1.5B as preview baseline. Final shire-3 run: 60 outputs, eight deterministic guards, 1.943 s median generated reply, 1,134.3 MiB peak exploratory process working set. Subjective scores remain unassigned. Weak analogies and invented lore explicitly block quality acceptance.
 
@@ -25,3 +25,7 @@ Built Windows self-contained ZIP and unsigned MSIX, including licensed Visual St
 ## 2026-12-15 — M8/M9 documentation and audit
 
 Created README/branding assets, real-control capture provenance, model card and raw evaluations, architecture/lifecycle diagrams, build scripts/CI instructions, privacy/security/contributing/changelog/source licence, licensing inventory, legal considerations, store drafts, physical/manual acceptance checklist and portfolio case study. Pinned official current GitHub Action commits; no remote CI execution. Requirement audit explicitly separates implementation from runtime/certification/legal/quality gates. Final artifact collection/checksum audit and local commits complete the handover work; exact commit IDs/artifact metadata recorded in owner handover after verification.
+
+## 2026-12-15 — final safety review correction
+
+Code review found UI model resolution (including Android first-use extraction) preceded the core urgent-message guard. Moved guard routing before model preparation and added a UI regression test whose model resolver must never be called. Ordinary generation still uses the same core safeguards and genuine inference path. Rebuilt source/tests and all four artifacts, refreshing integrity evidence; this closes a first-use safety-response latency defect without adding remote services.

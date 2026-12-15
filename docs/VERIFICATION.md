@@ -6,10 +6,11 @@ Local execution, 15 December 2026. Development host Windows x64 10.0.26300, .NET
 |---|---|
 | Locked solution restore | Passed `dotnet restore WanderingWizard.slnx --locked-mode --ignore-failed-sources` |
 | Core tests | 26 passed, 0 failed, 0 skipped; isolated generation stubs, real checksum computations |
-| Shared UI tests | 3 passed, 0 failed; compiled Skia/headless layouts, missing-model recovery, genuine model streaming/copy/stop/new and safety routing |
+| Shared UI tests | 4 passed, 0 failed; compiled Skia/headless layouts, missing-model recovery, genuine model streaming/copy/stop/new and safety routing |
 | Windows build | Release succeeded; final application builds have zero warnings/errors |
 | Real Windows inference | Passed CLI evaluations and native lifecycle checks; actual GGUF, CPU only |
 | Cancellation lifecycle | Cancelled after first actual fragment, recovered, completed two turns, disposed twice, rejected use after disposal |
+| Urgent first-use routing | UI regression passed: guard responds without calling a deliberately failing model resolver, before Android extraction/model preparation |
 | Native Windows process startup | Hidden executable remained alive for smoke interval; hidden window handle unavailable; no claim of manual GUI interaction |
 | Windows self-contained package | Publish succeeded; ZIP/MSIX payload checks verify .NET host/runtime, app, CPU natives, app-local VC CRT, notices and model hash |
 | MSIX | MakeAppx validation/creation succeeded; unsigned testing identity with special OID; installation not performed |

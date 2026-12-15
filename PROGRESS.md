@@ -23,7 +23,7 @@ Acceptance: recovery files exist; installed SDK/workloads and missing prerequisi
 | M3 Functional Windows application | Automated runtime verified; manual native acceptance open |
 | M4 Android integration | Build/package verified; device runtime blocked |
 | M5 Visual design | Implemented and captured; manual accessibility/device review open |
-| M6 Verification | 26 core + 3 UI tests passed; hardware/certification checks open |
+| M6 Verification | 26 core + 4 UI tests passed; hardware/certification checks open |
 | M7 Distribution | ZIP/MSIX/APK/AAB built and final integrity/payload audits passed; installation/signing gates open |
 | M8 Documentation/portfolio | Completed, including owner handover |
 | M9 Release audit | Completed audit; release remains blocked by explicit acceptance gates |
@@ -51,7 +51,7 @@ Acceptance: both hosts compile; genuine inference, stop/new/error paths exercise
 ## M3–M7 completion evidence
 
 - Windows Release and Android Debug/Release compile. Windows self-contained publish and MakeAppx package creation succeeded. Native Windows startup smoke stayed alive hidden; manual window interaction not claimed.
-- Final core tests: 26 passed. Shared UI tests: 3 passed, including genuine CPU inference, streamed cancellation, copy, new, urgent routing and missing-model recovery. Skia captures in docs/screenshots are compiled controls; compact capture is not an Android screenshot.
+- Final core tests: 26 passed. Shared UI tests: 4 passed, including genuine CPU inference, streamed cancellation, copy, new, urgent routing and missing-model recovery. Skia captures in docs/screenshots are compiled controls; compact capture is not an Android screenshot.
 - Genuine native lifecycle check passed: cancel after first fragment; successful recovery and multi-turn inference; repeated disposal; post-disposal request rejected. Sampling chain now disposed deterministically.
 - Final selected model Qwen2.5 1.5B Q4_K_M, 986,048,768 bytes. Five candidate models acquired/checksummed and real inference executed. Three full 60-prompt model evaluations plus final selected-model 60-case run retained. Two extra candidates/variants have ten-case samples. No candidate met the desired humour/lore consistency; do not claim quality acceptance. Final shire-3 is direct task-wrapped prompting, temperature .5.
 - Final 60-case observation: 52 model-generated, 8 deterministic safeguards, 60 nonempty/brief; median generated response 1.943 s, peak working set 1,134.3 MiB. Development hardware Core 5 210H / 31.6 GiB; overlapping developer activity means exploratory timings only.
@@ -67,3 +67,7 @@ Objective: complete accurate build/architecture/privacy/model/legal/store/portfo
 Acceptance: all requirement areas mapped to evidence or explicit open gates; checksums match collected artifacts; README and owner handover link real files; no binaries/secrets committed; no unverified success claims; next work precise.
 
 Final integrity: both Windows package payload/model/native/notices checks passed, both Android final native/model checks passed, final APK ZIP/API/permission checks passed, bundletool AAB validation passed, unsigned AAB signature absence/notice inventory confirmed, and both platforms' release checksums independently rehashed. Exact byte counts/SHA-256 in docs/ARTIFACTS.json. Locked full solution restore passed. Local source/verification milestone 2483aa1; final documentation/handover follows. Public release remains blocked by model quality, hardware acceptance, AI developer-reporting policy and owner legal/signing/identity decisions.
+
+## Final safety correction
+
+Objective: urgent/harm guard replies must precede platform model preparation, including first-use Android extraction. Acceptance: regression test proves model resolver is never called for an urgent first message; genuine ordinary inference tests still pass; packages rebuilt and hashes refreshed. A final code review found the guard lived inside ConversationSession after UI model-location preparation. Moved a guard check before that preparation while retaining the core guard for non-UI callers. Four UI tests passed, including real inference and the new regression. All four artifacts rebuilt and final Windows/Android payload, model, alignment, checksum and bundletool audits passed. Source fix committed as 003476a; refreshed artifact manifest identifies that code milestone. Final working tree is clean after the documentation checkpoint.

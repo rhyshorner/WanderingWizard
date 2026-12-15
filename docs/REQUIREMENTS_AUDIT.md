@@ -20,7 +20,7 @@ Status meanings: verified = executed evidence; implemented = source/config prese
 | Legal readiness (§14) | Blocked for public release | Documented names/IP, model/dependencies, source/asset licences; owner/legal approval outstanding |
 | Professional repository (§15) | Implemented | Source/tests/native/models/assets/scripts/packaging/docs/CI; no GGUFs/keys/builds in Git |
 | Async/native engineering (§16) | Verified in Windows tests | Gates, bounded context, checksums, cancellation, resource disposal; Android lifecycle unverified at runtime |
-| Automated/real tests (§17) | Partial | 26 core + 3 UI and real lifecycle/CLI; manual/device checklist open |
+| Automated/real tests (§17) | Partial | 26 core + 4 UI and real lifecycle/CLI; manual/device checklist open |
 | Windows release pipeline (§18) | Partial | Self-contained portable/unsigned MSIX/checksums; signing/install/certification pending |
 | Android release pipeline (§19) | Partial | Test APK, unsigned install-time-pack AAB, native alignment; production signing/delivery/runtime pending |
 | Current store requirements (§19) | Researched; blocked | API36/page size/size/signing/privacy/testing documented; AI developer-reporting conflict unresolved |

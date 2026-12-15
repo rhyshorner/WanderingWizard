@@ -1,28 +1,28 @@
 ﻿{
     "applicationVersion":  "0.1.0",
-    "sourceMilestone":  "2483aa18e9a277846f06fe44418ceca32fa9a434",
+    "sourceMilestone":  "003476ad90c716bf2071e9112bbcccdfbeebf795",
     "modelManifest":  "models/qwen15.json",
     "status":  "engineering-preview",
     "artifacts":  [
                       {
                           "path":  "artifacts/windows/WanderingWizard-0.1.0-win-x64-portable.zip",
-                          "bytes":  1060573522,
-                          "sha256":  "93bf2681447b446d5b23e82ec7983a0263963523616e84c220b1c74551ee436a"
+                          "bytes":  1060573732,
+                          "sha256":  "2e094e74dd02a1a8189edea6583bd16793d095316dc106d4f217c88c81b494c7"
                       },
                       {
                           "path":  "artifacts/windows/WanderingWizard-0.1.0-win-x64-unsigned.msix",
-                          "bytes":  1053806704,
-                          "sha256":  "48511c12c8ed484ef6998a0c086696144de879308ab2f5b7436706eebd935801"
+                          "bytes":  1053806840,
+                          "sha256":  "cf256b46bce0a4235978f79c92e201686abe7aab9351344397a7ab609550749c"
                       },
                       {
                           "path":  "artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk",
-                          "bytes":  1037483085,
-                          "sha256":  "cf2af35dcee7fea615d75ba996d3991af1ffccd66bca94042a4635b0aed625d1"
+                          "bytes":  1037158653,
+                          "sha256":  "e76a8244e63d765ffff498d08829a9bcca3b1d818f2f64bb64295bdeffda8e87"
                       },
                       {
                           "path":  "artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab",
-                          "bytes":  1016188746,
-                          "sha256":  "29119a5316b515212f4631cb4e12db1a62b8d84713a77c73f7988eb0db7b1f74"
+                          "bytes":  1016498888,
+                          "sha256":  "ad3a363618f98c1f010f63cfa19eebb07f485cec87234692cc3404d342249fba"
                       }
                   ]
 }

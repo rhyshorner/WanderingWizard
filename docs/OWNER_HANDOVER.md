@@ -6,7 +6,7 @@
 
 2. **Implemented functionality.** Real CPU streaming replies; Stop; New; Copy; bounded completed-turn context; loading/errors; About with model/app/personality/engine versions; responsive layouts; examples; no accounts, telemetry, cloud AI or saved chat history. English urgent/harm guards bypass generation. Android backgrounding cancels/disposes weights and clears context. Optional regeneration/themes/persisted history/stats are deferred.
 
-3. **Actual verification.** 26 core tests and 3 Skia/headless UI tests passed, including real model inference/copy/stop/new. CLI cancellation/recovery/multi-turn/repeated disposal/post-disposal checks passed. Three candidates received 60-case evaluation; the final selected prompt/model received another 60-case run. Windows ZIP/MSIX payloads, model hashes, .NET/native/VC CRT inclusion and notices verified. Android ELF/RELRO/ZIP/API36/permission/model/asset-pack checks passed; bundletool validate passed. Full locked solution restore passed. [Detailed results and omissions](VERIFICATION.md).
+3. **Actual verification.** 26 core tests and 4 Skia/headless UI tests passed, including real model inference/copy/stop/new. CLI cancellation/recovery/multi-turn/repeated disposal/post-disposal checks passed. Three candidates received 60-case evaluation; the final selected prompt/model received another 60-case run. Windows ZIP/MSIX payloads, model hashes, .NET/native/VC CRT inclusion and notices verified. Android ELF/RELRO/ZIP/API36/permission/model/asset-pack checks passed; bundletool validate passed. Full locked solution restore passed. [Detailed results and omissions](VERIFICATION.md).
 
 4. **Selected model.** Qwen2.5-1.5B-Instruct, bartowski Q4_K_M, 986,048,768 bytes, Apache-2.0, immutable [manifest](../models/qwen15.json). Selected as a sub-1-GB engineering baseline after five real-inference candidates; none met consistent humour/lore quality. Shire-3 prompting is not fine-tuning. [Model card and results](../MODEL_CARD.md).
 
@@ -29,10 +29,10 @@
    | Artifact | Path | Bytes |
    |---|---|---:|
    | Windows executable | `artifacts/windows/portable/WanderingWizard.exe` | Self-contained directory |
-   | Portable ZIP | `artifacts/windows/WanderingWizard-0.1.0-win-x64-portable.zip` | 1,060,573,522 |
-   | Unsigned test MSIX | `artifacts/windows/WanderingWizard-0.1.0-win-x64-unsigned.msix` | 1,053,806,704 |
-   | Test-signed ARM64 APK | `artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk` | 1,037,483,085 |
-   | Unsigned asset-pack AAB | `artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab` | 1,016,188,746 |
+   | Portable ZIP | `artifacts/windows/WanderingWizard-0.1.0-win-x64-portable.zip` | 1,060,573,732 |
+   | Unsigned test MSIX | `artifacts/windows/WanderingWizard-0.1.0-win-x64-unsigned.msix` | 1,053,806,840 |
+   | Test-signed ARM64 APK | `artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk` | 1,037,158,653 |
+   | Unsigned asset-pack AAB | `artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab` | 1,016,498,888 |
 
 7. **Windows testing.** Release build/self-contained publish/MakeAppx pass. Real Windows CPU inference and actual compiled shared-control automation pass; screenshots are headless Skia captures. Hidden native-process startup smoke passed, with no manual visible-window acceptance. Clean-machine operation, DPI/accessibility, MSIX installation/update/uninstall and low-RAM devices remain unchecked. Default MSIX includes Microsoft's unsigned-testing publisher OID, not a production Store identity.
 
@@ -46,7 +46,7 @@
 
 12. **Legal/licensing.** Full original source MIT; model Apache-2.0; font OFL; framework/native/dependency terms separately retained. The owner must approve Tolkien-related use and provisional name, distribution markets, model/dependency notices and Microsoft CRT redistribution eligibility. No legal clearance claimed. [Legal considerations](LEGAL_CONSIDERATIONS.md), [third-party notices](../THIRD_PARTY_NOTICES.md), [privacy draft](../PRIVACY.md).
 
-13. **Local Git history.** `6ceb9d0` preserves specification/recovery records; `017861b` implements core/inference/UI/native scaffold; `2483aa1` adds verified chat/evaluations/packaging/licence inventory and checkpoint records. A following documentation commit contains this handover and final audit. Run `git log --oneline` for the final hash. No model weights, tools, keys, artifacts or secrets are in normal Git history.
+13. **Local Git history.** `6ceb9d0` preserves specification/recovery records; `017861b` implements core/inference/UI/native scaffold; `2483aa1` adds verified chat/evaluations/packaging/licence inventory; `fd936b1` records the documentation/handover; `003476a` fixes urgent first-use routing with a passing UI regression. A final documentation checkpoint refreshes hashes, counts and audit records. Run `git log --oneline` for that final hash. No model weights, tools, keys, artifacts or secrets are in normal Git history.
 
 14. **GitHub publication.** Nothing was pushed and no remote repository was created. After owner review/approval, create the intended repository under rhyshorner, inspect `git status`, history and ignored files, add the approved remote and push main. Decide separately whether an explicitly labelled engineering preview should be public before all product-quality gates pass. Run prepared CI and inspect results. Never upload .cache/.tools/models/*.gguf/debug keys as source. Public releases require a separate approval.
 

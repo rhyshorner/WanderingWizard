@@ -26,6 +26,7 @@ dotnet run --project src/WanderingWizard.Evaluate -c Release -- models/qwen15.js
 ./scripts/Build-NativeAndroid.ps1
 ./scripts/Package-Windows.ps1
 ./scripts/Package-Android.ps1
+./scripts/Test-WindowsPackage.ps1
 ./scripts/Test-AndroidPackage.ps1 -Package artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk
 ./scripts/Test-AndroidPackage.ps1 -Package artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab
 ./scripts/Test-ReleaseIntegrity.ps1 -Directory artifacts/windows
@@ -37,5 +38,7 @@ Pass `-Cmake`, `-Ninja`, `-AndroidSdk` to the native script if tools are not on 
 Outputs: artifacts/windows/portable/WanderingWizard.exe, portable ZIP, unsigned development-identity MSIX, Android test-signed standalone APK, unsigned release AAB with install-time wizard_model asset pack, and per-platform SHA256SUMS.txt. No production certificates are created. Standard Android debug key is generated only in ignored .cache/android for tests; never promote it to production. The SDK may also generate a `-Signed.aab` using its debug identity; the collection script deliberately selects the unsigned `.aab`.
 
 MSIX installation/signing and public identifiers are owner actions. Verify clean-machine Windows operation and native VC runtime loading; verify Android on real ARM64 hardware, including 16 KB devices. AAB structure checks are not proof of Play acceptance. See docs/ACCEPTANCE.md and docs/store.
+
+The final UI regression test also proves urgent first messages bypass platform model preparation, including Android extraction and missing models. It runs with the ordinary headless suite and requires no GGUF.
 
 CI workflows are prepared but have not run remotely. ci.yml builds Windows and runs unit/headless tests without downloading a model. package.yml is manual-only and prepares testing artifacts, verifies real inference and native packages, then uploads workflow artifacts; it never creates releases, pushes or submits to stores. Runner SDK/tool availability may change; inspect failures rather than assuming local success means CI success.
