@@ -1,8 +1,8 @@
 # Supabase reporting
 
-Prepared locally on16 December2026 for owner-supplied Free/Sydney project `ioaeedofjucocjetdkmb`. **Nothing is deployed or configured in the app.** Existing Android/native artifacts were not rebuilt. The C# receiver remains an undeployed alternative.
+Owner deployed both migrations and the Edge Function for Free/Sydney project `ioaeedofjucocjetdkmb`. [Hosted acceptance evidence, 16 December 2026](HOSTED_ACCEPTANCE.md) verifies HTTPS, anonymous submissions, the C# contract, validation, duplicates/rate limits, access restrictions, receipt deletion and expiry behavior. The hourly Cron job is active but had no recorded runs yet; scheduled execution remains outstanding. App reporting is still unconfigured; existing Android/native artifacts were not rebuilt. The C# receiver remains an undeployed alternative.
 
-Public endpoint after deployment: `https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report`.
+Public endpoint: `https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report`.
 
 ## Contract and storage
 
@@ -32,9 +32,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File supabase/tests/Verify-Local.
 
 Creates/stops its own loopback-only trust-authenticated disposable PostgreSQL cluster under ignored `.cache/supabase-tests/`, not the owner's installed database. Applies storage migration as postgres and creates local Supabase-role equivalents. SQL assertions passed for validation, actual persistence/receipt, identical/conflicting retries, persistent rate limits, quota, receipt deletion,30-day expiry/fresh preservation, effective role denials and forced RLS. Six Deno tests passed, including8 concurrent real-database duplicate submissions and the **actual C# HttpReportSender serializer/consent/receipt/retry/conflict path** over local HTTP. The PostgREST transport boundary is adapted to psql; this does not prove hosted TLS, gateway authentication or deployed PostgREST. Function type/format/lint checks passed. Installed PostgreSQL lacks pg_cron, so the second migration's registration/scheduler execution remains a hosted acceptance check; the real expiry function itself was exercised locally.
 
-## Owner deployment steps — not executed
+## Owner deployment steps — reference
 
-1. Install the current [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) (Windows Scoop, or `npx supabase` with Node20+; Node24 is present here). CLI was not installed/authenticated by this task. From repository root, authenticate interactively; never paste credentials into chat:
+The owner has completed deployment and CLI setup; do not redeploy for acceptance. CLI 3.6.0 was authenticated and linked during the hosted checks. The original setup steps below remain a reference.
+
+1. Install the current [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) (Windows Scoop, or `npx supabase` with Node20+; Node24 is present here). From repository root, authenticate interactively; never paste credentials into chat:
 
    ```powershell
    npx supabase --version

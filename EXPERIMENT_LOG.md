@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Hosted Supabase acceptance
+
+Owner had deployed both migrations/function and linked authenticated CLI 3.6.0. Synthetic real HTTPS checks passed for public gateway/no app key, validation/status/size limits, durable matching receipts, duplicates/conflicts, actual C# consent/serializer/receipt contract and persistent rate limiting (100 HTTP 201 and one HTTP 429 with Retry-After 60 in one minute; counter 101). Public-key Data API and actual SQL role checks confirmed restrictions; forced RLS/postgres policies matched migrations. Hosted expiry removed a 31-day synthetic row and preserved a fresh row in a rolled-back transaction. Both synthetic receipts then returned true/false deletion; independent final query confirmed zero acceptance reports. No unrelated report data was exposed or deletion committed.
+
+pg_cron 1.6.4 job active at `17 * * * *` (GMT) under postgres, but no execution history as of 09:03 AEDT; scheduled-run acceptance remains outstanding. Exact evidence/follow-up in supabase/HOSTED_ACCEPTANCE.md. No redeployment/configuration change, credentials disclosure, app/native rebuild, artifact change or push. App reporting remains unconfigured and publication gates remain.
+
 ## 2026-12-16 — Supabase reporting preparation
 
 Owner requested a minimal backend for existing Free Sydney project, without deployment or Android/native rebuilds. Added private PostgreSQL migration, forced RLS/restrictive grants, service-role-only atomic storage RPC, public submit-report Edge Function and30-day Cron migration. Reused ContentReport/receipt/version/length semantics; actual C# integration exposed its serialized computed isValid getter, now accepted and ignored server-side. Persistent global100/min limit avoids trusting spoofable IP headers; duplicates/quota/expiry/deletion are serialized in PostgreSQL. C# receiver retained unchanged as an alternative.

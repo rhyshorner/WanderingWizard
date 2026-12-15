@@ -1,5 +1,11 @@
 # Progress
 
+## Hosted Supabase acceptance — current task
+
+16 December 2026: owner reports both migrations and submit-report deployed; authenticated CLI linked to ioaeedofjucocjetdkmb. Verify hosted HTTPS/anonymous contract, validation, duplicates/rate limit, database restrictions, receipt deletion and Cron evidence using synthetic data only; remove acceptance reports. Reuse existing tests; no redeployment/configuration changes, secrets disclosure, Android/native rebuilds or push. Record observed results and outstanding checks, then commit documentation locally on main.
+
+Observed 08:59–09:03 AEDT: hosted HTTPS/anonymous 201+receipt, invalid/unknown/malformed 400, media 415/oversize 413/method 405, duplicates/conflicts and actual C# client contract passed. Real 101-request burst: 100 successes/one 429 with Retry-After 60; database counter 101 and one row per receipt. Actual role denials, public-key Data API restrictions, RLS/grants and rollback-protected expiry/fresh preservation passed. Both receipts deleted (true then false); separate final query confirms zero acceptance reports. Cron active at `17 * * * *` (GMT), pg_cron 1.6.4, but no recorded runs: scheduled execution remains outstanding. See supabase/HOSTED_ACCEPTANCE.md for exact evidence/follow-up. No implementation, production configuration or artifact changes.
+
 ## Supabase reporting preparation — current task
 
 16 December2026: clean main verified. Owner selects existing Free Sydney project ioaeedofjucocjetdkmb. Prepare private PostgreSQL storage/RLS/grants, public submit-report Edge Function matching existing receipt contract, persistent limits/idempotency, receipt deletion and30-day expiry. Acceptance: focused local function/client/real-database tests where installed tools permit, explicit limitations/deployment steps. Preserve C# alternative and all application features; no remote deployment, secrets in chat, push, costs, Android/native builds or artifact changes.
