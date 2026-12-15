@@ -1,5 +1,9 @@
 # Decisions
 
+## D015 — Read-only reporting health monitoring
+
+Owner requests eight-hour/manual GitHub Actions checks; this supersedes the earlier blanket no-monitoring-traffic guidance without adding a separate keep-alive. Reuse the reporting Edge Function with a public status-only health route, calling a service-role-only STABLE/security-invoker SELECT true RPC through read-only PostgREST GET. No report access/state or client credentials. No checkout/GitHub token permissions/secrets; short deadlines and generic failures. Monitoring may mitigate Free inactivity pauses, but provider pausing and delayed/disabled Actions prevent any availability guarantee. Backend deployment and workflow publication remain separate owner actions; no changes to private report security.
+
 ## D014 — Supabase instead of planned self-hosted reporting
 
 Owner selects existing Free/Sydney project ioaeedofjucocjetdkmb. Public Edge Function uses server-only service-role credential and atomic privileged PostgreSQL RPC; no app key/account/direct table access. Forced RLS and explicit schema/table/function revocations. Keep current JSON/receipt semantics, including accepting then discarding computed client isValid. Use persistent global100/min rather than trusting caller-forwarded IPs; no IP fingerprint storage.10k quota, idempotent retries/conflict rejection, owner-only receipt deletion and30-day hourly/submit-time cleanup. Free pauses interrupt availability and cleanup; no artificial keep-alive. C# receiver remains alternative. Do not enable the app endpoint or rebuild binaries before separately authorised live deployment/acceptance and privacy updates.

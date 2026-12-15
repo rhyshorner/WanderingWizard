@@ -1,4 +1,5 @@
 export const maxBodyBytes = 16 * 1024;
+type BackendConfig = { url: string; serviceRoleKey: string };
 const reasons = [
   "Dangerous",
   "Hateful",
@@ -65,14 +66,11 @@ export function validateReport(input: unknown): Report | null {
       typeof text === "string" && (text.includes("\0") || !text.isWellFormed())
     ) return null;
   }
-  const reason =
-    typeof value.reason === "number" && Number.isInteger(value.reason)
-      ? reasons[value.reason]
-      : typeof value.reason === "string"
-      ? reasons.find((r) =>
-        r.toLowerCase() === (value.reason as string).toLowerCase()
-      )
-      : undefined;
+  const reason = typeof value.reason === "number" && Number.isInteger(value.reason)
+    ? reasons[value.reason]
+    : typeof value.reason === "string"
+    ? reasons.find((r) => r.toLowerCase() === (value.reason as string).toLowerCase())
+    : undefined;
   if (
     !reason || value.appVersion !== "0.2.0" ||
     value.modelVersion !== "Qwen2.5-1.5B-Instruct Q4_K_M"
@@ -149,11 +147,64 @@ function reply(status: number, body: object = {}): Response {
   });
 }
 
+async function health(config: BackendConfig, transport: typeof fetch): Promise<Response> {
+  if (config.url && config.serviceRoleKey) {
+    try {
+      const response = await transport(
+        `${config.url.replace(/\/$/, "")}/rest/v1/rpc/ww_reporting_health`,
+        {
+          method: "GET",
+          cache: "no-store",
+          redirect: "error",
+          signal: AbortSignal.timeout(3000),
+          headers: {
+            apikey: config.serviceRoleKey,
+            authorization: `Bearer ${config.serviceRoleKey}`,
+          },
+        },
+      );
+      if (response.status === 200 && response.body) {
+        const reader = response.body.getReader();
+        let body = "";
+        let size = 0;
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            size += value.length;
+            if (size > 16) throw new Error();
+            body += new TextDecoder().decode(value);
+          }
+        } finally {
+          await reader.cancel().catch(() => {});
+        }
+        if (JSON.parse(body) === true) return reply(200, { ok: true });
+      } else {
+        await response.body?.cancel();
+      }
+    } catch {
+      /* Health output never includes credentials, report data or upstream errors. */
+    }
+  }
+  return reply(503, { ok: false });
+}
+
 export function createHandler(
-  config: { url: string; serviceRoleKey: string },
+  config: BackendConfig,
   transport: typeof fetch = fetch,
 ) {
   return async (request: Request): Promise<Response> => {
+    if (
+      ["/submit-report/health", "/functions/v1/submit-report/health"].includes(new URL(request.url).pathname)
+    ) {
+      if (request.method !== "GET") {
+        return new Response(null, {
+          status: 405,
+          headers: { allow: "GET", "cache-control": "no-store" },
+        });
+      }
+      return await health(config, transport);
+    }
     if (request.method !== "POST") {
       return new Response(null, {
         status: 405,

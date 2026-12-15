@@ -1,5 +1,11 @@
 # Progress
 
+## Backend health monitoring — current task
+
+16 December 2026: record owner-confirmed natural Cron run 1 as succeeded; prepare a minimal eight-hour/manual GitHub Actions check of HTTPS, the reporting Edge Function and database connectivity without storing synthetic reports or exposing data/credentials. Preserve grants/RLS; any necessary backend change remains local for separately approved deployment. Acceptance: targeted healthy/unhealthy and read-only/grant tests; local commit on main, no Supabase deployment, Android/native rebuild, push or paid service.
+
+Completed locally: existing submit-report gains GET /health backed by a service-role-only STABLE/security-invoker SELECT true RPC, 3-second upstream deadline and status-only uncached output. Workflow uses anonymous HTTPS every eight hours/manual dispatch, 10-second deadline, bounded response, no checkout/permissions/secrets and fails unhealthy. No report reads/writes or limiter state in health. PostgreSQL read-only/grant assertions, existing report regressions, 9 Deno tests and 10 Node workflow tests passed; type/format/lint passed. Scheduler acceptance now records the owner's exact succeeded run 1 at22:17 UTC. Health migration/function/workflow are not live; owner activation instructions and Free/Actions availability limits are in supabase/README.md. No hosted calls, redeployment, app/native rebuild or push in this task.
+
 ## Hosted Supabase acceptance — current task
 
 16 December 2026: owner reports both migrations and submit-report deployed; authenticated CLI linked to ioaeedofjucocjetdkmb. Verify hosted HTTPS/anonymous contract, validation, duplicates/rate limit, database restrictions, receipt deletion and Cron evidence using synthetic data only; remove acceptance reports. Reuse existing tests; no redeployment/configuration changes, secrets disclosure, Android/native rebuilds or push. Record observed results and outstanding checks, then commit documentation locally on main.

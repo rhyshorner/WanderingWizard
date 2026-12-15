@@ -1,6 +1,6 @@
 # Supabase reporting
 
-Owner deployed both migrations and the Edge Function for Free/Sydney project `ioaeedofjucocjetdkmb`. [Hosted acceptance evidence, 16 December 2026](HOSTED_ACCEPTANCE.md) verifies HTTPS, anonymous submissions, the C# contract, validation, duplicates/rate limits, access restrictions, receipt deletion and expiry behavior. The hourly Cron job is active but had no recorded runs yet; scheduled execution remains outstanding. App reporting is still unconfigured; existing Android/native artifacts were not rebuilt. The C# receiver remains an undeployed alternative.
+Owner deployed the original storage/expiry migrations and Edge Function for Free/Sydney project `ioaeedofjucocjetdkmb`. [Hosted acceptance evidence, 16 December 2026](HOSTED_ACCEPTANCE.md) covers HTTPS, anonymous submissions, the C# contract, validation, duplicates/rates, access restrictions, deletion and expiry. Owner-confirmed natural Cron run 1 succeeded; scheduler acceptance is passed. The health extension below is prepared locally, not deployed. App reporting is still unconfigured; Android/native artifacts were not rebuilt. The C# receiver remains an undeployed alternative.
 
 Public endpoint: `https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report`.
 
@@ -10,7 +10,7 @@ Anonymous `POST application/json`, no app API key/account/JWT. `verify_jwt=false
 
 Limits:16KiB streamed UTF-8 body (including missing/false Content-Length),5s body deadline,2400 response/500 comment UTF-16 units matching .NET. Invalid JSON/blank response/invalid receipt/versions/reason fail400; unsupported media415, wrong method405, oversized body413. NUL/unpaired surrogate text is rejected because PostgreSQL cannot store it. The internal RPC has independent validation and table constraints. Its response is bounded and failures never expose upstream details.
 
-The Edge Function reads platform-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` **only server-side** ([default secrets](https://supabase.com/docs/guides/functions/secrets)); no SDK/downloaded runtime dependency or application secret is needed. It calls only `public.ww_submit_report`. The migration grants that RPC solely to `service_role`; private schema/tables/functions deny PUBLIC,anon,authenticated and direct service-role access. Both tables have forced RLS with only an owner policy. Migrations must run as trusted `postgres`. Keep `reporting_private` out of exposed Data API schemas. Never put service-role/secret keys or database passwords in app files, Git or chat.
+The Edge Function reads platform-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` **only server-side** ([default secrets](https://supabase.com/docs/guides/functions/secrets)); no SDK/downloaded runtime dependency or application secret is needed. Report submissions call only `public.ww_submit_report`; the prepared health route calls only the constant-returning RPC described below. RPC execution is granted solely to `service_role`; private schema/tables/functions deny PUBLIC,anon,authenticated and direct service-role access. Both tables have forced RLS with only an owner policy. Migrations must run as trusted `postgres`. Keep `reporting_private` out of exposed Data API schemas. Never put service-role/secret keys or database passwords in app files, Git or chat.
 
 Successful durable insert or identical retry returns **201 `{"accepted":true,"receipt":"<same-id>"}`**. Conflicting data under the same ID returns409. An atomic database advisory lock and primary key serialize duplicate, quota and limiter checks across Edge isolates. Global100 validated submissions/minute, including retries/conflicts; excess429/Retry-After60. Counts persist in PostgreSQL and saturate at101. Unlike the C# alternative's per-IP limiter, this is a shared limit: no IP/header fingerprint is read or stored. One caller can consume the shared allowance. Rate limiting happens after Edge invocation and cannot prevent invocation-quota exhaustion. No automatic retry/queue. Storage quota10000 reports returns503, never success.
 
@@ -22,15 +22,46 @@ select reporting_private.delete_report('RECEIPT_UUID'::uuid);
 
 Returns true if removed, false if absent. No public deletion/list/admin endpoint. Validate deletion requests through the approved contact; a later explicitly submitted report can be stored again, as with the C# alternative. Operator must triage private reports and monitor quota, failures, Cron, provider logs and backups. Neither function code nor tables log/store raw IPs or request bodies as diagnostics; Supabase infrastructure still sees connection IPs and may retain metadata/errors. Before release, update/approve PRIVACY.md, offline/HTML disclosures and Play Data safety for the actual Supabase processor/log/backup/processing-region practices. No current app privacy/config resource was changed in this task.
 
+## Health monitoring — owner activation required
+
+[Reporting backend health](../.github/workflows/reporting-health.yml) runs every eight hours at 00:23, 08:23 and 16:23 UTC, and supports `workflow_dispatch`. It uses the runner's Node runtime, no checkout, no token permissions and no secrets. One anonymous HTTPS GET must return 200 and exactly `{"ok":true}` as JSON. TLS verification is enabled, redirects fail, the total request deadline is 10 seconds and the response is bounded to 64 bytes. Any connection/timeout/status/body failure produces a failed workflow with a generic error, never upstream details.
+
+The new `/functions/v1/submit-report/health` route shares the existing reporting Edge Function. It makes a 3-second, read-only PostgREST GET to `public.ww_reporting_health()`, whose STABLE/security-invoker SQL is only `select true`. Its migration grants execution only to service_role; existing report grants/RLS remain unchanged. The route returns uncached 200 `{"ok":true}` or 503 `{"ok":false}`; no report contents, metadata, credentials, synthetic reports or limiter writes are involved. This tests connectivity, not report capacity, submission writes or Cron health.
+
+**The migration, updated function and workflow have not been deployed/published or exercised on hosted infrastructure.** Owner activation:
+
+1. After separate backend deployment approval, from the authenticated linked checkout confirm only the new health migration is pending:
+
+   ```powershell
+   npx supabase migration list --remote
+   npx supabase db push --dry-run --remote
+   ```
+
+   Review the target `ioaeedofjucocjetdkmb` and pending migration `20261216000300_reporting_health.sql`, then apply and update the existing function:
+
+   ```powershell
+   npx supabase db push --remote
+   npx supabase functions deploy submit-report --project-ref ioaeedofjucocjetdkmb --no-verify-jwt
+   curl.exe --fail --max-time 10 --proto '=https' https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report/health
+   ```
+
+   Require HTTP 200 with `{"ok":true}` without an app key/JWT. Missing migration/credentials or an unreachable database fails health; do not weaken grants to make it pass.
+
+2. Owner separately publishes the committed workflow to GitHub's default `main` branch, enables Actions if needed, then selects **Actions → Reporting backend health → Run workflow → main**. Require a green manual run before relying on the schedule, and enable failure notifications in personal Actions settings. No GitHub secrets or paid service are required; retain existing spending limits.
+
+Scheduled [GitHub workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can be delayed/dropped and public-repository schedules are disabled after 60 days without repository activity; check that monitoring itself remains enabled. These real database requests **may mitigate Supabase Free inactivity pausing but cannot guarantee availability** or prevent every pause. Owner Dashboard resume remains necessary if paused. No additional keep-alive or automatic resume is implemented.
+
 ## Local verification
 
-Installed tools used: PostgreSQL17.11, Deno2.9.7, .NET10. No Supabase CLI/authentication or full Docker stack was needed for these focused tests.
+Installed tools used: PostgreSQL17.11, Deno2.9.7, .NET10 and Node24 (workflow tests need Node18+). No Supabase CLI/authentication or full Docker stack is needed for these focused tests.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File supabase/tests/Verify-Local.ps1
 ```
 
-Creates/stops its own loopback-only trust-authenticated disposable PostgreSQL cluster under ignored `.cache/supabase-tests/`, not the owner's installed database. Applies storage migration as postgres and creates local Supabase-role equivalents. SQL assertions passed for validation, actual persistence/receipt, identical/conflicting retries, persistent rate limits, quota, receipt deletion,30-day expiry/fresh preservation, effective role denials and forced RLS. Six Deno tests passed, including8 concurrent real-database duplicate submissions and the **actual C# HttpReportSender serializer/consent/receipt/retry/conflict path** over local HTTP. The PostgREST transport boundary is adapted to psql; this does not prove hosted TLS, gateway authentication or deployed PostgREST. Function type/format/lint checks passed. Installed PostgreSQL lacks pg_cron, so the second migration's registration/scheduler execution remains a hosted acceptance check; the real expiry function itself was exercised locally.
+Creates/stops its own loopback-only trust-authenticated disposable PostgreSQL cluster under ignored `.cache/supabase-tests/`, not the owner's installed database. Applies storage migration as postgres and creates local Supabase-role equivalents. SQL assertions passed for validation, actual persistence/receipt, identical/conflicting retries, persistent rate limits, quota, receipt deletion,30-day expiry/fresh preservation, effective role denials and forced RLS. The initial six Deno tests passed, including8 concurrent real-database duplicate submissions and the **actual C# HttpReportSender serializer/consent/receipt/retry/conflict path** over local HTTP. The PostgREST transport boundary is adapted to psql; this does not prove hosted TLS, gateway authentication or deployed PostgREST. Function type/format/lint checks passed. Installed PostgreSQL lacks pg_cron; scheduler execution is recorded separately from hosted owner evidence, while the real expiry helper was exercised locally.
+
+Monitoring verification: the same script now also applies the health migration and checks execution inside an actual read-only transaction, anon/authenticated denials, unchanged private grants and zero report/counter state. All 9 Deno tests and 10 Node workflow tests passed, including real reporting/client regressions, the 3-second health deadline, healthy/unhealthy results and generic failure output. Type/format/lint checks passed. Hosted reporting/Cron results are separately recorded in [HOSTED_ACCEPTANCE.md](HOSTED_ACCEPTANCE.md); the new health route and GitHub execution await owner activation.
 
 ## Owner deployment steps — reference
 
@@ -73,4 +104,4 @@ The owner has completed deployment and CLI setup; do not redeploy for acceptance
 
 ## Free plan availability
 
-Supabase can pause Free projects after low database activity over7 days; resume is an owner action in the Dashboard ([official pausing guidance](https://supabase.com/docs/guides/platform/free-project-pausing)). Rare reports may not keep this project active. During a pause or quota exhaustion, reporting cannot promise acceptance; the existing client reports failure/unknown receipt while offline chat remains independent. Cleanup also cannot execute while the database is paused: overdue data is removed after resume on the next job/submission, so this is not a guaranteed30-day physical-deletion deadline during pauses. Monitor owner emails and verify Cron after resuming. The owner must decide whether this availability/retention behaviour is acceptable before publication; no upgrade/cost is authorised here. **No artificial keep-alive traffic is implemented or recommended.**
+Supabase can pause Free projects after low database activity over7 days; resume is an owner action in the Dashboard ([official pausing guidance](https://supabase.com/docs/guides/platform/free-project-pausing)). Rare reports may not keep this project active; the optional eight-hour health monitor may mitigate pausing but does not guarantee availability. During a pause or quota exhaustion, reporting cannot promise acceptance; the existing client reports failure/unknown receipt while offline chat remains independent. Cleanup also cannot execute while the database is paused: overdue data is removed after resume on the next job/submission, so this is not a guaranteed30-day physical-deletion deadline during pauses. Monitor owner emails and verify Cron after resuming. The owner must decide whether this availability/retention behaviour is acceptable before publication; no upgrade/cost is authorised here. There is no separate keep-alive traffic or automatic resume.

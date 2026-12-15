@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Backend health monitoring
+
+Recorded owner-confirmed natural Cron run1/succeeded/1 row,2026-12-15 22:17:00.149724–22:17:00.153549 UTC; scheduler acceptance passed (owner evidence, not newly queried). Prepared eight-hour/manual credential-free GitHub workflow with HTTPS verification, no redirects,10-second deadline, bounded status-only output and failed exit on unhealthy. Reused submit-report Edge runtime; new GET /health calls a service-role-only STABLE/security-invoker SELECT true RPC with3-second deadline. No report access or limiter writes; existing RLS/grants retained.
+
+Local PostgreSQL read-only/grant checks,9 Deno tests (including real C# reporting regressions),10 actual workflow-script Node tests and type/format/lint passed. All databases isolated/loopback-only; no hosted requests, synthetic hosted reports, deployment, app/native builds, paid services or push. Exact owner deployment/Actions activation and Free/Actions availability limits documented in supabase/README.md. Health is prepared, not live or remotely verified.
+
 ## 2026-12-16 — Hosted Supabase acceptance
 
 Owner had deployed both migrations/function and linked authenticated CLI 3.6.0. Synthetic real HTTPS checks passed for public gateway/no app key, validation/status/size limits, durable matching receipts, duplicates/conflicts, actual C# consent/serializer/receipt contract and persistent rate limiting (100 HTTP 201 and one HTTP 429 with Retry-After 60 in one minute; counter 101). Public-key Data API and actual SQL role checks confirmed restrictions; forced RLS/postgres policies matched migrations. Hosted expiry removed a 31-day synthetic row and preserved a fresh row in a rolled-back transaction. Both synthetic receipts then returned true/false deletion; independent final query confirmed zero acceptance reports. No unrelated report data was exposed or deletion committed.

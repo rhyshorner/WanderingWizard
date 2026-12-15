@@ -12,23 +12,22 @@
 | Direct access | Data API without key returned 401. Public anon-key requests selecting/inserting through `reporting_private` returned 406 (schema unavailable); privileged RPC returned 401. Actual SQL role checks denied reads/private receipt deletion for anon, authenticated and service_role, and RPC execution for anon/authenticated. None had report SELECT/INSERT/UPDATE/DELETE grants. Only service_role had public RPC execute; both tables had enabled/forced RLS and postgres-only policies. |
 | Receipt deletion/cleanup | Owner helper returned true, then false on repeated deletion, for each receipt. An independent post-cleanup query confirmed zero matching IDs/run-marker reports at 22:03:06 UTC. |
 | Expiry function | In a hosted transaction, backdated only one synthetic row to 31 days old; the real expiry helper removed it and preserved the fresh synthetic row. Rolled back all expiry effects before receipt cleanup, so no non-test deletion was committed. This proves helper behavior, not scheduler execution. |
-| Scheduled expiry | Both migration versions present. pg_cron 1.6.4; job 1 active, `17 * * * *`, timezone GMT, database/user postgres, command `select reporting_private.expire_reports();`. `cron.job_run_details` had **no runs** in both initial and final queries. Scheduled execution is outstanding, not passed. |
+| Scheduled expiry — passed | Both original migration versions present. pg_cron 1.6.4; job 1 active, `17 * * * *`, timezone GMT, database/user postgres, command `select reporting_private.expire_reports();`. Initial agent queries preceded its first run; the owner subsequently confirmed natural run 1 succeeded. Exact evidence below. |
 
 Synthetic run `f5d18c085bd643bda38c7b3fd4379705`; deleted receipts `1b20c967-a897-4564-ad93-1585f2b74651` and `5eab1349-3c9a-4242-ab68-5846693c4142`. Requests contained only invented fantasy text. Public key was held in process memory; credentials were not printed or committed. Temporary fixture/logs are ignored under `.cache/hosted-acceptance/`.
 
-## Outstanding checks
+## Natural scheduler acceptance — passed
 
-After the next natural hourly run (first due after this check: 09:17 AEDT / 22:17 UTC), inspect actual history in the authenticated SQL Editor or `supabase db query --remote=ioaeedofjucocjetdkmb --read-only`:
+Owner-confirmed natural execution (16 December 2026, 09:17 AEDT); recorded from the owner's supplied evidence, not a new agent query:
 
-```sql
-select d.runid, d.status, d.return_message, d.start_time, d.end_time
-from cron.job_run_details d
-join cron.job j using (jobid)
-where j.jobname = 'ww-expire-reports'
-order by d.start_time desc
-limit 5;
-```
+- Run ID: **1**
+- Status: **succeeded**
+- Return message: **1 row**
+- Start: **2026-12-15 22:17:00.149724 UTC**
+- End: **2026-12-15 22:17:00.153549 UTC**
 
-Require an actual `succeeded` result; investigate missing/failed runs before marking scheduler acceptance complete. No schedule change or keep-alive traffic was used to manufacture evidence. Free-plan pauses still interrupt availability and delay expiry as described in [README.md](README.md).
+Scheduler acceptance is passed. No schedule change was used to manufacture evidence. Free-plan pauses still interrupt availability and delay expiry as described in [README.md](README.md). The separately prepared health monitor does not monitor Cron execution.
+
+## Remaining release checks
 
 Current APK/AAB reporting remains unconfigured. Approved developer contact/privacy/processor/retention disclosures, future authorised application configuration/rebuild and physical-device voluntary reporting acceptance remain separate release gates. This check does not establish uptime or store readiness.
