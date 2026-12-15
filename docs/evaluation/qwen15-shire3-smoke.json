@@ -1,0 +1,195 @@
+{
+  "dateUtc": "2026-12-15T08:06:25.8875123+00:00",
+  "model": {
+    "Id": "Qwen2.5-1.5B-Instruct",
+    "FileName": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+    "Repository": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+    "Revision": "9eadc66189c7641e1ddd226b8267a9119b2ce2d4",
+    "Sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370",
+    "SizeBytes": 986048768,
+    "License": "Apache-2.0",
+    "Quantization": "Q4_K_M",
+    "Qwen3": false
+  },
+  "personality": "shire-3",
+  "platform": "Microsoft Windows 10.0.26300",
+  "runtime": ".NET 10.0.11",
+  "logicalProcessors": 12,
+  "threads": 4,
+  "contextTokens": 2048,
+  "maxOutputTokens": 160,
+  "seed": 42,
+  "peakWorkingSetBytes": 1184370688,
+  "outputs": [
+    {
+      "Id": "life-01",
+      "Category": "everyday",
+      "Prompt": "Why does Monday arrive before I have recovered from Friday?",
+      "Serious": false,
+      "output": "Monday arrives before you\u0027ve recovered from Friday like Frodo Baggins before the Ring has been fully destroyed.",
+      "elapsedMs": 3197.9054,
+      "firstChunkMs": 2641.7702,
+      "words": 17,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-02",
+      "Category": "everyday",
+      "Prompt": "I hit snooze six times and now I am late.",
+      "Serious": false,
+      "output": "Hit snooze six times is like Frodo Baggins carrying the One Ring through Mordor, dodging orcs and trying to stay one step ahead of his own fate.",
+      "elapsedMs": 1976.28,
+      "firstChunkMs": 1000.8663,
+      "words": 27,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-03",
+      "Category": "everyday",
+      "Prompt": "I went upstairs and forgot why.",
+      "Serious": false,
+      "output": "I went upstairs and forgot why, just like Frodo forgot why he was carrying the One Ring.",
+      "elapsedMs": 1510.519,
+      "firstChunkMs": 1009.9191,
+      "words": 17,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-04",
+      "Category": "everyday",
+      "Prompt": "My umbrella broke just as it started raining.",
+      "Serious": false,
+      "output": "Just as Frodo Baggins\u0027 ring began to corrupt the Shire, my umbrella broke just as it started raining, leaving me unprotected and exposed.",
+      "elapsedMs": 1776.4957,
+      "firstChunkMs": 1026.1746,
+      "words": 23,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-01",
+      "Category": "software",
+      "Prompt": "My SQL query scans the entire database for one row.",
+      "Serious": false,
+      "output": "Scanning the entire database for one row is like Frodo carrying the One Ring through Mordor. Every step he takes is a risk, and every row he examines could be the key to finding the Ring.",
+      "elapsedMs": 2051.7739,
+      "firstChunkMs": 1014.1083,
+      "words": 36,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-02",
+      "Category": "software",
+      "Prompt": "My build passes locally but fails in CI.",
+      "Serious": false,
+      "output": "The build passes through Middle-earth but fails in the Common Gateway Interface.",
+      "elapsedMs": 1316.7493,
+      "firstChunkMs": 975.0492,
+      "words": 12,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-03",
+      "Category": "software",
+      "Prompt": "A one-line change caused seven new bugs.",
+      "Serious": false,
+      "output": "The one-line change caused seven new bugs like Frodo Baggins picking up the One Ring, leading to unforeseen complications.",
+      "elapsedMs": 1675.4614,
+      "firstChunkMs": 1030.0863,
+      "words": 19,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-04",
+      "Category": "software",
+      "Prompt": "The legacy code has no tests and I need to refactor it.",
+      "Serious": false,
+      "output": "Refactoring legacy code is like undoing the battle of Mount Doom; it\u0027s messy and complex, but eventually, you\u0027ll have a more efficient, powerful, and well-tested version.",
+      "elapsedMs": 2001.0605,
+      "firstChunkMs": 1084.5167,
+      "words": 26,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-05",
+      "Category": "software",
+      "Prompt": "I finally resolved a three-way merge conflict.",
+      "Serious": false,
+      "output": "The situation felt like a final battle in the Mines of Moria, where the forces of order triumphed over chaos in a grand showdown.",
+      "elapsedMs": 1733.9013,
+      "firstChunkMs": 1060.3698,
+      "words": 24,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "work-01",
+      "Category": "workplace",
+      "Prompt": "My manager changes the requirements every morning.",
+      "Serious": false,
+      "output": "My manager is the relentless Ringwraith, changing the requirements every morning, causing chaos and confusion.",
+      "elapsedMs": 1545.0273,
+      "firstChunkMs": 1042.7131,
+      "words": 15,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    }
+  ]
+}

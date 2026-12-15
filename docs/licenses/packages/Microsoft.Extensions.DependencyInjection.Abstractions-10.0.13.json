@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.13",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://dot.net/",
+    "repository":  "https://github.com/dotnet/dotnet",
+    "repositoryCommit":  "4099f83977f4d29604a9aeb971fb0a7bc1d5f699",
+    "contentHash":  "G2GrGWNAPZBsii2F6AU8n+JT2tC1/I0Ml/e9ZyNCgPjf3hZqronP7o0X91aAynCmVeae8KkSIUNXXeXCNRmdVQ=="
+}

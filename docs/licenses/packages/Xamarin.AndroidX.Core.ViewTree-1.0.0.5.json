@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Xamarin.AndroidX.Core.ViewTree/1.0.0.5",
+    "license":  "MIT AND Apache-2.0",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://aka.ms/android-libraries",
+    "repository":  "https://github.com/xamarin/AndroidX.git",
+    "repositoryCommit":  "d0b7bfa2e936eb1fb917849a82aa40ac4c5767a7",
+    "contentHash":  "7pEcGvCKXBa1AS+NPcvF4DjB4ZPtAzPIi9T3HEmisMKmY7jxfLLD0qPnpTQpznFn6Xt5axoKKF88/5H+ZZ+z2A=="
+}

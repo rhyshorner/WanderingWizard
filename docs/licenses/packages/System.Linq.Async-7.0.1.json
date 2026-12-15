@@ -1,0 +1,11 @@
+﻿{
+    "package":  "System.Linq.Async/7.0.1",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  ".NET Foundation and Contributors",
+    "copyright":  "Copyright (c) .NET Foundation and Contributors.",
+    "projectUrl":  "https://github.com/dotnet/reactive",
+    "repository":  "https://github.com/dotnet/reactive",
+    "repositoryCommit":  "96eed184a84471105d5d701a99e0b98629703d3f",
+    "contentHash":  "gwQtBHVY/WgqWgAYSe4JspXR+f1FvMbVIW4ixsJpGV/Kj8Nun3zp1ajIdvCWfmac8ektJGVLiJ/OR8JU9nZnMg=="
+}

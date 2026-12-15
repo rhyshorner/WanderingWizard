@@ -1,0 +1,11 @@
+﻿{
+    "package":  "LLamaSharp/0.30.0",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Rinne, Martin Evans, jlsantiago and all the other contributors in https://github.com/SciSharp/LLamaSharp/graphs/contributors.",
+    "copyright":  "MIT, SciSharp STACK 2026",
+    "projectUrl":  "",
+    "repository":  "https://github.com/SciSharp/LLamaSharp",
+    "repositoryCommit":  "d03b6cbca3c66357e2ed9ee9d0324f5eaeabfd4f",
+    "contentHash":  "kH7o9VqvQoFvqm167iWITcKEX8QKo6XFyDRlvLxU+xdyBwKYHkAed9btIEkeSN/okF+bJS1yzQmzSz28Xi468w=="
+}

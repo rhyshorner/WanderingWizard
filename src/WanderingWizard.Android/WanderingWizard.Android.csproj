@@ -5,14 +5,19 @@
     <ApplicationId>com.rhyshorner.wanderingwizard</ApplicationId><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <AndroidPackageFormats>apk;aab</AndroidPackageFormats><AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     <RunAOTCompilation>false</RunAOTCompilation><PublishTrimmed>false</PublishTrimmed>
+    <Optimize>true</Optimize><AndroidNeedsInternetPermission>false</AndroidNeedsInternetPermission>
     <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore><EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <_ApkDebugKeyStore>$(MSBuildProjectDirectory)/../../.cache/android/debug.keystore</_ApkDebugKeyStore>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../WanderingWizard.App/WanderingWizard.App.csproj" />
     <PackageReference Include="Avalonia.Android" />
     <AndroidAsset Include="../../models/qwen15.json" Link="model.json" />
     <AndroidAsset Include="../../models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" Link="Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" />
+    <AndroidAsset Update="../../models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf" AssetPack="wizard_model" DeliveryType="InstallTime" Condition="'$(WizardAssetPack)' == 'true'" />
     <AndroidAsset Include="../../docs/licenses/*" Link="licenses/%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../docs/licenses/packages/**" Link="licenses/packages/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../THIRD_PARTY_NOTICES.md" Link="licenses/THIRD_PARTY_NOTICES.md" />
     <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libllama.so" Abi="arm64-v8a" />
     <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libggml.so" Abi="arm64-v8a" />
     <AndroidNativeLibrary Include="../../native/build/android-arm64/bin/libggml-base.so" Abi="arm64-v8a" />

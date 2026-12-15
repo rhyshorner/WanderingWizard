@@ -8,7 +8,7 @@ public sealed record ChatMessage(string Role, string Content);
 
 public static partial class Personality
 {
-    public const string Version = "shire-2";
+    public const string Version = "shire-3";
     public static string SystemPrompt { get; } = Read();
     private static string Read()
     {
@@ -26,22 +26,13 @@ public static partial class Personality
     {
         var text = new StringBuilder("<|im_start|>system\n").Append(SystemPrompt)
             .Append("\n<|im_end|>\n");
-        // Original demonstrations: guide small instruction models toward comparison, not lore summaries.
-        ChatMessage[] examples = [
-            new("user", "My team cannot decide who owns this task."),
-            new("assistant", "You have gathered a Fellowship in which everyone volunteers to hold the map and nobody volunteers to carry the Ring."),
-            new("user", "The coffee machine is broken."),
-            new("assistant", "You are crossing Mordor without the one small comfort that made the journey bearable. Even Sam would draw the line at decaf."),
-            new("user", "I keep putting off cleaning the garage."),
-            new("assistant", "Your garage has become Moria: nobody has entered in years, and you suspect something unpleasant is living behind the boxes.")
-        ];
-        foreach (var example in examples)
-            text.Append("<|im_start|>").Append(example.Role).Append('\n').Append(example.Content).Append("<|im_end|>\n");
         foreach (var message in messages)
         {
             if (message.Role is not ("user" or "assistant")) throw new ArgumentException("Invalid conversation role.");
             text.Append("<|im_start|>").Append(message.Role).Append('\n')
-                .Append(Clean(message.Content)).Append("<|im_end|>\n");
+                .Append(message.Role == "user"
+                    ? $"Give a funny two-sentence comparison between this everyday situation and a familiar event or character in The Lord of the Rings. Situation: {Clean(message.Content)}\nWrite only the analogy."
+                    : Clean(message.Content)).Append("<|im_end|>\n");
         }
         text.Append("<|im_start|>assistant\n");
         if (qwen3) text.Append("<think>\n\n</think>\n\n");

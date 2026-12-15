@@ -69,11 +69,12 @@ public sealed class LlamaGenerator(string modelPath, ModelManifest manifest) : I
             if (weights.Tokenize(prompt, false, true, Encoding.UTF8).Length > 1800)
                 throw new ArgumentException("This message uses too much context. Please shorten it.");
             var executor = new StatelessExecutor(weights, _parameters) { ApplyTemplate = false };
+            using var sampling = new DefaultSamplingPipeline { Temperature = 0.5f, TopP = 0.9f, Seed = 42 };
             var settings = new InferenceParams
             {
                 MaxTokens = 160,
                 AntiPrompts = ["<|im_end|>", "<|im_start|>", "<|endoftext|>"],
-                SamplingPipeline = new DefaultSamplingPipeline { Temperature = 0.75f, TopP = 0.9f, Seed = 42 }
+                SamplingPipeline = sampling
             };
             await foreach (var chunk in executor.InferAsync(prompt, settings, cancellationToken).ConfigureAwait(false))
             {

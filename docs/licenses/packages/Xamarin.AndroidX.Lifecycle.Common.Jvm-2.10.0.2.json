@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Xamarin.AndroidX.Lifecycle.Common.Jvm/2.10.0.2",
+    "license":  "MIT AND Apache-2.0",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://aka.ms/android-libraries",
+    "repository":  "https://github.com/xamarin/AndroidX.git",
+    "repositoryCommit":  "d0b7bfa2e936eb1fb917849a82aa40ac4c5767a7",
+    "contentHash":  "Ut/Dzg3/T2yFWfSZLa4IkDh0RNOs8iqusAdvdRB5ZrSQgQfPF7BbkpfREd1n+JmFNE8/j1oO6s5N64vYIY9nEw=="
+}

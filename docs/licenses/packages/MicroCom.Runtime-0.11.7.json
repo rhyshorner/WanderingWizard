@@ -1,0 +1,11 @@
+﻿{
+    "package":  "MicroCom.Runtime/0.11.7",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "MicroCom.Runtime",
+    "copyright":  "Copyright 2021 © Nikita Tsukanov",
+    "projectUrl":  "",
+    "repository":  "https://github.com/kekekeks/MicroCom",
+    "repositoryCommit":  "cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815",
+    "contentHash":  "zCwrbHqXE77aR5+fMh+WVDBfnAFSqwsC69pM9iutyuuxGWXAB0KeAhhX7akWsqRcXSbgRNvRsVweXP2zVeVaEg=="
+}

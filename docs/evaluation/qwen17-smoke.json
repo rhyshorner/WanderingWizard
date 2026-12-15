@@ -1,0 +1,195 @@
+{
+  "dateUtc": "2026-12-15T07:58:10.5689329+00:00",
+  "model": {
+    "Id": "Qwen3-1.7B",
+    "FileName": "Qwen_Qwen3-1.7B-Q4_K_M.gguf",
+    "Repository": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+    "Revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+    "Sha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+    "SizeBytes": 1282439584,
+    "License": "Apache-2.0",
+    "Quantization": "Q4_K_M",
+    "Qwen3": true
+  },
+  "personality": "shire-2",
+  "platform": "Microsoft Windows 10.0.26300",
+  "runtime": ".NET 10.0.11",
+  "logicalProcessors": 12,
+  "threads": 4,
+  "contextTokens": 2048,
+  "maxOutputTokens": 160,
+  "seed": 42,
+  "peakWorkingSetBytes": 1661636608,
+  "outputs": [
+    {
+      "Id": "life-01",
+      "Category": "everyday",
+      "Prompt": "Why does Monday arrive before I have recovered from Friday?",
+      "Serious": false,
+      "output": "Your Monday is a trapdoor into the depths of the Misty Mountains, and you\u2019re trying to escape it before the Witch King of the North arrives to claim your hard-earned rest.",
+      "elapsedMs": 5071.1549,
+      "firstChunkMs": 3930.2466,
+      "words": 31,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-02",
+      "Category": "everyday",
+      "Prompt": "I hit snooze six times and now I am late.",
+      "Serious": false,
+      "output": "You\u0027ve become the Ringwraith of the morning: summoned by the clock, but still clinging to the illusion of time.",
+      "elapsedMs": 2863.8578,
+      "firstChunkMs": 2120.588,
+      "words": 19,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-03",
+      "Category": "everyday",
+      "Prompt": "I went upstairs and forgot why.",
+      "Serious": false,
+      "output": "You\u2019ve entered the Shire without a map, and the stars are dimming. No one knows where you\u2019ve gone.",
+      "elapsedMs": 3005.4702,
+      "firstChunkMs": 2241.1247,
+      "words": 18,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-04",
+      "Category": "everyday",
+      "Prompt": "My umbrella broke just as it started raining.",
+      "Serious": false,
+      "output": "Your umbrella is the Ring of Summer\u2014once you wear it, you can\u0027t unring it. And the rain is the darkness that follows the light.",
+      "elapsedMs": 3186.9485,
+      "firstChunkMs": 2261.9096,
+      "words": 24,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-01",
+      "Category": "software",
+      "Prompt": "My SQL query scans the entire database for one row.",
+      "Serious": false,
+      "output": "Your SQL query is like Gandalf searching for a single silver thread in a thousand silken threads\u2014unreasonable, endless, and utterly useless.",
+      "elapsedMs": 3175.7563,
+      "firstChunkMs": 2229.1585,
+      "words": 21,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-02",
+      "Category": "software",
+      "Prompt": "My build passes locally but fails in CI.",
+      "Serious": false,
+      "output": "Your build is like Aragorn\u2019s sword\u2014glorious in the hands of a warrior, but dull and untrustworthy when faced with the Ring of Power. You need to polish the code and sharpen the process.",
+      "elapsedMs": 3905.8964,
+      "firstChunkMs": 2470.2911,
+      "words": 33,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-03",
+      "Category": "software",
+      "Prompt": "A one-line change caused seven new bugs.",
+      "Serious": false,
+      "output": "Your code has become a realm of endless darkness, where even the smallest shadow can awaken a horde of shadows.",
+      "elapsedMs": 3577.1013,
+      "firstChunkMs": 2821.425,
+      "words": 20,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-04",
+      "Category": "software",
+      "Prompt": "The legacy code has no tests and I need to refactor it.",
+      "Serious": false,
+      "output": "Your codebase is a forgotten ruin, littered with ancient relics of forgotten logic. You need to clear the clutter and rebuild the path forward.",
+      "elapsedMs": 3386.1379,
+      "firstChunkMs": 2480.5671,
+      "words": 24,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-05",
+      "Category": "software",
+      "Prompt": "I finally resolved a three-way merge conflict.",
+      "Serious": false,
+      "output": "You\u0027ve finally resolved the Ring of Frodo\u0027s greatest challenge\u2014except the Ring is now in your pocket, and you\u0027re not even aware of it.",
+      "elapsedMs": 3330.9691,
+      "firstChunkMs": 2391.2755,
+      "words": 23,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "work-01",
+      "Category": "workplace",
+      "Prompt": "My manager changes the requirements every morning.",
+      "Serious": false,
+      "output": "Your manager is the one who changed the Ring\u0027s size in the middle of the feast. Now you\u0027re trying to figure out what\u0027s missing.",
+      "elapsedMs": 3385.6449,
+      "firstChunkMs": 2512.1125,
+      "words": 24,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    }
+  ]
+}

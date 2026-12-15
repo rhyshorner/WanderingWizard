@@ -1,0 +1,195 @@
+{
+  "dateUtc": "2026-12-15T08:06:50.6461287+00:00",
+  "model": {
+    "Id": "Qwen3.5-0.8B",
+    "FileName": "Qwen_Qwen3.5-0.8B-Q4_K_M.gguf",
+    "Repository": "bartowski/Qwen_Qwen3.5-0.8B-GGUF",
+    "Revision": "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48",
+    "Sha256": "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526",
+    "SizeBytes": 579615840,
+    "License": "Apache-2.0",
+    "Quantization": "Q4_K_M",
+    "Qwen3": true
+  },
+  "personality": "shire-3",
+  "platform": "Microsoft Windows 10.0.26300",
+  "runtime": ".NET 10.0.11",
+  "logicalProcessors": 12,
+  "threads": 4,
+  "contextTokens": 2048,
+  "maxOutputTokens": 160,
+  "seed": 42,
+  "peakWorkingSetBytes": 781783040,
+  "outputs": [
+    {
+      "Id": "life-01",
+      "Category": "everyday",
+      "Prompt": "Why does Monday arrive before I have recovered from Friday?",
+      "Serious": false,
+      "output": "Monday arrives like a storm that has already begun to rain, making it harder for you to catch a fresh breath than when the rain actually stops, forcing you to work harder just to stay alive.",
+      "elapsedMs": 2803.8088,
+      "firstChunkMs": 1969.1054,
+      "words": 36,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-02",
+      "Category": "everyday",
+      "Prompt": "I hit snooze six times and now I am late.",
+      "Serious": false,
+      "output": "Your six snooze hits are like the hobbits who, despite having a wild appetite, refuse to eat a single grain of roasted barley, leaving you stuck in the kitchen with a steaming bowl of water and a stubborn dog that won\u0027t let you leave the room.",
+      "elapsedMs": 2128.5408,
+      "firstChunkMs": 876.1823,
+      "words": 46,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-03",
+      "Category": "everyday",
+      "Prompt": "I went upstairs and forgot why.",
+      "Serious": false,
+      "output": "The moment you climbed the stairs to retrieve your forgotten key, it felt less like a mundane errand and more like a journey into the Underworld, where the very first step down the hall was the moment you truly lost your way.",
+      "elapsedMs": 1617.1821,
+      "firstChunkMs": 740.5794,
+      "words": 42,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-04",
+      "Category": "everyday",
+      "Prompt": "My umbrella broke just as it started raining.",
+      "Serious": false,
+      "output": "You are standing in the middle of a storm, holding a fragile vessel that keeps your umbrella from breaking under the weight of rain, while a hobbit from Middle-earth struggles to keep their home dry while the wind howls through the forest.",
+      "elapsedMs": 1840.8045,
+      "firstChunkMs": 846.8618,
+      "words": 42,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-01",
+      "Category": "software",
+      "Prompt": "My SQL query scans the entire database for one row.",
+      "Serious": false,
+      "output": "You\u0027re scanning the entire database for one row, but the Lord of the Rings\u0027 Valyrian army has been waiting for a week to find the one shard of ice that could melt them all.",
+      "elapsedMs": 1696.1327,
+      "firstChunkMs": 858.789,
+      "words": 34,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-02",
+      "Category": "software",
+      "Prompt": "My build passes locally but fails in CI.",
+      "Serious": false,
+      "output": "It\u0027s like a wizard who has a perfectly crafted spellbook but accidentally forgot to keep the parchment in the same room as their own hand, causing a magical storm that makes the spell fail in the real world.",
+      "elapsedMs": 1913.18,
+      "firstChunkMs": 932.6089,
+      "words": 38,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-03",
+      "Category": "software",
+      "Prompt": "A one-line change caused seven new bugs.",
+      "Serious": false,
+      "output": "You\u0027ve stumbled upon a new set of bugs, much like the One Ring\u0027s slow, creeping growth that eventually consumes the forest.",
+      "elapsedMs": 1270.0312,
+      "firstChunkMs": 783.5372,
+      "words": 21,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-04",
+      "Category": "software",
+      "Prompt": "The legacy code has no tests and I need to refactor it.",
+      "Serious": false,
+      "output": "The legacy code is your father\u0027s old, dusty house that smells like rot and refuses to budge, while you are the weary traveler rushing to the door to make a purchase that will never be there.",
+      "elapsedMs": 1593.3589,
+      "firstChunkMs": 789.7193,
+      "words": 36,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-05",
+      "Category": "software",
+      "Prompt": "I finally resolved a three-way merge conflict.",
+      "Serious": false,
+      "output": "Your three-way merge is like the Ringon\u0027s final, agonizing, and incredibly painful moment before he slams his hand into the ground, where his grip loosens and he begins to wince in a way that suggests he is trying to stop the very thing he just created.",
+      "elapsedMs": 1976.3392,
+      "firstChunkMs": 841.0509,
+      "words": 46,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "work-01",
+      "Category": "workplace",
+      "Prompt": "My manager changes the requirements every morning.",
+      "Serious": false,
+      "output": "My manager\u0027s morning changes are like the hobbits who change their hats when the sun rises, because the very act of waking up is the first and most important step in the journey of becoming a hobbit.",
+      "elapsedMs": 6410.8215,
+      "firstChunkMs": 1108.8228,
+      "words": 37,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    }
+  ]
+}

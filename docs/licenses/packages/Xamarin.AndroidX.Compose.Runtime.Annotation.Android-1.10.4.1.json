@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Xamarin.AndroidX.Compose.Runtime.Annotation.Android/1.10.4.1",
+    "license":  "MIT AND Apache-2.0",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://aka.ms/android-libraries",
+    "repository":  "https://github.com/xamarin/AndroidX.git",
+    "repositoryCommit":  "d0b7bfa2e936eb1fb917849a82aa40ac4c5767a7",
+    "contentHash":  "kSP1q3RaExDHuZ3W3pdWR4T3WAZYzGhRv8HK+wFpqeiU1ts/TJ3ZyFDI0AQRl587Af6dl5aki0pn10lD8l6XMg=="
+}

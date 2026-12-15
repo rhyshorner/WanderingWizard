@@ -1,0 +1,11 @@
+﻿{
+    "package":  "LLamaSharp.Backend.Cpu/0.30.0",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "llama.cpp Authors",
+    "copyright":  "Copyright 2023 The llama.cpp Authors. All rights reserved.",
+    "projectUrl":  "https://github.com/SciSharp/LLamaSharp",
+    "repository":  "",
+    "repositoryCommit":  "",
+    "contentHash":  "6j8qUfsVmNwTWBoLUVij//EptyoGZpwwjTSPHBOzehIyinnk6QKtwg5/+2aOWNh5rXkbpPUuuQYchW36UTM5ig=="
+}

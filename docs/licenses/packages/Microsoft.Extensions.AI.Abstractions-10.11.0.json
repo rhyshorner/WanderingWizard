@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Microsoft.Extensions.AI.Abstractions/10.11.0",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://dot.net/",
+    "repository":  "https://github.com/dotnet/extensions",
+    "repositoryCommit":  "25f07afa51034e37b334210642d7dc5f191c142d",
+    "contentHash":  "h4DX/TdJU4fk1GGaf19n6Kujkj6VXbGeL4UEOsQ8+ZJC5fVApPauokCtvBP684BYbczUYZQNfo1mbmyHG4WVSg=="
+}

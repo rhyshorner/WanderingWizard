@@ -1,0 +1,64 @@
+name: Prepare unsigned testing artifacts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.400
+      - name: Android workload
+        run: dotnet workload install android --version 10.0.405.1
+      - name: Tool paths
+        shell: pwsh
+        run: |
+          "JAVA_HOME=$env:JAVA_HOME_21_X64" | Out-File $env:GITHUB_ENV -Append
+          "ANDROID_HOME=$env:ANDROID_SDK_ROOT" | Out-File $env:GITHUB_ENV -Append
+      - name: Install pinned Android SDK and NDK
+        shell: pwsh
+        run: |
+          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          if ($LASTEXITCODE) { throw 'SDK installation failed; check Android SDK licence acceptance.' }
+      - name: Model and dependencies
+        shell: pwsh
+        run: |
+          ./scripts/Get-Models.ps1
+          dotnet restore WanderingWizard.slnx --locked-mode
+      - name: Native Android backend
+        shell: pwsh
+        run: ./scripts/Build-NativeAndroid.ps1
+      - name: Automated and real inference checks
+        shell: pwsh
+        run: |
+          dotnet test tests/WanderingWizard.Tests -c Release --no-restore
+          if ($LASTEXITCODE) { throw 'Core tests failed.' }
+          dotnet test tests/WanderingWizard.UiTests -c Release --no-restore
+          if ($LASTEXITCODE) { throw 'UI/real inference tests failed.' }
+          dotnet run --project src/WanderingWizard.Evaluate -c Release -- models/qwen15.json models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf --verify
+          if ($LASTEXITCODE) { throw 'Inference lifecycle checks failed.' }
+      - name: Packages
+        shell: pwsh
+        run: |
+          ./scripts/Package-Windows.ps1
+          ./scripts/Package-Android.ps1
+          ./scripts/Test-WindowsPackage.ps1
+          ./scripts/Test-AndroidPackage.ps1 -Package artifacts/android/WanderingWizard-0.1.0-arm64-debug.apk
+          ./scripts/Test-AndroidPackage.ps1 -Package artifacts/android/WanderingWizard-0.1.0-arm64-unsigned.aab
+          ./scripts/Test-ReleaseIntegrity.ps1 -Directory artifacts/windows
+          ./scripts/Test-ReleaseIntegrity.ps1 -Directory artifacts/android
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-owner-testing-packages
+          path: |
+            artifacts/windows/*.zip
+            artifacts/windows/*.msix
+            artifacts/windows/SHA256SUMS.txt
+            artifacts/android/*.apk
+            artifacts/android/*.aab
+            artifacts/android/SHA256SUMS.txt
+          retention-days: 7

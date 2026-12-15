@@ -1,0 +1,11 @@
+﻿{
+    "package":  "SkiaSharp.NativeAssets.Win32/3.119.4",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://go.microsoft.com/fwlink/?linkid=868515",
+    "repository":  "https://go.microsoft.com/fwlink/?linkid=868515",
+    "repositoryCommit":  "f568ac94dd768ef9a2f593537cfde2dd0d348ef5",
+    "contentHash":  "XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg=="
+}

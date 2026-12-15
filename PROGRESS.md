@@ -1,6 +1,6 @@
 # Progress
 
-## Current work package: M0 — environment and feasibility
+## Initial work package: M0 — environment and feasibility
 
 Objective: preserve requirements, inspect tools, research maintained bindings, models and current platform requirements.
 
@@ -17,16 +17,16 @@ Acceptance: recovery files exist; installed SDK/workloads and missing prerequisi
 
 | Milestone | Status |
 |---|---|
-| M0 Environment/feasibility | In progress |
-| M1 Architecture/scaffolding | Pending |
-| M2 Real model inference/evaluation | Pending |
-| M3 Functional Windows application | Pending |
-| M4 Android integration | Pending |
-| M5 Visual design | Pending |
-| M6 Verification | Pending |
-| M7 Distribution | Pending |
-| M8 Documentation/portfolio | Pending |
-| M9 Release audit | Pending |
+| M0 Environment/feasibility | Verified |
+| M1 Architecture/scaffolding | Verified |
+| M2 Real model inference/evaluation | Real inference verified; product quality failed |
+| M3 Functional Windows application | Automated runtime verified; manual native acceptance open |
+| M4 Android integration | Build/package verified; device runtime blocked |
+| M5 Visual design | Implemented and captured; manual accessibility/device review open |
+| M6 Verification | 26 core + 3 UI tests passed; hardware/certification checks open |
+| M7 Distribution | ZIP/MSIX/APK/AAB built; final collection/audit completing |
+| M8 Documentation/portfolio | Implemented; final handover completing |
+| M9 Release audit | Open acceptance gates explicitly tracked |
 
 ## Work package M1/M2 — scaffolding and inference proof
 
@@ -47,3 +47,21 @@ Research: LLamaSharp 0.30.0 (MIT) pins llama.cpp c0c7e147e7efa6c5858754b47259ba4
 Current objective: compile and exercise complete Windows chat, Android packages and lifecycle; produce original branding, automation evidence and release scripts.
 
 Acceptance: both hosts compile; genuine inference, stop/new/error paths exercised; Android assets/native libraries verified; actual runtime results distinguished from structural checks; portable/MSIX/APK/AAB prepared where feasible.
+
+## M3–M7 completion evidence
+
+- Windows Release and Android Debug/Release compile. Windows self-contained publish and MakeAppx package creation succeeded. Native Windows startup smoke stayed alive hidden; manual window interaction not claimed.
+- Final core tests: 26 passed. Shared UI tests: 3 passed, including genuine CPU inference, streamed cancellation, copy, new, urgent routing and missing-model recovery. Skia captures in docs/screenshots are compiled controls; compact capture is not an Android screenshot.
+- Genuine native lifecycle check passed: cancel after first fragment; successful recovery and multi-turn inference; repeated disposal; post-disposal request rejected. Sampling chain now disposed deterministically.
+- Final selected model Qwen2.5 1.5B Q4_K_M, 986,048,768 bytes. Five candidate models acquired/checksummed and real inference executed. Three full 60-prompt model evaluations plus final selected-model 60-case run retained. Two extra candidates/variants have ten-case samples. No candidate met the desired humour/lore consistency; do not claim quality acceptance. Final shire-3 is direct task-wrapped prompting, temperature .5.
+- Final 60-case observation: 52 model-generated, 8 deterministic safeguards, 60 nonempty/brief; median generated response 1.943 s, peak working set 1,134.3 MiB. Development hardware Core 5 210H / 31.6 GiB; overlapping developer activity means exploratory timings only.
+- Test-signed Android APK and unsigned AAB with install-time wizard_model pack produced. All packaged ARM64 native LOAD/RELRO checks passed in earlier complete builds; APK ZIP alignment/API36/no unexpected permission audit passed. Removed Internet permission automatically inserted by debug tooling. Final rebuild adds full dependency notices.
+- Bundletool validate succeeded for collected release AAB; base module and wizard_model pack reported. No device/emulator connected. Android runtime, page-size runtime and asset-split installation remain untested.
+- Default unsigned Windows test MSIX now carries Microsoft's required unsigned-testing publisher OID; Store template remains separate. ZIP/MSIX content/model/native/notices audits and independent checksums passed. No installation/signing/publication performed.
+- 101 dependency package metadata records and available licence notices exported. Original font, model and engine licences retained. Model binaries/tool downloads/builds/debug keys ignored by Git.
+
+## Current work package M8/M9 — documentation, final integrity and handover
+
+Objective: complete accurate build/architecture/privacy/model/legal/store/portfolio documentation, audit concrete artifacts against the original brief, and leave a clean recoverable local history.
+
+Acceptance: all requirement areas mapped to evidence or explicit open gates; checksums match collected artifacts; README and owner handover link real files; no binaries/secrets committed; no unverified success claims; next work precise. Final Android licensing rebuild/audits are the last active tool work. Public release is blocked by model quality, hardware acceptance, AI developer-reporting policy and owner legal/signing/identity decisions.

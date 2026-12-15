@@ -1,0 +1,11 @@
+﻿{
+    "package":  "SkiaSharp.NativeAssets.macOS/3.119.4",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://go.microsoft.com/fwlink/?linkid=868515",
+    "repository":  "https://go.microsoft.com/fwlink/?linkid=868515",
+    "repositoryCommit":  "f568ac94dd768ef9a2f593537cfde2dd0d348ef5",
+    "contentHash":  "fgBOWEqbY012x7gMfJU4ezgz6dfhJb30Z6YdW35h85Zoe39+a8YNbAAwL29ihPfWoppg5AjvyKNzD1oCvlqWwA=="
+}

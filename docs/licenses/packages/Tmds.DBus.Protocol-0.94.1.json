@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Tmds.DBus.Protocol/0.94.1",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Tom Deseyn",
+    "copyright":  "Tom Deseyn",
+    "projectUrl":  "",
+    "repository":  "https://github.com/tmds/Tmds.DBus.git",
+    "repositoryCommit":  "b4a7fed0b878f74cb54f7cca84d2889af4e596ba",
+    "contentHash":  "11YMr7FnAbL83bQmVxlhbIKHvSLxjO81D12Ej0QMSGXMDTxNA9MTOa4MQxx43nv5el/efuPHwzyrj6a5ha2gug=="
+}

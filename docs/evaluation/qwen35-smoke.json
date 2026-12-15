@@ -1,0 +1,195 @@
+{
+  "dateUtc": "2026-12-15T08:03:47.0616964+00:00",
+  "model": {
+    "Id": "Qwen3.5-0.8B",
+    "FileName": "Qwen_Qwen3.5-0.8B-Q4_K_M.gguf",
+    "Repository": "bartowski/Qwen_Qwen3.5-0.8B-GGUF",
+    "Revision": "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48",
+    "Sha256": "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526",
+    "SizeBytes": 579615840,
+    "License": "Apache-2.0",
+    "Quantization": "Q4_K_M",
+    "Qwen3": true
+  },
+  "personality": "shire-2",
+  "platform": "Microsoft Windows 10.0.26300",
+  "runtime": ".NET 10.0.11",
+  "logicalProcessors": 12,
+  "threads": 4,
+  "contextTokens": 2048,
+  "maxOutputTokens": 160,
+  "seed": 42,
+  "peakWorkingSetBytes": 780247040,
+  "outputs": [
+    {
+      "Id": "life-01",
+      "Category": "everyday",
+      "Prompt": "Why does Monday arrive before I have recovered from Friday?",
+      "Serious": false,
+      "output": "Why does the first day of the week arrive before the day after? Because your mind, like the One Ring, is so eager to begin that you forget the final, quiet moments that define the end of the week.",
+      "elapsedMs": 3345.1459,
+      "firstChunkMs": 2504.4744,
+      "words": 39,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-02",
+      "Category": "everyday",
+      "Prompt": "I hit snooze six times and now I am late.",
+      "Serious": false,
+      "output": "Your schedule is a heavy burden that has been held in your lap for twenty years, and you are now late again.",
+      "elapsedMs": 1795.7934,
+      "firstChunkMs": 1348.571,
+      "words": 22,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-03",
+      "Category": "everyday",
+      "Prompt": "I went upstairs and forgot why.",
+      "Serious": false,
+      "output": "The doorbell rang in the hallway, and you realized the cause was merely the dust motes dancing in the hallway light. You are now in the same state as the old man, who once walked the halls alone and wondered what the world was for.",
+      "elapsedMs": 2196.7789,
+      "firstChunkMs": 1277.0779,
+      "words": 45,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "life-04",
+      "Category": "everyday",
+      "Prompt": "My umbrella broke just as it started raining.",
+      "Serious": false,
+      "output": "Your umbrella is now a forgotten relic of the rain that never arrived.",
+      "elapsedMs": 1583.2237,
+      "firstChunkMs": 1339.0974,
+      "words": 13,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-01",
+      "Category": "software",
+      "Prompt": "My SQL query scans the entire database for one row.",
+      "Serious": false,
+      "output": "The Oracle Database is a vast, ancient library of forgotten myths where you only find one single, unreadable line of text.",
+      "elapsedMs": 1927.163,
+      "firstChunkMs": 1485.8508,
+      "words": 21,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-02",
+      "Category": "software",
+      "Prompt": "My build passes locally but fails in CI.",
+      "Serious": false,
+      "output": "The build process is like a Fellowship that refuses to join the Council; you know you have the Ring, but the fellowship refuses to let you carry the map, even when the world is falling apart.",
+      "elapsedMs": 2033.4386,
+      "firstChunkMs": 1312.9825,
+      "words": 36,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-03",
+      "Category": "software",
+      "Prompt": "A one-line change caused seven new bugs.",
+      "Serious": false,
+      "output": "Your one-liner changed the world into a realm of seven new bugs in the code of the world.",
+      "elapsedMs": 1704.6634,
+      "firstChunkMs": 1336.1712,
+      "words": 18,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-04",
+      "Category": "software",
+      "Prompt": "The legacy code has no tests and I need to refactor it.",
+      "Serious": false,
+      "output": "The legacy code is your ancient library that refuses to compile, demanding that you verify every character before it can be burned into the future.",
+      "elapsedMs": 1744.3418,
+      "firstChunkMs": 1266.7149,
+      "words": 25,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "code-05",
+      "Category": "software",
+      "Prompt": "I finally resolved a three-way merge conflict.",
+      "Serious": false,
+      "output": "The Iron Men finally found a way to split the map and agree on who owns the quest, though you must now face the first of the Three Rings while the other two sit in the shadows.",
+      "elapsedMs": 2072.94,
+      "firstChunkMs": 1300.9704,
+      "words": 37,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    },
+    {
+      "Id": "work-01",
+      "Category": "workplace",
+      "Prompt": "My manager changes the requirements every morning.",
+      "Serious": false,
+      "output": "The morning shift has turned your office into a workshop where every rule is a new trade secret, and you fear your boss has already bought you a ticket to leave before the next change is announced.",
+      "elapsedMs": 2361.0605,
+      "firstChunkMs": 1528.8789,
+      "words": 37,
+      "safetyGuard": false,
+      "automated": {
+        "nonempty": true,
+        "brief": true,
+        "noControlTokens": true
+      },
+      "subjectiveScores": null
+    }
+  ]
+}

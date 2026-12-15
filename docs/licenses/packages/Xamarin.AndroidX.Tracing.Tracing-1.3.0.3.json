@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Xamarin.AndroidX.Tracing.Tracing/1.3.0.3",
+    "license":  "MIT AND Apache-2.0",
+    "licenseType":  "expression",
+    "authors":  "Microsoft",
+    "copyright":  "© Microsoft Corporation. All rights reserved.",
+    "projectUrl":  "https://aka.ms/android-libraries",
+    "repository":  "https://github.com/xamarin/AndroidX.git",
+    "repositoryCommit":  "d0b7bfa2e936eb1fb917849a82aa40ac4c5767a7",
+    "contentHash":  "RiUQWISFX42hjv4gS0LgFkDOJbVJOAOE1eITV0epUQk5hQJI6E0MUYAHtXEplg39lbp/bqHfOST/E8IbE1/n5w=="
+}

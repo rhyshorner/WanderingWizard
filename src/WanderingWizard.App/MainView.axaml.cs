@@ -198,7 +198,7 @@ public partial class MainView : UserControl
             _generator = null;
             _session = null;
             if (generator is not null) await Task.Run(async () => await generator.DisposeAsync());
-            Status.Text = "Paused. The wizard will wake for your next question.";
+            Status.Text = "Paused. Conversation memory was cleared to free space; your next question starts fresh.";
         }
         finally { _suspending = false; }
     }

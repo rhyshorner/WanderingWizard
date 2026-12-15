@@ -12,6 +12,17 @@ if (args.Length < 2)
 }
 LlamaGenerator.ConfigureNative();
 var manifest = ModelManifest.Load(args[0]);
+if (args.Length > 2 && args[2] == "--diagnose")
+{
+    await manifest.VerifyAsync(args[1]);
+    var parameters = new LLama.Common.ModelParams(args[1]) { ContextSize = 2048, GpuLayerCount = 0, BatchSize = 2048, Threads = 4, BatchThreads = 4 };
+    using var weights = await LLama.LLamaWeights.LoadFromFileAsync(parameters);
+    var executor = new LLama.StatelessExecutor(weights, parameters) { ApplyTemplate = true, SystemMessage = "You are a helpful assistant." };
+    var settings = new LLama.Common.InferenceParams { MaxTokens = 100, SamplingPipeline = new LLama.Sampling.DefaultSamplingPipeline { Temperature = 0.3f, Seed = 42 } };
+    await foreach (var chunk in executor.InferAsync("Give a funny two-sentence comparison between a very slow computer and the journey to Mordor. /no_think", settings)) Console.Write(chunk);
+    Console.WriteLine();
+    return 0;
+}
 await using var generator = new LlamaGenerator(args[1], manifest);
 if (args.Length > 2 && args[2] == "--verify")
 {
@@ -79,7 +90,7 @@ foreach (var prompt in prompts)
 var result = new { dateUtc = DateTimeOffset.UtcNow, model = manifest, personality = Personality.Version,
     platform = RuntimeInformation.OSDescription, runtime = RuntimeInformation.FrameworkDescription,
     logicalProcessors = Environment.ProcessorCount, threads = Math.Clamp(Environment.ProcessorCount / 2, 1, 4),
-    contextTokens = 2048, maxOutputTokens = 160, seed = 42,
+    contextTokens = 2048, maxOutputTokens = 160, temperature = 0.5, topP = 0.9, seed = 42,
     peakWorkingSetBytes = Process.GetCurrentProcess().PeakWorkingSet64, outputs };
 if (args.Length > 3) File.WriteAllText(args[3], JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }));
 return anyFailed ? 1 : 0;

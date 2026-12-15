@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Avalonia.Desktop/12.2.1",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Avalonia Team",
+    "copyright":  "Copyright 2013-2026 © The AvaloniaUI Project",
+    "projectUrl":  "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+    "repository":  "https://github.com/AvaloniaUI/Avalonia/",
+    "repositoryCommit":  "f82550b9cd828c89a362de308cf57e433b6f147f",
+    "contentHash":  "ztOvwx0aAfj26Wq40n0FRGfVW3ggegAs2eIddJwEp5j9jSj2BO1P3hVlFv0qMD299GERW9y34um+x9VvHPHfsg=="
+}

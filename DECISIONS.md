@@ -23,3 +23,15 @@ Compare official Qwen2.5-0.5B-Instruct Q4_K_M (491,400,032 bytes) and bartowski 
 ## D006 — Android store policy
 
 Official Google Play pages checked 2026-12-15 require target API 36 for new submissions and in-app reporting of offensive generated content to developers. The offline/no-transmission specification conflicts with a remote reporting implementation. Prepare testing artifacts but block public Play submission until the owner approves a compliant, explicitly disclosed reporting design. A local flag alone must not be represented as compliant developer reporting. Native 16 KB page/RELRO/ZIP alignment and on-device tests remain separate acceptance gates.
+
+## D007 — preview model and unresolved quality
+
+Qwen2.5-1.5B-Instruct bartowski Q4_K_M is the engineering-preview baseline, under 1 GB, but not a successful final quality selection. Five candidates were measured; smaller models often abandon the domain, while 1.7B Qwen3 did not justify its size and 0.8B Qwen3.5 remained confused. Shire-3 uses a compact system prompt and explicit per-user analogy task at temperature .5. Retain all outputs and known failures. Do not expand optional UI features as a substitute for improving model quality. No model fine-tuning performed.
+
+## D008 — Android delivery and debug configuration
+
+Use an install-time model asset pack for AAB and a standalone bundled model for local APK testing. AssetManager extraction into app-private storage is integrity checked and does not require network permission, at the cost of extra disk usage. Disable the debug mode that inserts Internet permission; keep standard test signing in ignored workspace storage. Production signing remains separate. PublishTrimmed/AOT disabled for initial compatibility; smaller release size can follow actual device verification.
+
+## D009 — packaging provenance and testing identity
+
+Windows self-contained publishing includes app-local VC CRT release files from the licensed Visual Studio Redist directory, not system DLLs. Export package metadata/available notices and retain font/native/model licences. Default MSIX is explicitly unsigned-testing with Microsoft's special publisher OID; the Store identity template omits it. No keys or installers are installed on the host. Final package hashes are generated after collection and checked independently.

@@ -46,3 +46,21 @@ Write-Host 'Generated original PNG and ICO variants.'
 $androidIcons = Join-Path $root 'src/WanderingWizard.Android/Resources/drawable'
 New-Item -ItemType Directory -Force $androidIcons | Out-Null
 Copy-Item -LiteralPath (Join-Path $output 'wizard-512.png') -Destination (Join-Path $androidIcons 'wizard.png') -Force
+$storeOutput = Join-Path $root 'assets/store'
+New-Item -ItemType Directory -Force $storeOutput | Out-Null
+$feature = New-Object System.Drawing.Bitmap(1024,500)
+$canvas = [System.Drawing.Graphics]::FromImage($feature)
+$title = New-Object System.Drawing.Font('Georgia',38,[System.Drawing.FontStyle]::Regular)
+$caption = New-Object System.Drawing.Font('Segoe UI',16,[System.Drawing.FontStyle]::Regular)
+$titleBrush = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#F3EDDF'))
+$captionBrush = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#D9BA78'))
+$mark = [System.Drawing.Image]::FromFile((Join-Path $output 'wizard-512.png'))
+try {
+    $canvas.SmoothingMode = 'AntiAlias'; $canvas.TextRenderingHint = 'AntiAliasGridFit'
+    $canvas.Clear([System.Drawing.ColorTranslator]::FromHtml('#101B18'))
+    $canvas.DrawImage($mark,60,100,300,300)
+    $canvas.DrawString("The Wandering`nWizard",$title,$titleBrush,405,135)
+    $canvas.DrawString('A little perspective. A rather long journey.',$caption,$captionBrush,409,300)
+    $feature.Save((Join-Path $storeOutput 'feature-1024x500.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+} finally { $mark.Dispose(); $title.Dispose(); $caption.Dispose(); $titleBrush.Dispose(); $captionBrush.Dispose(); $canvas.Dispose(); $feature.Dispose() }
+Copy-Item -LiteralPath (Join-Path $output 'wizard-512.png') -Destination (Join-Path $storeOutput 'icon-512.png') -Force

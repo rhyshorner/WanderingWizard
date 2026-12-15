@@ -1,4 +1,4 @@
-param([ValidateSet('qwen25','qwen3','qwen15','all')][string]$Model = 'qwen15')
+param([ValidateSet('qwen25','qwen3','qwen15','qwen17','qwen35','all')][string]$Model = 'qwen15')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot -Parent

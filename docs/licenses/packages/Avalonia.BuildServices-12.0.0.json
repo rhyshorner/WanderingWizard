@@ -1,0 +1,11 @@
+﻿{
+    "package":  "Avalonia.BuildServices/12.0.0",
+    "license":  "MIT",
+    "licenseType":  "expression",
+    "authors":  "Avalonia Team",
+    "copyright":  "Copyright 2023-2026 © The AvaloniaUI Project",
+    "projectUrl":  "https://avaloniaui.net/",
+    "repository":  "https://github.com/AvaloniaUI/Avalonia.BuildServices",
+    "repositoryCommit":  "685c3525eec51a4e96903c1b163b5a0c6aaf2709",
+    "contentHash":  "mHSNmYzSl5TyclIJYDGqygGTTIf6tWOTr0ugKZ76kgRJT65JjmaWyzCB+tfVDVAIgMqpGY2hhQmkBM4rebqf4Q=="
+}
