@@ -1,5 +1,9 @@
 # Autonomous engineering record
 
+## 2026-12-17 — Development journal through closed testing submission
+
+Created docs/DEVELOPMENT_JOURNAL.md with all 23 requested educational topics and linked it from README. Used repository history/scripts/manifests and existing acceptance records, distinguishing historical execution from reusable reference commands. The current owner request supplies the later internal Play fresh installation and Australia-only closed submission now in review; no Console/device verification was repeated. Final questionnaire answers/rating, listing/capture specifics, dates and feedback destination are explicit confirmation gaps. Rechecked official Google reporting, asset and applicable 12-tester/14-day guidance; preserved pending review, account-warning resolution, continuous testing and production milestones. Proportionate local documentation checks only; no application builds/test suites, credentials, artifact/key access, infrastructure changes, deployment or push.
+
 ## 2026-12-16 — Google Play graphical upload assets
 
 Reused original green/gold wizard icon and feature graphic without visual changes; name/tagline/typography retained. Extended existing asset preparation script to assemble ignored artifacts/store/google-play, produce measured inventory/capture instructions and validate image formats/dimensions/size. Icon512x512 RGBA PNG15,648 bytes and feature1024x500 RGB PNG25,559 bytes passed; exact source/output hashes matched and finished graphics were visually inspected. Official Google asset requirements checked; basic phone limits and enhanced recommendation criteria documented separately.

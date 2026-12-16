@@ -61,6 +61,8 @@ The [architecture notes](docs/architecture/ARCHITECTURE.md) explain cancellation
 
 ### Privacy, limitations and the experiment
 
+The [development journal](docs/DEVELOPMENT_JOURNAL.md) explains the project's history, technical decisions and reusable workflows through its first Google Play closed testing submission (in review).
+
 Inference and unreported conversations stay on the device, with no accounts, advertising, analytics SDKs or automatic conversation uploads. When enabled, optional reporting sends only the reviewed report data over HTTPS to Rhys Horner through Supabase; provider connection/diagnostic processing is described in the [privacy policy](PRIVACY.md). Android backgrounding cancels generation and releases conversation context. Copy uses the system clipboard; OS clipboard history/sync is outside this app's control. [Safety limitations](docs/SAFETY.md), [security](SECURITY.md).
 
 This repository was produced from a single detailed human specification as an autonomous engineering experiment. Its useful result includes evidence of what failed: a working inference pipeline and attractive UI did not automatically yield an entertaining small model. The [case study — One Prompt, Two Platforms](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) separates AI implementation, automated checks, owner input and unverified work.

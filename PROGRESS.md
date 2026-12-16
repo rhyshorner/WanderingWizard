@@ -1,5 +1,11 @@
 # Progress
 
+## Development journal — 17 December 2026
+
+Objective: write an educational chronological journal from the original experiment through the owner-reported first closed testing submission; link it from README. Acceptance: all 23 requested topics, evidence-based commands and explanations, clear owner-confirmed versus independently verified milestones, explicit unknown Console details, proportionate link/privacy/Markdown checks and local main commit. Documentation only; no builds, test suites, artifact access, deployment or push.
+
+Completed: docs/DEVELOPMENT_JOURNAL.md covers all 23 topics, source milestones, technical explanations, troubleshooting and reusable commands; README links it. The current request supplies later owner-reported internal Play fresh installation and Australia-only closed submission/in-review milestones, advancing the earlier pre-upload records without rewriting them. Final Console answers, exact dates/listing/capture details and feedback destination remain confirmation gaps. Links, Markdown whitespace/structure, command references and sensitive-information review completed; no application builds/tests, remote account inspection, artifact/key access, push or deployment. Next: append owner confirmations and actual review/test outcomes as evidence arrives.
+
 ## Google Play graphical assets — current task
 
 16 December 2026: prepare ignored artifacts/store/google-play on main using existing original icon/feature artwork and asset tooling. Validate PNG dimensions/channel formats/size, inspect branding/text and use only suitable genuine current Android screenshots. Available tracked S22 captures predate final UI polish; no current About/reporting captures exist, and headless fake-transport previews must not be published as device evidence. Provide owner capture/upload instructions for missing screens. Commit reusable preparation tooling/docs locally; preserve artifact ignore rules. No app changes, Android builds, keys, uploads/deployments or push.
