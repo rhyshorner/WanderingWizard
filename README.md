@@ -1,70 +1,110 @@
-<p align="center"><img src="assets/readme-banner.svg" alt="The Wandering Wizard — a little perspective, a rather long journey" /></p>
+﻿<p align="center">
+  <img src="assets/readme-banner.svg" width="960" alt="The Wandering Wizard — A little perspective. A rather long journey." />
+</p>
 
-**Current: [Google Play candidate 0.2.0](docs/PLAY_RELEASE_HANDOVER.md)** has final ARM64 test-signed APK and owner-signed upload AAB built from9e40a4c, with production reporting, amended privacy policy and final UI polish. Owner confirms S22 upgrade/startup/model/UI/keyboard/offline inference/relaunch and report receipt/private persistence. Physical failure/retry, receipt deletion and fresh install were accepted without execution. Keystore backup confirmation, Play bundle/split validation, actual16KB runtime, final Console/testing requirements, acceptance-report cleanup and the post-submission journal remain outstanding. No release was submitted. Historical experiment evidence below preserves `c06f8a0`; current sizes/hashes and evidence provenance are in [PLAY_ARTIFACTS.json](docs/PLAY_ARTIFACTS.json).
+# The Wandering Wizard
 
-Your inbox has become a royal council. Your printer guards a dragon's hoard. Your Monday has wandered into an enchanted forest.
+*A little perspective. A rather long journey.*
 
-**The Wandering Wizard** is an original fantasy-themed offline novelty AI that turns everyday predicaments into playful comparisons with wizards, dragons, enchanted forests, ancient kingdoms, taverns and magical quests. It uses C#, .NET 10, Avalonia and llama.cpp. No account, cloud AI or telemetry. A little perspective. A rather long journey.
+The Wandering Wizard is an original fantasy-themed AI entertainment application that turns everyday predicaments into playful comparisons with wizards, dragons and enchanted forests. Built in C# with a shared Windows and Android interface, it runs a bundled language model locally on the device's CPU. Ordinary conversations stay on the device; sending a content report is a separate, voluntary action.
 
-**Original experiment status at c06f8a0: engineering preview, not release ready.** Windows inference and shared UI automation worked; Windows ZIP/MSIX and Android ARM64 APK/AAB packaging were implemented. Android was not device-tested at that checkpoint. The evaluated small models repeatedly invented lore and produced weak comparisons, so the original personality quality target remained unmet. Nothing was submitted to a store. See [current progress](PROGRESS.md), [baseline verification](docs/VERIFICATION.md) and [original owner handover](docs/OWNER_HANDOVER.md).
+[![.NET 10](https://img.shields.io/badge/.NET-10-253e2e?style=flat)](global.json)
+[![Avalonia 12.2.1](https://img.shields.io/badge/Avalonia-12.2.1-253e2e?style=flat)](Directory.Packages.props)
+[![llama.cpp](https://img.shields.io/badge/inference-llama.cpp-253e2e?style=flat)](docs/architecture/ARCHITECTURE.md)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-d9ba78?style=flat)](LICENSE)
 
-<p align="center"><img src="docs/screenshots/desktop-welcome.png" width="720" alt="Compiled desktop welcome screen with forest green and antique gold styling" /></p>
+**Release status:** Android 0.2.0 has been installed through Google Play internal testing. Its first Australia-only closed testing release has been submitted and is in review, as confirmed by the owner. Public production release is pending. [Development and distribution history](docs/DEVELOPMENT_JOURNAL.md).
 
-These are actual compiled Avalonia controls captured using Skia on the headless Windows test platform. [Compact layout](docs/screenshots/compact-welcome.png) and [real inference chat capture](docs/screenshots/desktop-chat.png) are also available. The compact view is not an Android device screenshot. [Capture provenance](docs/screenshots/README.md).
+## Application showcase
 
-### What works
+### Shared desktop interface
 
-- Shared desktop and touch layout with original path-and-staff artwork.
-- Genuine CPU generation with streamed text, Stop, New and Copy reply.
-- Bounded recent conversation context; completed turns only.
-- Integrity checks, loading/error states, a simple About page and visible app/model versions.
-- Limited English urgent-situation guards that bypass the entertainment model.
-- Bundled model, no runtime downloads and no saved conversation files.
+<p align="center">
+  <img src="docs/screenshots/play/desktop-welcome.png" width="720" alt="Current desktop welcome layout with the green-and-gold wizard identity, privacy notice and question input" />
+</p>
 
-The model is prompted, not custom-trained. It can be repetitive, irrelevant or wrong. Current response quality is owner-accepted for the initial release, subject to safety requirements. Historical franchise-specific experiments and failures remain in the [original prompts, outputs and rubric](docs/evaluation/RUBRIC.md). Current personality `fantasy-1` requests original general fantasy comparisons; no further model research or tuning was performed.
+Current welcome UI, captured from actual compiled Avalonia controls using headless Skia on Windows. This is a genuine application render, rather than a native Windows session capture. [Desktop capture provenance](docs/screenshots/play/README.md).
 
-### Try the preview
+### Android on a physical device
 
-Local artifacts are under `artifacts/`; this repository has no public release/download URL.
+<p align="center">
+  <img src="docs/screenshots/android-usability/response.png" width="300" alt="Galaxy S22 showing a real locally generated fantasy reply, Copy and Report controls, and the question input" />
+</p>
 
-Windows: verify SHA256SUMS.txt, extract the entire portable ZIP and run `WanderingWizard.exe`. The self-contained build includes .NET, CPU native libraries, app-local Visual C++ runtime files and the verified model. Keep the extracted files together. Delete that directory to uninstall. The unsigned MSIX is for owner testing; see [Windows instructions](docs/store/MICROSOFT_STORE.md) before installation.
+Genuine Galaxy S22 capture from 15 December 2026, showing a real CPU-generated reply. This earlier 0.2.0 build predates the final welcome and placeholder polish; it is historical device evidence. [Device capture provenance](docs/screenshots/android-usability/README.md).
 
-Android: use the test-signed ARM64 APK on Android 12/API31 or newer; target API36. Owner-confirmed current S22 acceptance and unexecuted exceptions are distinguished from earlier device evidence in the [handover](docs/PLAY_RELEASE_HANDOVER.md). The owner-signed AAB retains the install-time model pack; Play validation/split delivery and actual16KB runtime remain outstanding. Uninstall through Android Settings. See [Android instructions](docs/store/GOOGLE_PLAY.md).
+For a fully current showcase, the remaining assets are native Windows welcome/chat captures and final Google Play-installed S22 welcome/chat captures. Compact headless renders are not Android screenshots. [Capture guidance](docs/store/GOOGLE_PLAY_ASSETS.md).
 
-The selected model is approximately 986 MB before packaging. Android additionally copies it into private storage for mmap inference. No validated minimum RAM specification exists. Tests used an Intel Core 5 210H with about 31.6 GiB installed RAM; 8 GB/4 GB Windows and mobile performance remain untested. The final 60-case Windows evaluation measured roughly **1.94 seconds median per generated reply** and **1.11 GiB peak process working set**, using four CPU threads. These are observations on the development machine, not device guarantees or decode-only benchmarks. See [model evaluation](MODEL_CARD.md).
+## Engineering highlights
 
-### Build and test
+- **Shared presentation:** Avalonia controls serve Windows x64 and Android ARM64, with Android keyboard and lifecycle integration where platform behaviour differs.
+- **Local AI and native interop:** LLamaSharp connects C# to llama.cpp for on-device CPU inference. Physical debugging resolved both JNI startup registration and a managed/native ABI mismatch. [Investigation](docs/ANDROID_STARTUP_FIX.md).
+- **Reproducible model handling:** immutable model revisions, SHA-256 verification and quantised GGUF weights make acquisition and packaging traceable. Android delivers the model through an install-time asset pack.
+- **Responsive execution:** asynchronous loading and streaming keep inference off the UI thread. Bounded context, cancellation and coordinated disposal protect native resources during backgrounding and shutdown.
+- **Explicit reporting and private storage:** reviewed reports travel over HTTPS to a Supabase Edge Function. PostgreSQL grants, forced row-level security, idempotent receipts, rate limits and expiry protect the reporting boundary; the app contains no privileged backend key.
+- **Operational and release workflows:** read-only backend health monitoring is scheduled through GitHub Actions. Owner upload signing and Play internal distribution are recorded separately from local package checks and the pending closed-test review.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    subgraph Local[On the device — ordinary chat works offline]
+        Windows[Windows x64 host] --> UI[Shared Avalonia presentation]
+        Android[Android ARM64 host] --> UI
+        UI --> Core[Conversation bounds and safety logic]
+        Core --> Binding[LLamaSharp]
+        Binding --> Engine[llama.cpp CPU inference]
+        Engine --> Model[Verified local GGUF model]
+    end
+
+    UI -. Selected reply .-> Consent[Report review and explicit consent]
+    Consent -->|HTTPS — only after confirmation| Edge[Supabase Edge Function]
+    Edge --> Database[Private PostgreSQL report storage]
+```
+
+The reporting path operates independently of model generation. There is no remote AI service, automatic conversation upload or application account. [Architecture and resource ownership](docs/architecture/ARCHITECTURE.md) · [Reporting contract and backend](docs/REPORTING.md).
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Application | C# / .NET 10, Avalonia 12.2.1 |
+| Platforms | Windows x64; Android ARM64, Android 12/API 31 minimum, target API 36 |
+| Inference | LLamaSharp 0.30.0 and a matching pinned llama.cpp CPU backend |
+| Model | Qwen2.5-1.5B-Instruct, Q4_K_M GGUF quantisation |
+| Reporting | Supabase Edge Functions in TypeScript/Deno; PostgreSQL and scheduled retention cleanup |
+| Verification | xUnit, Avalonia headless tests, real inference checks, package audits and backend contract/permission tests |
+| Automation | PowerShell tooling and GitHub Actions build/test and health workflows |
+
+## Build and explore
+
+From the repository root in PowerShell, with .NET SDK 10.0.400 installed:
 
 ```powershell
 ./scripts/Get-Models.ps1
 dotnet restore WanderingWizard.slnx --locked-mode
-dotnet test tests/WanderingWizard.Tests -c Release
-dotnet test tests/WanderingWizard.UiTests -c Release
 dotnet run --project src/WanderingWizard.Desktop -c Release
 ```
 
-.NET SDK 10.0.400 is pinned. Android additionally requires the Android workload, SDK API 36, NDK r28c, JDK 21, CMake and Ninja. [Full build, genuine inference evaluation and packaging commands](docs/BUILD.md) include prerequisites and paths. CI is prepared and deliberately never publishes releases or submits to stores; remote CI execution has not occurred.
+The model download is approximately 986 MB. Android also prepares a private model copy, so installation requires additional storage. A validated minimum RAM specification has not been established. The full solution additionally needs the Android workload; SDK, native tools, tests and packaging prerequisites are in the [build guide](docs/BUILD.md).
 
-### Inside the wizard
+Build output and model weights are excluded from Git. There is no public binary release download; Google Play testing access is managed separately.
 
-```mermaid
-flowchart LR
-    Windows[Windows x64] --> UI[Shared Avalonia UI]
-    Android[Android ARM64] --> UI
-    UI --> Core[Bounded conversation and safety guard]
-    Core --> Binding[LLamaSharp 0.30.0]
-    Binding --> Engine[llama.cpp CPU]
-    Engine --> Model[Local verified GGUF]
-```
+## Privacy and limitations
 
-The [architecture notes](docs/architecture/ARCHITECTURE.md) explain cancellation, native ownership, context bounds and Android lifecycle handling. Models are acquired reproducibly at immutable revisions and excluded from Git. Preview model: Qwen2.5-1.5B-Instruct, bartowski Q4_K_M, Apache-2.0. Five candidates were investigated with real inference; three received full 60-case evaluation. [Model card](MODEL_CARD.md).
+Inference and unreported conversations remain local, with no saved chat history, advertising or analytics SDK. Optional reports include the selected reply, reason, comments and app/model versions; provider connection and diagnostic processing is disclosed in the [privacy policy](PRIVACY.md). Reporting availability and retention depend on the hosting service.
 
-### Privacy, limitations and the experiment
+The model is prompted, not custom-trained. It can be repetitive, irrelevant or wrong, and the conservative English content guards do not provide comprehensive moderation. Actual 16 KB Android runtime compatibility and broader device acceptance remain open. [Model evaluation](MODEL_CARD.md) · [Safety limitations](docs/SAFETY.md) · [Release evidence](docs/PLAY_RELEASE_HANDOVER.md).
 
-The [development journal](docs/DEVELOPMENT_JOURNAL.md) explains the project's history, technical decisions and reusable workflows through its first Google Play closed testing submission (in review).
+## Development story and documentation
 
-Inference and unreported conversations stay on the device, with no accounts, advertising, analytics SDKs or automatic conversation uploads. When enabled, optional reporting sends only the reviewed report data over HTTPS to Rhys Horner through Supabase; provider connection/diagnostic processing is described in the [privacy policy](PRIVACY.md). Android backgrounding cancels generation and releases conversation context. Copy uses the system clipboard; OS clipboard history/sync is outside this app's control. [Safety limitations](docs/SAFETY.md), [security](SECURITY.md).
+The project began as an autonomous AI-assisted engineering experiment from a detailed owner specification. Later owner-guided work brought physical device debugging, privacy engineering, a reporting backend and Google Play distribution. The original checkpoint, `experiment-c06f8a0`, and failed model evaluations remain preserved alongside later improvements.
 
-This repository was produced from a single detailed human specification as an autonomous engineering experiment. Its useful result includes evidence of what failed: a working inference pipeline and attractive UI did not automatically yield an entertaining small model. The [case study — One Prompt, Two Platforms](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) separates AI implementation, automated checks, owner input and unverified work.
+- [Development journal](docs/DEVELOPMENT_JOURNAL.md) — chronological decisions, troubleshooting and reusable workflows through the first closed testing submission.
+- [Engineering case study](docs/portfolio/AUTONOMOUS_ENGINEERING_CASE_STUDY.md) — scope and evidence from the original autonomous experiment.
+- [Backend operations](supabase/README.md) — deployment reference, security boundaries and Free-tier monitoring limits.
+- [Progress and remaining work](PROGRESS.md) — detailed engineering records and acceptance gates.
 
-Original code/artwork: [MIT](LICENSE). Models, fonts, runtimes and dependencies retain their [separate licences](THIRD_PARTY_NOTICES.md). The working name, generated content and public distribution require [owner/IP review](docs/LEGAL_CONSIDERATIONS.md); no legal clearance is claimed. Current positioning uses an original general fantasy identity. Historical experiment documents retain their original context.
+## Licence
+
+Original source and artwork are released under the [MIT licence](LICENSE). Models, fonts, runtimes and dependencies retain their [separate licences and notices](THIRD_PARTY_NOTICES.md).

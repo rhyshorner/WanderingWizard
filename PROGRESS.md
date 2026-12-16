@@ -1,5 +1,11 @@
 # Progress
 
+## Portfolio README — 17 December 2026
+
+Objective: replace the dense README handover with a professional project showcase on main, retaining original branding and accurate evidence. Acceptance: concise introduction, restrained badges, inspected screenshot provenance, complete offline/reporting architecture, technology stack and useful build/documentation links; accurate owner-reported Play in-review status and screenshot gaps. Documentation only, proportionate link/format checks, local commit; no builds, application changes, push or publication. Supplied brief ends at the technology-stack heading; clarification requested while independent work proceeds.
+
+Completed: README retains the green/gold SVG banner and tagline, adds four restrained linked badges, current compiled welcome render and labelled historical physical S22 inference capture, concise engineering highlights, complete local/HTTPS-reporting Mermaid diagram, technology table, quick start and documentation/licence links. Replaced obsolete pre-upload and unexecuted-journal status with the later owner-confirmed internal install/closed submission in review. Inspected screenshot pixels/provenance; native Windows and final Play-installed Android captures remain owner assets. Local links/images, fences, whitespace and source/version references checked; no application builds/test suites or runtime claims. GitHub desktop/mobile rendering was not executed. No app/assets/infrastructure changes, push or publication. No additional requirements received after the truncated section-five heading; retained practical build/privacy/history sections independently.
+
 ## Development journal — 17 December 2026
 
 Objective: write an educational chronological journal from the original experiment through the owner-reported first closed testing submission; link it from README. Acceptance: all 23 requested topics, evidence-based commands and explanations, clear owner-confirmed versus independently verified milestones, explicit unknown Console details, proportionate link/privacy/Markdown checks and local main commit. Documentation only; no builds, test suites, artifact access, deployment or push.

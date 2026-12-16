@@ -1,5 +1,9 @@
 # Autonomous engineering record
 
+## 2026-12-17 — Professional portfolio README
+
+Reorganised README around a three-sentence introduction, original green/gold banner/tagline, four linked technology/licence badges, inspected compiled desktop welcome and genuine earlier S22 inference capture, engineering highlights, full offline/reporting Mermaid architecture, stack, quick start and documentation/licences. Screenshot provenance and missing current native captures are explicit; no images fabricated or generated. Corrected stale pre-submission/journal/CI narrative using later recorded evidence without claiming closed-test approval or fresh runtime verification. Checked local links/images, Markdown structure/whitespace and repository version references; no app builds/test suites, dependency changes, screenshots regenerated, deployment or push. Supplied brief ended at section five; clarification requested, and remaining editorial choices made independently.
+
 ## 2026-12-17 — Development journal through closed testing submission
 
 Created docs/DEVELOPMENT_JOURNAL.md with all 23 requested educational topics and linked it from README. Used repository history/scripts/manifests and existing acceptance records, distinguishing historical execution from reusable reference commands. The current owner request supplies the later internal Play fresh installation and Australia-only closed submission now in review; no Console/device verification was repeated. Final questionnaire answers/rating, listing/capture specifics, dates and feedback destination are explicit confirmation gaps. Rechecked official Google reporting, asset and applicable 12-tester/14-day guidance; preserved pending review, account-warning resolution, continuous testing and production milestones. Proportionate local documentation checks only; no application builds/test suites, credentials, artifact/key access, infrastructure changes, deployment or push.
