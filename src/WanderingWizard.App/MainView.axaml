@@ -23,10 +23,11 @@
             <StackPanel Spacing="16">
               <TextBlock Text="A little perspective.&#10;A rather long journey." FontFamily="Georgia,serif" FontSize="28" TextWrapping="Wrap" />
               <TextBlock Classes="muted" Text="Bring an everyday predicament. Leave with a small, suspiciously magical analogy." TextWrapping="Wrap" LineHeight="24" />
-              <WrapPanel Orientation="Horizontal">
-                <Button Content="Too many browser tabs" Margin="0,0,8,8" Click="ExampleClicked" />
-                <Button Content="My code has other plans" Margin="0,0,8,8" Click="ExampleClicked" />
-                <Button Content="Another meeting about meetings" Margin="0,0,8,8" Click="ExampleClicked" />
+              <!-- Empty spacers retain the former prompt rows and privacy-notice position at each width. -->
+              <WrapPanel Orientation="Horizontal" IsHitTestVisible="False">
+                <Border Width="188" Height="44" Margin="0,0,8,8" />
+                <Border Width="197" Height="44" Margin="0,0,8,8" />
+                <Border Width="255" Height="44" Margin="0,0,8,8" />
               </WrapPanel>
               <TextBlock Classes="muted" FontSize="12" Text="Replies stay on your device. Only reports you choose to send go online." TextWrapping="Wrap" />
             </StackPanel>
@@ -66,7 +67,7 @@
     <StackPanel Grid.Row="3" Spacing="8">
       <Border CornerRadius="14" Background="#1D3027" BorderBrush="#61705C" BorderThickness="1" Padding="8">
         <Grid RowDefinitions="Auto,Auto">
-          <TextBox x:Name="Input" PlaceholderText="What troubles your corner of the realm?" AcceptsReturn="True" TextWrapping="Wrap"
+          <TextBox x:Name="Input" PlaceholderText="What troubles your corner of the realm?" PlaceholderForeground="#7AFFFFFF" AcceptsReturn="True" TextWrapping="Wrap"
                    MinHeight="64" MaxHeight="140" MaxLength="600" BorderThickness="0" Background="Transparent"
                    KeyDown="InputKeyDown" AutomationProperties.Name="Your message, up to 600 characters" />
           <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="4,6,0,0">

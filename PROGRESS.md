@@ -1,5 +1,11 @@
 # Progress
 
+## Final UI polish — current task
+
+16 December 2026: remove the three welcome suggestion buttons, leaving their responsive space empty and retaining panel/text/privacy geometry; dim only the input placeholder to about45–50% of typed text. Scope is the shared Avalonia view/styles and affected UI checks, preserving green/gold styling and keyboard/composer behaviour. No inference/reporting/privacy/configuration changes, Android package builds, push or deployment; commit locally on main.
+
+Completed: removed buttons/unused click handler; empty non-interactive spacers preserve their original wrapping footprint. Dedicated PlaceholderForeground #7AFFFFFF yields47.8% alpha, with typed foreground/opacity unchanged. Original welcome width/height/privacy Y verified at960/600/390/320;3 targeted headless tests passed (welcome/rendering, short multiline composer, desktop focus/urgent path). Refreshed/reviewed existing desktop/compact source-control captures; they are not Android device evidence. Inference, reporting settings, privacy resources, global styles, Android keyboard code and package metadata unchanged. No APK/AAB/native rebuild, push or deployment.
+
 ## Final privacy metadata and production reporting configuration — current task
 
 16 December 2026: owner confirms published policy/website commit5a1ae3f/Vercel Ready and external request-log metadata (anonymous GET405, not Android reporting), no external Log Drains/extra backup services/report exports, and operational-only log use. Update policy/bundled/HTML/consent and Google classifications/processor-exception assessment using that evidence; enable the specifically authorised reporting.json values. Verify configuration/consent/client contract with targeted local checks. No actual IP/fingerprint/network values in Git; no Android package rebuild, Supabase/portfolio change, deployment, push or publication. Physical Android report acceptance remains unverified.

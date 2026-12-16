@@ -53,10 +53,6 @@ public partial class MainView : UserControl
     {
         if (e.Key == Key.Enter && e.KeyModifiers.HasFlag(KeyModifiers.Control)) { e.Handled = true; SendClicked(this, new()); }
     }
-    private void ExampleClicked(object? sender, RoutedEventArgs e)
-    {
-        if (sender is Button { Content: string text }) { Input.Text = text; Input.Focus(); }
-    }
     private void AboutClicked(object? sender, RoutedEventArgs e) => AboutPanel.IsVisible = !AboutPanel.IsVisible;
     private async void SendClicked(object? sender, RoutedEventArgs e)
     {

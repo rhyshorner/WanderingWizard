@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -43,6 +44,27 @@ public class UiTests
         window.Show();
         Assert.True(view.FindControl<Border>("Welcome")!.IsVisible);
         Assert.True(view.FindControl<Button>("SendButton")!.IsEnabled);
+        // Geometry measured before removing the suggestions: keep the original empty footprint.
+        foreach (var (width, panelWidth, panelHeight, privacyTop) in new[] {
+            (960, 896, 254, 213), (600, 556, 330, 289), (390, 346, 398, 341), (320, 276, 486, 429) })
+        {
+            window.Width = width;
+            Dispatcher.UIThread.RunJobs();
+            var welcome = view.FindControl<Border>("Welcome")!;
+            Assert.Empty(welcome.GetVisualDescendants().OfType<Button>());
+            Assert.Equal(panelWidth, welcome.Bounds.Width, precision: 1);
+            Assert.Equal(panelHeight, welcome.Bounds.Height, precision: 1);
+            var privacy = welcome.GetVisualDescendants().OfType<TextBlock>().Last();
+            Assert.Equal(privacyTop, privacy.TranslatePoint(default, welcome)!.Value.Y, precision: 1);
+        }
+        var input = view.FindControl<TextBox>("Input")!;
+        var placeholder = input.GetVisualDescendants().OfType<TextBlock>().Single(x => x.Name == "PART_Placeholder");
+        var brush = Assert.IsAssignableFrom<ISolidColorBrush>(placeholder.Foreground);
+        Assert.InRange(brush.Color.A / 255d * brush.Opacity * placeholder.Opacity, .45, .50);
+        Assert.Equal(Colors.White, Assert.IsAssignableFrom<ISolidColorBrush>(input.Foreground).Color);
+        Assert.Equal(1, input.Opacity);
+        window.Width = 960;
+        Dispatcher.UIThread.RunJobs();
         var destination = Path.Combine(Root, "docs/screenshots/play");
         Directory.CreateDirectory(destination);
         using (var desktop = window.CaptureRenderedFrame()) { Assert.NotNull(desktop); desktop.Save(Path.Combine(destination, "desktop-welcome.png"), PngBitmapEncoderOptions.Default); }

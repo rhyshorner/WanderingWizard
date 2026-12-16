@@ -1,5 +1,9 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Final UI polish
+
+Removed three welcome suggestion buttons and dead click handler. Empty non-interactive wrapping spacers preserve the measured welcome panel and privacy-notice position. Changed only the input's placeholder brush to #7AFFFFFF (47.8% alpha). Three targeted headless UI tests passed; geometry matches baseline at320/390/600/960, actual typed text stays opaque white, and short multiline composer/desktop focus checks pass. Existing desktop/compact welcome captures refreshed and visually checked. No inference/reporting/privacy/global-style/keyboard changes, Android/native/package rebuild, push or deployment; no new physical-device acceptance claimed.
+
 ## 2026-12-16 — Final metadata disclosures and production source configuration
 
 Owner confirms website5a1ae3f pushed/Vercel Ready/public policy rendering; external anonymous GET405 logged public-IP/IP-derived geographical/TLS fingerprint/client trust/network/user-agent/request/execution metadata, coordinates null in that sample. Recorded categories only. No Android success inferred. Owner confirms no external drains/extra backup services/report exports and operational-only log use. Updated policy/consent/bundled/HTML and Play draft: optional location/client identifiers/diagnostics, operational Analytics purpose, null-sample precision limits and scoped processor exception supported by current Google definitions/Supabase DPA (including covered logs and owner-account exclusions).
