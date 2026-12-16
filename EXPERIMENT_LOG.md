@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Final configured Android candidate
+
+Built main9e40a4c using existing Package-Android.ps1 -BundleOnly -RequireConfiguredReporting, locked restore and installed SDK/JDK/model/native caches. SDK bundletool1.17.0 with explicit existing aapt2 validated AAB and generated the release-derived universal APK using only the existing ignored Android test key. No production key/signature/upload. Packaged assembly-store extraction/LZ4 inspection verified exact current App.dll, exact production reporting/amended policy resources and removed suggestions in both actual artifacts. Existing scripts passed16 ARM64 ELF/RELRO/model checks in each package, APK ZIP16KB/signature and identity0.2.0/code2/API31–36/security checks; model pack is install-time. Hash generation plus independent final rehash passed; exact measured values in docs/PLAY_ARTIFACTS.json.
+
+Owner confirms amended public policy publication/rendering. Independent direct HTTPS200 verified amended fields/30-day disclosure and HTML/email-protected contact; no website/service changes. Existing source15-client/1-consent/3-UI evidence reused, full suite not repeated. New APK not installed/launched: current runtime/reporting acceptance false; earlier S22 observations retained under historical provenance. No model/dependency acquisition, native-engine or Windows packaging, production signing, Play upload, push or deployment. Diagnostic evidence ignored under .cache/android/final-20261216/.
+
 ## 2026-12-16 — Final UI polish
 
 Removed three welcome suggestion buttons and dead click handler. Empty non-interactive wrapping spacers preserve the measured welcome panel and privacy-notice position. Changed only the input's placeholder brush to #7AFFFFFF (47.8% alpha). Three targeted headless UI tests passed; geometry matches baseline at320/390/600/960, actual typed text stays opaque white, and short multiline composer/desktop focus checks pass. Existing desktop/compact welcome captures refreshed and visually checked. No inference/reporting/privacy/global-style/keyboard changes, Android/native/package rebuild, push or deployment; no new physical-device acceptance claimed.

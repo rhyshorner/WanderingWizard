@@ -41,11 +41,11 @@ This confirms owner activation of the health route/manual workflow; it does not 
 
 ## Remaining release checks
 
-Current APK/AAB reporting remains unconfigured; source reporting.json now contains the owner-authorised production endpoint/contact/30-day/policy values. The expanded metadata policy below needs a separately approved website update, and a future authorised rebuild/physical-device voluntary-report check remains required. No Android report acceptance is inferred from backend or website evidence.
+Final16 December APK/AAB now contain the production settings and amended policy, verified directly from both package assembly stores; see [artifact manifest](../docs/PLAY_ARTIFACTS.json). Owner confirms amended policy publication and the final build task independently verified public HTTPS200/disclosures/contact. The new APK has not been installed or launched; physical Android voluntary reporting, actual POST metadata/precision,16KB runtime and Play split delivery remain unverified. No Android acceptance is inferred from backend/website/package evidence.
 
 ## Published policy and observed metadata — owner confirmation
 
-Recorded16 December2026: owner confirms website commit **5a1ae3f** pushed, Vercel production **Ready**, and successful public rendering at https://www.rhyshorner.com/wanderingwizard/privacy/. This published revision precedes the newly regenerated metadata expansion in this repository; the portfolio was not changed by this task.
+Recorded16 December2026: the original policy integration used website commit **5a1ae3f**/Vercel Ready/public rendering. Owner subsequently confirms the **amended** metadata policy published and verified at https://www.rhyshorner.com/wanderingwizard/privacy/. Final build verification independently read direct unauthenticated HTTPS200 and checked TLS/trust/geographical/log/retention disclosures and the expected HTML/email-protected contact. No latest amended-website commit/deployment ID is invented. The portfolio was not modified by the build task.
 
 Owner inspected an anonymous external **GET returning HTTP405**, not a successful Android report. Confirmed fields: public IP, IP-derived country/state/city/postcode/time zone, JA3/JA4 TLS fingerprints, network organisation, client trust score, user agent, request identifiers and execution diagnostics. Latitude/longitude were null in that sample; this is not proof that all requests lack precise-location information. Only field categories are recorded, never actual client/network/fingerprint values.
 

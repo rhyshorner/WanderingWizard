@@ -1,5 +1,11 @@
 # Progress
 
+## Final Android release candidate build — current task
+
+16 December 2026: owner confirms Supabase/config2b3b40f/UI9e40a4c and amended public policy published/verified. Build final test-signed ARM64 release-derived APK and unsigned ARM64 AAB on main with existing scripts/caches and RequireConfiguredReporting. Preserve identity0.2.0/code2/API31–36/model/asset pack; validate packaged resources/native16KB structure/public amended policy and refresh hashes/manifests. No production keys/AAB signing, Play upload, push or deployment. New physical-device acceptance must remain unverified until observed.
+
+Completed from9e40a4c: strict locked-cache Release AAB build and SDK bundletool1.17.0 universal APK using existing test key/aapt2 passed. Final artifacts/hashes in docs/PLAY_ARTIFACTS.json and output SHA256SUMS.txt. Both actual stores match current Release App.dll; exact production reporting/amended privacy bytes and removed prompt absence verified.16 ARM64 libraries per package passed ELF LOAD/RELRO checks, model SHA matched, APK ZIP16KB alignment/signature and unchanged identity/API/security settings passed; install-time wizard_model verified. Independent artifact rehash passed. Public amended policy returned direct HTTPS200; required disclosures and protected contact decoded/verified, plus owner publication recorded. Prior source15-client/1-consent/3-UI evidence reused; full suite not repeated. No native-engine/Windows packaging, production key/signing, push/deploy/upload, device installation or current physical pass. Earlier S22 evidence is separated as historical.
+
 ## Final UI polish — current task
 
 16 December 2026: remove the three welcome suggestion buttons, leaving their responsive space empty and retaining panel/text/privacy geometry; dim only the input placeholder to about45–50% of typed text. Scope is the shared Avalonia view/styles and affected UI checks, preserving green/gold styling and keyboard/composer behaviour. No inference/reporting/privacy/configuration changes, Android package builds, push or deployment; commit locally on main.

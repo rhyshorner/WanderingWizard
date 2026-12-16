@@ -1,67 +1,112 @@
 {
-  "version": "0.2.0",
-  "preparedDate": "2026-12-15",
-  "implementationCommit": "4d69bbd446c9984df70f17324a271447268b3ad9",
-  "baselineCommit": "c06f8a039596ddc34a26a3febed552b9208b6213",
-  "branch": "main",
-  "personalityVersion": "fantasy-1",
-  "applicationId": "com.rhyshorner.wanderingwizard",
-  "versionCode": 2,
-  "minimumApi": 31,
-  "targetApi": 36,
-  "abi": "arm64-v8a",
-  "reportingConfigured": false,
-  "deviceRuntimeVerified": true,
-  "nativeEngineRevision": "815a2a5915f22ce6a760c676389c5dfe8535c08f",
-  "jniRegistration": "dynamic; AndroidEnableMarshalMethods=false",
-  "deviceAcceptance": {
-    "model": "Samsung Galaxy S22 SM-S901E",
-    "androidApi": 36,
-    "pageSizeBytes": 4096,
-    "scope": "final release-derived APK: launch without keyboard, visible multiline input/Send above IME, dismissal on submission, real reply without keyboard reopening, response scrolling, manual refocus, Back, New and cold relaunch; no fatal app-PID log events",
-    "fullReleaseAcceptance": false,
-    "evidence": "docs/screenshots/android-usability/README.md"
-  },
-  "published": false,
-  "artifacts": [
-    {
-      "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab",
-      "bytes": 1017941220,
-      "sha256": "fac3fcf047c14a58b6391aa21e388e81a4d4098942726b5a697ee63bb2364630",
-      "signing": "unsigned; no signing certificates",
-      "delivery": "base plus install-time wizard_model asset pack",
-      "bundletoolValidation": "passed (1.17.0)"
-    },
-    {
-      "path": "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk",
-      "bytes": 1038830444,
-      "sha256": "b44e388fad533805e74e4331513b786e363b9830f86e91d3ae420286d84529b3",
-      "signing": "existing ignored Android debug test key; not production",
-      "delivery": "bundletool universal APK derived from this release AAB",
-      "zipAlignment16KiB": "passed"
-    }
-  ],
-  "modules": [
-    { "name": "base", "uncompressedBytes": 119872058, "zipCompressedBytes": 52430221 },
-    { "name": "wizard_model", "uncompressedBytes": 986049431, "zipCompressedBytes": 965286679 }
-  ],
-  "sizeNote": "ZIP entry totals are not Play Console calculated download sizes.",
-  "model": {
-    "name": "Qwen2.5-1.5B-Instruct Q4_K_M",
-    "bytes": 986048768,
-    "sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370"
-  },
-  "verification": {
-    "coreTestsPassed": 60,
-    "receiverTestsPassed": 4,
-    "uiTestsPassed": 6,
-    "androidKeyboardUsabilityVerified": true,
-    "nativePackageAudit": "both packages: 16 ARM64 libraries, ELF LOAD alignment >=16KiB and RELRO checks passed",
-    "manifestAudit": "API/version/permissions/no-backup/no-cleartext checked",
-    "personalitySample": "fantasy-1: controlled multiline tavern/dragon request produced a real general-fantasy reply on S22; initial quality owner-accepted subject to safety; no further tuning",
-    "historicalPersonalitySample": "trail-1: 18 reused prompts, 14 generated and 4 input-guarded; retained unchanged under docs/evaluation",
-    "receiverPublishDirectory": "artifacts/reports",
-    "liveReportingVerified": false,
-    "android16KiBRuntimeVerified": false
-  }
+    "version":  "0.2.0",
+    "preparedDate":  "2026-12-16",
+    "implementationCommit":  "9e40a4ceec3d2743d2fbdd0a7222b7e5449dce2f",
+    "baselineCommit":  "c06f8a039596ddc34a26a3febed552b9208b6213",
+    "branch":  "main",
+    "personalityVersion":  "fantasy-1",
+    "applicationId":  "com.rhyshorner.wanderingwizard",
+    "versionCode":  2,
+    "minimumApi":  31,
+    "targetApi":  36,
+    "abi":  "arm64-v8a",
+    "reportingConfigured":  true,
+    "deviceRuntimeVerified":  false,
+    "nativeEngineRevision":  "815a2a5915f22ce6a760c676389c5dfe8535c08f",
+    "jniRegistration":  "dynamic; AndroidEnableMarshalMethods=false",
+    "deviceAcceptance":  {
+                             "status":  "pending; this APK was not installed or launched during the final build task",
+                             "fullReleaseAcceptance":  false,
+                             "androidReportingVerified":  false,
+                             "android16KiBRuntimeVerified":  false,
+                             "splitDeliveryVerified":  false
+                         },
+    "historicalDeviceAcceptance":  {
+                                       "implementationCommit":  "4d69bbd446c9984df70f17324a271447268b3ad9",
+                                       "apkSha256":  "b44e388fad533805e74e4331513b786e363b9830f86e91d3ae420286d84529b3",
+                                       "model":  "Samsung Galaxy S22 SM-S901E",
+                                       "androidApi":  36,
+                                       "pageSizeBytes":  4096,
+                                       "scope":  "final release-derived APK: launch without keyboard, visible multiline input/Send above IME, dismissal on submission, real reply without keyboard reopening, response scrolling, manual refocus, Back, New and cold relaunch; no fatal app-PID log events",
+                                       "evidence":  "docs/screenshots/android-usability/README.md",
+                                       "appliesToCurrentArtifacts":  false
+                                   },
+    "published":  false,
+    "artifacts":  [
+                      {
+                          "path":  "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab",
+                          "bytes":  1017943225,
+                          "sha256":  "a9a69988fe97bb9234ae1fe50112add8b0f4cc6c0d805168f14931388c59be0b",
+                          "signing":  "unsigned; no signature blocks/certificates",
+                          "delivery":  "base plus install-time wizard_model asset pack",
+                          "bundletoolValidation":  "passed (SDK-provided 1.17.0)"
+                      },
+                      {
+                          "path":  "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk",
+                          "bytes":  1038830444,
+                          "sha256":  "8259e5de6dfd0caaf857844715041d745301416c2d5b21b76beeb0c137bbb7c3",
+                          "signing":  "existing ignored Android debug test key; apksigner verify passed; not production",
+                          "delivery":  "bundletool universal APK derived from this release AAB",
+                          "derivedFromAabSha256":  "a9a69988fe97bb9234ae1fe50112add8b0f4cc6c0d805168f14931388c59be0b",
+                          "zipAlignment16KiB":  "passed"
+                      }
+                  ],
+    "modules":  [
+                    {
+                        "name":  "base",
+                        "uncompressedBytes":  119874490,
+                        "zipCompressedBytes":  52432226
+                    },
+                    {
+                        "name":  "wizard_model",
+                        "uncompressedBytes":  986049431,
+                        "zipCompressedBytes":  965286679
+                    }
+                ],
+    "sizeNote":  "ZIP entry totals are not Play Console calculated download sizes.",
+    "model":  {
+                  "name":  "Qwen2.5-1.5B-Instruct Q4_K_M",
+                  "bytes":  986048768,
+                  "sha256":  "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370"
+              },
+    "reporting":  {
+                      "endpoint":  "https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report",
+                      "developerContact":  "rhyshorner@gmail.com",
+                      "retentionDays":  30,
+                      "privacyPolicyUrl":  "https://www.rhyshorner.com/wanderingwizard/privacy/",
+                      "exactPackagedResourceVerified":  true,
+                      "androidSubmissionVerified":  false
+                  },
+    "privacy":  {
+                    "bundledSourceSha256":  "4267f60a4f91f927976b432a271444fc07f99cebbdc78e97e465ee5b7e22e834",
+                    "exactPackagedResourceVerified":  true,
+                    "publicHttpsStatus":  200,
+                    "amendedDisclosuresVerified":  true,
+                    "publicContactVerified":  true,
+                    "publicationEvidence":  "Owner confirmed amended policy published and rendered; independent unauthenticated HTTPS read verified required disclosures and HTML/email-protected contact on 2026-12-16",
+                    "websiteModifiedByBuildTask":  false
+                },
+    "verification":  {
+                         "strictReportingConfiguration":  "RequireConfiguredReporting passed in Package-Android.ps1",
+                         "dependencyRestore":  "locked dependency graph; existing SDK/JDK/native/model caches reused; no new dependencies or engine build",
+                         "packagedAssemblyStoreSha256":  "ec765c53669c6362102fa199dd38a68e0a99b46bbb2bb95e1defe4f152d69d39",
+                         "packagedAppAssemblySha256":  "8f9c1a6a8719a2e5123b24b869758fcdf84d7d32bf4bd85028d82034862d80a5",
+                         "packagedAppMatchesCurrentRelease":  true,
+                         "removedSuggestionsAbsent":  true,
+                         "packagedReportingAndPrivacy":  "exact source bytes verified inside decompressed app assembly from both actual package stores",
+                         "nativePackageAudit":  "both packages: 16 ARM64 libraries, ELF LOAD alignment \u003e=16KiB and RELRO checks passed",
+                         "manifestAudit":  "ID/version/code/API31-36/permissions/no-backup/no-cleartext and install-time asset pack verified",
+                         "testApkSignatureVerified":  true,
+                         "independentArtifactChecksumsVerified":  true,
+                         "sourceTestEvidenceReused":  [
+                                                          "2b3b40f: 15 targeted client/config/consent/payload/acknowledgement/failure/cancellation tests and 1 consent/retry/receipt headless UI test passed",
+                                                          "9e40a4c: 3 targeted headless UI tests passed; original welcome/privacy geometry at four widths, 47.8% placeholder and short multiline/desktop-focus checks"
+                                                      ],
+                         "fullTestSuiteRerunForPackaging":  false,
+                         "liveReportingVerified":  false,
+                         "liveReportingScope":  "This Android candidate only; hosted backend acceptance was completed separately",
+                         "androidKeyboardUsabilityVerified":  false,
+                         "android16KiBRuntimeVerified":  false,
+                         "splitDeliveryVerified":  false
+                     }
 }

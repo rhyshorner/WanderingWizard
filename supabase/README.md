@@ -1,6 +1,6 @@
 # Supabase reporting
 
-Owner deployed reporting for Free/Sydney project `ioaeedofjucocjetdkmb`. [Hosted acceptance evidence, 16 December 2026](HOSTED_ACCEPTANCE.md) covers HTTPS, anonymous submissions, the C# contract, validation, duplicates/rates, access restrictions, deletion and expiry. Owner-confirmed natural Cron run1 passed; health/manual Actions run #1 succeeded (9 seconds), with failed-workflow-only emails configured. Scheduled Actions execution and actual failure-email delivery remain unverified. Owner confirms published policy/website5a1ae3f/Vercel Ready and external GET405 metadata inspection, not Android acceptance. Production app source is now configured; existing APK/AAB remain unchanged/unconfigured and require a future authorised rebuild/device test. The C# receiver remains an undeployed alternative.
+Owner deployed reporting for Free/Sydney project `ioaeedofjucocjetdkmb`. [Hosted acceptance](HOSTED_ACCEPTANCE.md) covers HTTPS/receipts/storage/restrictions/deletion/expiry and owner-confirmed natural Cron, health/manual Actions #1(9s), and failed-workflow-only emails. Scheduled Actions and actual alert-email delivery remain unverified. Owner confirms the amended policy published; independent public HTTPS/disclosure checks passed. Final16 December AAB/test APK include the verified configuration/policy/current source; physical-device reporting acceptance is pending. Original website5a1ae3f and external GET405 inspection are not Android acceptance. C# receiver remains an undeployed alternative.
 
 Public endpoint: `https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report`.
 
@@ -20,7 +20,7 @@ Hourly Cron deletes reports aged30 days; submissions also remove overdue rows be
 select reporting_private.delete_report('RECEIPT_UUID'::uuid);
 ```
 
-Returns true if removed, false if absent. No public deletion/list/admin endpoint. Handle requests through rhyshorner@gmail.com using the receipt; a later explicit submission can be stored again. Operator must triage reports and monitor quota/failures/Cron. No report-body/raw-IP application diagnostic logging is added; owner confirms infrastructure logs include IP, IP-derived location, JA3/JA4, client-trust/network/user-agent/request/execution metadata, with no external drains/additional backup services/report exports. See [policy](../PRIVACY.md) and [Play preparation](../docs/store/GOOGLE_PLAY.md) for the processor terms, declarations and limitations. Source reporting.json is configured; expanded-policy website publication and configured Android verification remain required.
+Returns true if removed, false if absent. No public deletion/list/admin endpoint. Handle requests through rhyshorner@gmail.com using the receipt; a later explicit submission can be stored again. Operator must triage reports and monitor quota/failures/Cron. No report-body/raw-IP application diagnostic logging is added; owner confirms infrastructure metadata and no external drains/extra backup services/report exports. See the published [policy source](../PRIVACY.md) and [Play preparation](../docs/store/GOOGLE_PLAY.md). Final packages now include verified production resources; real Android reporting/metadata verification remains required.
 
 ## Health monitoring
 
@@ -100,7 +100,7 @@ The owner has completed deployment and CLI setup; do not redeploy for acceptance
 
    Confirm active schedule `17 * * * *`, and inspect `cron.job_run_details` after an hourly run. Owner can invoke `select reporting_private.expire_reports();` once to verify maintenance. Submit a harmless report to the public HTTPS endpoint **without Authorization/apikey**, verify one private row and matching201 receipt, retry it, reject changed data/invalid/oversize payloads, verify100/min boundary and unauthorised Data API access using the project's public key. Delete the test report by receipt. This live gateway/permissions/Cron check is required; local tests do not substitute for it.
 
-4. Owner-authorised `src/WanderingWizard.App/Assets/reporting.json` now contains the production endpoint, rhyshorner@gmail.com, retention30 and published policy URL. The latest expanded metadata HTML still needs a separately approved website update before a configured release. A future separately authorised Android rebuild and real-device voluntary-report check remain required. **Existing APK/AAB remain reporting-unconfigured.** No Supabase key is embedded in the app.
+4. Owner-authorised production reporting.json and amended policy are now verified inside both final16 December packages; public policy verification passed. No Supabase key is embedded. **Current test APK still needs real-device voluntary-report acceptance** before production signing/submission; see [handover](../docs/PLAY_RELEASE_HANDOVER.md). No backend redeployment was needed for this build.
 
 ## Free plan availability
 
