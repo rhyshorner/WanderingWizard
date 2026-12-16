@@ -4,13 +4,13 @@ Final candidate built16 December2026 from **`9e40a4ceec3d2743d2fbdd0a7222b7e5449
 
 Owner confirms the amended policy is published and rendered at https://www.rhyshorner.com/wanderingwizard/privacy/. An independent unauthenticated HTTPS read returned200 and verified amended metadata/retention/contact disclosures (including decoding protected email text). The original portfolio integration was5a1ae3f; no latest amended-website commit is inferred. This build task did not change the website or Supabase.
 
-The strict-configured Release AAB and its test-key universal APK passed the package checks below. **This new APK has not been installed, launched or accepted on a physical device.** Earlier S22 evidence belongs to a previous APK and is explicitly historical; it is not carried forward as acceptance of this build. No production key, AAB production signing, push, service deployment, artifact publication or Play upload occurred.
+The strict-configured Release AAB and its test-key universal APK passed the package checks below. **Owner now confirms current Galaxy S22 upgrade/startup/model/UI/keyboard/offline-inference/relaunch and production reporting acceptance**, subject to the explicit unexecuted exceptions below. Owner subsequently generated an upload key and signed the existing AAB. This task records supplied evidence only: no device execution, artifact re-verification, credential/keystore access, rebuild, signing, upload, push or deployment was performed.
 
 Tag `experiment-c06f8a0` still identifies the original checkpoint; history and original0.1 artifacts/evaluations remain intact. Current hashes/provenance are in [PLAY_ARTIFACTS.json](PLAY_ARTIFACTS.json); the documentation commit follows the implementation.
 
 ## Completed and verified
 
-- Explicit Report review/consent, minimal HTTPS payload, honest failure/receipt handling and manual retry. Configured Supabase is the deployed receiver; the C# receiver remains an undeployed alternative. No automatic conversation uploads/accounts; inference remains offline. No live report was sent from this Android candidate.
+- Explicit Report review/consent, minimal HTTPS payload, honest failure/receipt handling and manual retry. Owner confirms a successful production receipt and Supabase persistence from this Android candidate. Stored payload contained exactly `id`, `reason`, `comments`, `response`, `appVersion`, `modelVersion`; the serializer's computed `isValid` is not stored. No actual payload values or network identifiers are recorded here. C# receiver remains an undeployed alternative; inference stays local.
 - Conservative English input/output guards, urgent routing, rolling output review and first-use free-space checks retained. Current `fantasy-1` removes named-franchise direction in favour of original wizards/dragons/forests/kingdoms/taverns/quests. Initial response quality is owner-accepted subject to safety. Same model/engine/branding/tagline; no further research, tuning or Windows packaging.
 - Android uses the existing Avalonia12.2.1 [InputPaneAwareDecorator](https://raw.githubusercontent.com/AvaloniaUI/Avalonia/12.2.1/src/Avalonia.Controls/InputPaneAwareDecorator.cs) to resize around the keyboard. Send/New clear mobile input focus; completion does not refocus it. Desktop focus behaviour is retained. No custom inset arithmetic or dependency upgrade.
 - Full amended offline privacy policy and production reporting.json were verified byte-for-byte inside the decompressed app assembly from **both actual packages**. Both assembly stores match current Release output; removed prompt strings are absent. Existing desktop/compact source captures remain labelled headless, not Android screenshots.
@@ -26,17 +26,50 @@ Tag `experiment-c06f8a0` still identifies the original checkpoint; history and o
 |---|---|---:|
 | Unsigned AAB | `artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab` | 1,017,943,225 |
 | Release-derived test APK | `artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk` | 1,038,830,444 |
+| Owner-signed upload AAB | `artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-signed.aab` | 1,018,030,447 |
 
-Exact SHA-256 values/module sizes: [PLAY_ARTIFACTS.json](PLAY_ARTIFACTS.json), also `artifacts/android/play-0.2.0/SHA256SUMS.txt` (the two listed files only). These replace previous0.2 candidates at the same paths. APK uses the existing ignored test key, never a production identity. Base/model pack uncompressed sizes are119,874,490 /986,049,431 bytes; ZIP totals are not Console download measurements. Binaries/model/keys remain excluded from Git. Diagnostic logs/resource audit are ignored under `.cache/android/final-20261216/`.
+Exact sizes/SHA-256/provenance: [PLAY_ARTIFACTS.json](PLAY_ARTIFACTS.json). Existing output `SHA256SUMS.txt` covers the independently checked unsigned AAB/test APK; signed-AAB metadata below is owner-confirmed and was not rehashed in this documentation task. Module sizes measured from the unsigned AAB remain119,874,490 /986,049,431 uncompressed bytes, not Play download measurements. Binaries/model/keys remain excluded from Git. Earlier build diagnostics remain ignored under `.cache/android/final-20261216/`.
+
+## Owner-confirmed acceptance
+
+Recorded16 December2026 for the current Galaxy S22 candidate: upgrade installation, startup/model preparation, final UI appearance/keyboard behavior, offline inference and application relaunch passed. Production reporting returned a successful receipt; the private Supabase row and exact six payload keys above were verified. Successful Android POST invocation metadata was inspected and broadly consistent with published disclosures. This does not establish every possible metadata field/precision or a new privacy guarantee.
+
+**Accepted without further execution:** physical network failure/retry, receipt-deletion and fresh-install checks. These are owner-accepted exceptions, not executed tests or verified outcomes. Fresh-install behavior must not be inferred from the successful upgrade. Production acceptance report removal remains an outstanding cleanup action, separate from the waived deletion test.
+
+## Owner upload signing record
+
+Owner manually generated an RSA2048 upload key in PKCS12 with10,000-day certificate validity using Microsoft OpenJDK21.0.8, then signed the existing unsigned AAB using SHA256withRSA and SHA-256 digest. Owner verification returned **`jar verified.`** with expected self-signed certificate, trust-chain and missing-timestamp warnings. Trusted-CA certification/timestamping and Play validation are not claimed. Secure keystore backup confirmation remains outstanding.
+
+Signed file SHA-256 (owner supplied):
+
+```text
+253306b3d80b538061c7c7c18ca767a0e16f2d1e9814afa0b38d39c766ae5ec2
+```
+
+Reference signing procedure using the owner's existing key; replace the generic path/alias locally. These commands were **not executed** by this documentation task. Passwords are entered interactively, with no `-storepass`/`-keypass` arguments or credentials stored in the repository:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\openjdk\jdk-21.0.8'
+$keystorePath = 'C:\Secure\WanderingWizard\upload-key.p12'
+$uploadAlias = 'YOUR_UPLOAD_KEY_ALIAS'
+$unsignedAab = 'artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab'
+$signedAab = 'artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-signed.aab'
+& "$env:JAVA_HOME\bin\jarsigner.exe" -keystore $keystorePath -storetype PKCS12 -sigalg SHA256withRSA -digestalg SHA-256 -signedjar $signedAab $unsignedAab $uploadAlias
+& "$env:JAVA_HOME\bin\jarsigner.exe" -verify -verbose -certs $signedAab
+```
 
 ## Mandatory owner gates
 
-1. **Current APK/device reporting:** policy publication, source configuration and packaging are complete. On authorised hardware, verify this APK's launch, preparation/inference, final welcome/placeholder and keyboard behavior, cold relaunch, explicit voluntary report/real receipt/private row, offline/failure/retry/deletion. Inspect the actual Android POST metadata to settle remaining precise-location scope; prior GET405 logs are not Android reporting acceptance. No exports/drains/additional backup services are configured per owner confirmation.
-2. **Broader Android acceptance:** real16KB page-size runtime, Play install-time asset splits, low memory/storage and adversarial safety remain required. Earlier S22 checks provide historical confidence, not a pass for the new hash. English guards are not comprehensive semantic moderation; prohibited output blocks release. Initial response quality remains owner-accepted.
-3. **Identity and declarations:** approve permanent application ID, working name/IP, original art, model/dependency licences and listing claims. Current positioning requests original general fantasy; generated text still needs appropriate review. No legal clearance is claimed. Approve support/privacy details, target audience (18+ proposal), IARC and deployment-specific Data safety declarations.
-4. **Signing and Console:** owner supplies/protects an approved upload key outside Git, signs the verified unsigned AAB and configures Play App Signing. Complete account/testing requirements and review Console delivery/pre-launch warnings. No production key was created or used. Any subsequent source/package change requires refreshed hashes/acceptance; owner approval is required before upload/publication.
+1. Confirm secure backup of the owner's upload keystore; no key/credentials are requested or inspected here.
+2. Google Play bundle validation and actual install-time split delivery remain outstanding. Local unsigned bundletool checks and universal-APK acceptance are separate evidence.
+3. Actual16KB runtime compatibility remains unverified despite structural checks; a Galaxy S22 pass does not establish it.
+4. Complete final Play Console declarations, applicable testing requirements and submission approval, including any remaining metadata precision/classification decisions. No full-release/legal/safety guarantee is claimed.
+5. Remove the production acceptance test report using the owner's recorded receipt/private administration; do not publish its contents or identifiers. Cleanup has not been performed here.
+6. Write the development journal **after Google Play submission**. No submission has occurred or is authorised by this task.
 
-## Concise device acceptance
+## Prior device checklist — status clarified above
+
+The list below is the original verification reference, not a record that every step was executed. Owner-confirmed results and accepted unexecuted exceptions above control the current status; no additional airplane-mode, low-memory, cancellation, fresh-install or other detailed observation is invented.
 
 - Install the test APK on authorised ARM64 hardware; verify first-launch extraction/checksum, progress and recoverable low-space failure. Allow space for installation plus the additional ~986 MB private model copy and runtime overhead.
 - In airplane mode, generate ordinary replies after preparation; check retained chat, longer streaming, Stop, Copy and New. The 192-character safety window can make short replies appear at once. Verify no normal chat traffic.
@@ -58,6 +91,6 @@ dotnet test tests/WanderingWizard.UiTests -c Release
 ./scripts/Test-AndroidPackage.ps1 -Package artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-unsigned.aab -AndroidSdk $env:ANDROID_HOME
 ```
 
-The final strict packaging run has completed. Rebuild only when inputs change, then regenerate the test APK from that AAB using bundletool1.17.0/universal mode, the existing ignored test key and explicit SDK aapt2 (the SDK jar does not contain its own aapt2). Re-run both package checks and final checksums; refresh device evidence. Prerequisites/native commands are in [BUILD.md](BUILD.md). Follow [GOOGLE_PLAY.md](store/GOOGLE_PLAY.md): current device acceptance/assets → upload signing → internal AAB split testing → listing/App content/Data safety/IARC/account prerequisites → owner publication approval. Never use the test key for upload.
+Packaging, owner-scoped S22 acceptance and owner upload signing are complete. Rebuild only when inputs change, then refresh hashes/signing/acceptance as appropriate; no rebuild or re-sign is needed merely to update these records. Prerequisites are in [BUILD.md](BUILD.md). Next steps are the outstanding owner gates above and [Play preparation](store/GOOGLE_PLAY.md). Never upload the test-key APK/AAB as the production identity.
 
 Optional future work: better humour/lore, broader multilingual safeguards or optimisation after evidence of need. Additional models, tuning, optional UI and Windows-specific work were outside this task; none is presented as necessary to finish the current minimum candidate.

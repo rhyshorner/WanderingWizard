@@ -11,13 +11,53 @@
     "targetApi":  36,
     "abi":  "arm64-v8a",
     "reportingConfigured":  true,
-    "deviceRuntimeVerified":  false,
+    "deviceRuntimeVerified":  true,
     "nativeEngineRevision":  "815a2a5915f22ce6a760c676389c5dfe8535c08f",
     "jniRegistration":  "dynamic; AndroidEnableMarshalMethods=false",
     "deviceAcceptance":  {
-                             "status":  "pending; this APK was not installed or launched during the final build task",
+                             "status":  "owner-confirmed Galaxy S22 acceptance within the stated scope, with explicit unexecuted exceptions",
+                             "evidenceSource":  "Owner confirmation recorded 2026-12-16; no new agent/device execution in this documentation task",
+                             "device":  "Samsung Galaxy S22",
+                             "apkPath":  "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-test.apk",
+                             "apkSha256":  "8259e5de6dfd0caaf857844715041d745301416c2d5b21b76beeb0c137bbb7c3",
+                             "ownerScopeAccepted":  true,
                              "fullReleaseAcceptance":  false,
-                             "androidReportingVerified":  false,
+                             "executed":  {
+                                              "upgradeInstallation":  "passed",
+                                              "startupAndModelPreparation":  "passed",
+                                              "finalUiAppearanceAndKeyboard":  "passed",
+                                              "offlineInferenceAndApplicationRelaunch":  "passed",
+                                              "productionReportReceipt":  "passed",
+                                              "supabasePersistence":  "passed",
+                                              "storedPayloadExactKeys":  "passed",
+                                              "androidPostMetadata":  "owner inspected; broadly consistent with published disclosures"
+                                          },
+                             "storedPayloadKeys":  [
+                                                       "id",
+                                                       "reason",
+                                                       "comments",
+                                                       "response",
+                                                       "appVersion",
+                                                       "modelVersion"
+                                                   ],
+                             "acceptedWithoutExecution":  [
+                                                              {
+                                                                  "check":  "Physical network failure/retry",
+                                                                  "ownerAccepted":  true,
+                                                                  "executed":  false
+                                                              },
+                                                              {
+                                                                  "check":  "Physical receipt-deletion test",
+                                                                  "ownerAccepted":  true,
+                                                                  "executed":  false
+                                                              },
+                                                              {
+                                                                  "check":  "Fresh-install test",
+                                                                  "ownerAccepted":  true,
+                                                                  "executed":  false
+                                                              }
+                                                          ],
+                             "androidReportingVerified":  true,
                              "android16KiBRuntimeVerified":  false,
                              "splitDeliveryVerified":  false
                          },
@@ -49,6 +89,27 @@
                           "delivery":  "bundletool universal APK derived from this release AAB",
                           "derivedFromAabSha256":  "a9a69988fe97bb9234ae1fe50112add8b0f4cc6c0d805168f14931388c59be0b",
                           "zipAlignment16KiB":  "passed"
+                      },
+                      {
+                          "path":  "artifacts/android/play-0.2.0/WanderingWizard-0.2.0-arm64-signed.aab",
+                          "bytes":  1018030447,
+                          "sha256":  "253306b3d80b538061c7c7c18ca767a0e16f2d1e9814afa0b38d39c766ae5ec2",
+                          "signing":  "Owner-signed with RSA 2048-bit PKCS12 upload key, 10000-day validity; Microsoft OpenJDK21.0.8; SHA256withRSA / SHA-256 digest",
+                          "derivedFromUnsignedAabSha256":  "a9a69988fe97bb9234ae1fe50112add8b0f4cc6c0d805168f14931388c59be0b",
+                          "delivery":  "Owner signed the existing base plus install-time wizard_model AAB; Play split delivery pending",
+                          "evidenceSource":  "Owner-supplied path/size/SHA/signing result; no artifact/credential/keystore access or fresh verification by agent in this documentation task",
+                          "signatureVerification":  {
+                                                        "performedBy":  "owner",
+                                                        "result":  "jar verified.",
+                                                        "warnings":  [
+                                                                         "Self-signed certificate",
+                                                                         "Trust-chain warning",
+                                                                         "Missing timestamp"
+                                                                     ],
+                                                        "independentlyRerunByAgent":  false
+                                                    },
+                          "googlePlayBundleValidation":  "outstanding",
+                          "secureKeystoreBackupConfirmed":  false
                       }
                   ],
     "modules":  [
@@ -75,7 +136,16 @@
                       "retentionDays":  30,
                       "privacyPolicyUrl":  "https://www.rhyshorner.com/wanderingwizard/privacy/",
                       "exactPackagedResourceVerified":  true,
-                      "androidSubmissionVerified":  false
+                      "androidSubmissionVerified":  true,
+                      "storedPayloadKeys":  [
+                                                "id",
+                                                "reason",
+                                                "comments",
+                                                "response",
+                                                "appVersion",
+                                                "modelVersion"
+                                            ],
+                      "acceptanceTestReportCleanup":  "outstanding; production acceptance report must be removed by owner"
                   },
     "privacy":  {
                     "bundledSourceSha256":  "4267f60a4f91f927976b432a271444fc07f99cebbdc78e97e465ee5b7e22e834",
@@ -103,10 +173,20 @@
                                                           "9e40a4c: 3 targeted headless UI tests passed; original welcome/privacy geometry at four widths, 47.8% placeholder and short multiline/desktop-focus checks"
                                                       ],
                          "fullTestSuiteRerunForPackaging":  false,
-                         "liveReportingVerified":  false,
-                         "liveReportingScope":  "This Android candidate only; hosted backend acceptance was completed separately",
-                         "androidKeyboardUsabilityVerified":  false,
+                         "liveReportingVerified":  true,
+                         "liveReportingScope":  "Owner-confirmed current Android test APK receipt and Supabase persistence; no new execution by agent in this documentation task",
+                         "androidKeyboardUsabilityVerified":  true,
                          "android16KiBRuntimeVerified":  false,
-                         "splitDeliveryVerified":  false
-                     }
+                         "splitDeliveryVerified":  false,
+                         "independentArtifactChecksumScope":  "Earlier build verification covered unsigned AAB/test APK only; signed AAB checksum is owner-supplied, not freshly rehashed by agent"
+                     },
+    "moduleSizeScope":  "Measured from unsigned build AAB; signed AAB not re-inspected in this documentation task",
+    "outstandingItems":  [
+                             "Secure upload-keystore backup confirmation",
+                             "Google Play bundle validation and split delivery",
+                             "Actual 16KB runtime compatibility",
+                             "Final Play Console declarations and testing requirements",
+                             "Remove production acceptance test report",
+                             "Development journal after Google Play submission"
+                         ]
 }

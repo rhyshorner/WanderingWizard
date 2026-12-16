@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Owner-confirmed final acceptance and upload signing
+
+Recorded owner-confirmed current Galaxy S22 upgrade/startup/model/UI/keyboard/offline inference/relaunch and production report receipt/private persistence, exact six stored payload keys and successful POST metadata broadly consistent with published disclosures. Physical network failure/retry, receipt deletion and fresh install were accepted without further execution and remain explicitly unexecuted. Production report cleanup is still outstanding; earlier synthetic hosted cleanup is separate.
+
+Recorded owner-generated RSA2048 PKCS12 upload key,10000-day validity, Microsoft OpenJDK21.0.8 and SHA256withRSA/SHA-256 signing of the existing unsigned AAB. Owner supplied signed path/1,018,030,447-byte size/SHA256 and `jar verified.` result with expected self-signed/trust-chain/no-timestamp warnings. Added generic interactive-password signing reference and refreshed current release/reporting summaries. No credential/keystore/artifact access, new physical/hosted checks, rebuild, re-sign, upload, push or deployment. Documentation/JSON consistency and command syntax checks only; wider owner gates remain in the handover. Historical experiment/build results below are preserved.
+
 ## 2026-12-16 — Final configured Android candidate
 
 Built main9e40a4c using existing Package-Android.ps1 -BundleOnly -RequireConfiguredReporting, locked restore and installed SDK/JDK/model/native caches. SDK bundletool1.17.0 with explicit existing aapt2 validated AAB and generated the release-derived universal APK using only the existing ignored Android test key. No production key/signature/upload. Packaged assembly-store extraction/LZ4 inspection verified exact current App.dll, exact production reporting/amended policy resources and removed suggestions in both actual artifacts. Existing scripts passed16 ARM64 ELF/RELRO/model checks in each package, APK ZIP16KB/signature and identity0.2.0/code2/API31–36/security checks; model pack is install-time. Hash generation plus independent final rehash passed; exact measured values in docs/PLAY_ARTIFACTS.json.

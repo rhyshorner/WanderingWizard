@@ -41,7 +41,13 @@ This confirms owner activation of the health route/manual workflow; it does not 
 
 ## Remaining release checks
 
-Final16 December APK/AAB now contain the production settings and amended policy, verified directly from both package assembly stores; see [artifact manifest](../docs/PLAY_ARTIFACTS.json). Owner confirms amended policy publication and the final build task independently verified public HTTPS200/disclosures/contact. The new APK has not been installed or launched; physical Android voluntary reporting, actual POST metadata/precision,16KB runtime and Play split delivery remain unverified. No Android acceptance is inferred from backend/website/package evidence.
+Final16 December APK/AAB contain the production settings and amended policy, verified directly from both package assembly stores; see [artifact manifest](../docs/PLAY_ARTIFACTS.json). Owner confirms amended policy publication and the final build task independently verified public HTTPS200/disclosures/contact. Subsequent Android acceptance below is owner-confirmed, not inferred from backend/website/package evidence. Actual16KB runtime and Play split delivery remain unverified; production acceptance report cleanup is outstanding.
+
+## Final Galaxy S22 acceptance — owner confirmation
+
+Recorded16 December2026 without new agent device/hosted execution: upgrade installation, startup/model preparation, final UI/keyboard behavior, offline inference and application relaunch passed. Production reporting returned a successful receipt and Supabase database persistence was verified. Stored payload contained exactly `id`, `reason`, `comments`, `response`, `appVersion`, `modelVersion`. No report contents or personal network identifiers are recorded here.
+
+Owner inspected successful Android POST invocation metadata and found it broadly consistent with published disclosures. This does not establish all-request coordinate precision or a new privacy guarantee. **Physical network failure/retry, receipt deletion and fresh-install checks were accepted without further execution**; they are not executed tests or verified outcomes. The production acceptance report still requires removal; the earlier synthetic hosted reports above were already removed and are separate evidence.
 
 ## Published policy and observed metadata — owner confirmation
 
@@ -49,4 +55,4 @@ Recorded16 December2026: the original policy integration used website commit **5
 
 Owner inspected an anonymous external **GET returning HTTP405**, not a successful Android report. Confirmed fields: public IP, IP-derived country/state/city/postcode/time zone, JA3/JA4 TLS fingerprints, network organisation, client trust score, user agent, request identifiers and execution diagnostics. Latitude/longitude were null in that sample; this is not proof that all requests lack precise-location information. Only field categories are recorded, never actual client/network/fingerprint values.
 
-Owner confirms no external Log Drains, additional backup services or report exports, and infrastructure logs used solely for troubleshooting, security and service reliability. [Play preparation](../docs/store/GOOGLE_PLAY.md) now records supported approximate-location/identifier classifications, the published processor-term assessment and remaining precision/actual-Android-request uncertainty. No new hosted report was submitted or logs retrieved by this task.
+Owner confirms no external Log Drains, additional backup services or report exports, and infrastructure logs used solely for troubleshooting, security and service reliability. [Play preparation](../docs/store/GOOGLE_PLAY.md) records supported approximate-location/identifier classifications, the published processor-term assessment and remaining precision uncertainty. Subsequent successful Android POST inspection is recorded above; no new hosted report was submitted or logs retrieved by this documentation task.
