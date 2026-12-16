@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-16 — Google Play graphical upload assets
+
+Reused original green/gold wizard icon and feature graphic without visual changes; name/tagline/typography retained. Extended existing asset preparation script to assemble ignored artifacts/store/google-play, produce measured inventory/capture instructions and validate image formats/dimensions/size. Icon512x512 RGBA PNG15,648 bytes and feature1024x500 RGB PNG25,559 bytes passed; exact source/output hashes matched and finished graphics were visually inspected. Official Google asset requirements checked; basic phone limits and enhanced recommendation criteria documented separately.
+
+No suitable current final-build device captures were available: earlier S22 images show superseded UI, and headless reporting uses fake transport. No screenshots/responses fabricated; phone directory holds instructions for five genuine owner Play-installed captures, content review/provenance and upload. All four generated files ignored, original artwork/application/manifest/ignore rules unchanged, script and whitespace checks passed. No Android builds, device/key access, upload/deploy/push. Local script-policy restriction addressed with a child-process-only override.
+
 ## 2026-12-16 — Owner-confirmed final acceptance and upload signing
 
 Recorded owner-confirmed current Galaxy S22 upgrade/startup/model/UI/keyboard/offline inference/relaunch and production report receipt/private persistence, exact six stored payload keys and successful POST metadata broadly consistent with published disclosures. Physical network failure/retry, receipt deletion and fresh install were accepted without further execution and remain explicitly unexecuted. Production report cleanup is still outstanding; earlier synthetic hosted cleanup is separate.

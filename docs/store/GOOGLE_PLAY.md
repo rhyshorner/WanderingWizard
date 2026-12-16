@@ -26,6 +26,7 @@ Release notes0.2.0: “Original fantasy comparisons; Android keyboard-friendly m
 
 Assets:
 
+- Prepared upload directory: `artifacts/store/google-play/` (ignored). Run `scripts/Prepare-PlayAssets.ps1`; see [asset preparation and current screenshot gaps](GOOGLE_PLAY_ASSETS.md). Current icon/feature are reused unchanged; genuine final-build phone captures remain an owner action.
 - Icon: `assets/store/icon-512.png`, original512×512 PNG.
 - Feature: `assets/store/feature-1024x500-play.png`, same original artwork encoded as24-bit RGB without alpha. Reproduce using `scripts/Prepare-PlayAssets.ps1`.
 - Engineering captures: `docs/screenshots/play/` shows current compiled controls, including real-model chat. **These are headless Windows renders, not Android screenshots.** The reporting example uses a reserved test destination/fake transport. Current [physical S22 usability captures](../screenshots/android-usability/README.md) show general fantasy and corrected keyboard layout, excluding system bars/notification icons. Owner must review store suitability and capture configured real reporting before submission; never present test receipt evidence as live reporting.
