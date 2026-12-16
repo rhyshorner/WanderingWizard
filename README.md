@@ -23,17 +23,17 @@ The Wandering Wizard is an original fantasy-themed AI entertainment application 
   <img src="docs/screenshots/play/desktop-welcome.png" width="720" alt="Current desktop welcome layout with the green-and-gold wizard identity, privacy notice and question input" />
 </p>
 
-Current welcome UI, captured from actual compiled Avalonia controls using headless Skia on Windows. This is a genuine application render, rather than a native Windows session capture. [Desktop capture provenance](docs/screenshots/play/README.md).
+Current welcome UI, captured from compiled Avalonia controls using headless Skia on Windows. [Desktop capture provenance](docs/screenshots/play/README.md).
 
 ### Android on a physical device
 
 <p align="center">
-  <img src="docs/screenshots/android-usability/response.png" width="300" alt="Galaxy S22 showing a real locally generated fantasy reply, Copy and Report controls, and the question input" />
+  <img src="docs/screenshots/android-owner/browser-tabs.jpg" width="300" alt="Android app comparing too many browser tabs to a dragon's treasure chests, with Copy and Report controls" />
 </p>
 
-Genuine Galaxy S22 capture from 15 December 2026, showing a real CPU-generated reply. This earlier 0.2.0 build predates the final welcome and placeholder polish; it is historical device evidence. [Device capture provenance](docs/screenshots/android-usability/README.md).
+Existing Android capture from the owner's local store-asset collection, dated 16 December 2026. It shows the final placeholder styling and a completed on-device fantasy reply; the installation source and exact build hash were not recorded with the file. [Capture provenance](docs/screenshots/android-owner/README.md).
 
-For a fully current showcase, the remaining assets are native Windows welcome/chat captures and final Google Play-installed S22 welcome/chat captures. Compact headless renders are not Android screenshots. [Capture guidance](docs/store/GOOGLE_PLAY_ASSETS.md).
+The [visual inventory](docs/VISUAL_ASSETS.md) records additional welcome, chat, keyboard, branding and case study assets, including historical captures. Compact headless renders are not Android screenshots.
 
 ## Engineering highlights
 
