@@ -41,4 +41,12 @@ This confirms owner activation of the health route/manual workflow; it does not 
 
 ## Remaining release checks
 
-Current APK/AAB reporting remains unconfigured. Owner-approved developer/contact/endpoint/30-day/Supabase details are now in the prepared policy and Play disclosures. Policy approval/public hosting, final provider-log/Data safety review, future authorised app configuration/rebuild and physical-device voluntary reporting acceptance remain release gates. This check does not establish uptime or store readiness.
+Current APK/AAB reporting remains unconfigured; source reporting.json now contains the owner-authorised production endpoint/contact/30-day/policy values. The expanded metadata policy below needs a separately approved website update, and a future authorised rebuild/physical-device voluntary-report check remains required. No Android report acceptance is inferred from backend or website evidence.
+
+## Published policy and observed metadata — owner confirmation
+
+Recorded16 December2026: owner confirms website commit **5a1ae3f** pushed, Vercel production **Ready**, and successful public rendering at https://www.rhyshorner.com/wanderingwizard/privacy/. This published revision precedes the newly regenerated metadata expansion in this repository; the portfolio was not changed by this task.
+
+Owner inspected an anonymous external **GET returning HTTP405**, not a successful Android report. Confirmed fields: public IP, IP-derived country/state/city/postcode/time zone, JA3/JA4 TLS fingerprints, network organisation, client trust score, user agent, request identifiers and execution diagnostics. Latitude/longitude were null in that sample; this is not proof that all requests lack precise-location information. Only field categories are recorded, never actual client/network/fingerprint values.
+
+Owner confirms no external Log Drains, additional backup services or report exports, and infrastructure logs used solely for troubleshooting, security and service reliability. [Play preparation](../docs/store/GOOGLE_PLAY.md) now records supported approximate-location/identifier classifications, the published processor-term assessment and remaining precision/actual-Android-request uncertainty. No new hosted report was submitted or logs retrieved by this task.

@@ -1,5 +1,9 @@
 # Decisions
 
+## D017 — Authorised source reporting and evidence-based metadata declarations
+
+Owner publication/rendering confirmation and explicit configuration instruction authorise production reporting.json now; installed/collected APK/AAB remain unchanged and need a future configured rebuild/device check. New disclosure revision must be published separately before release. Use optional, non-ephemeral approximate-location/client-ID/diagnostic declarations from observed network/TLS/location metadata; operational troubleshooting/reliability falls within Google's Analytics purpose despite no app analytics SDK. Supabase's DPA covers associated logs under processor instructions, supporting the scoped service-provider sharing exception. Do not infer universal absence of precise location from one null-coordinate GET405, or Android acceptance from that request. Record no actual client metadata values.
+
 ## D016 — Privacy disclosures before application reporting activation
 
 Use the approved owner/contact and Supabase endpoint in policy/preparation, while keeping production reporting.json disabled until the revised policy is approved and publicly accessible. Separate entirely local inference from optional network reporting and provider connection/diagnostic processing. Thirty days is live-report expiry subject to cleanup/service availability, not a provider-wide deletion guarantee; Sydney is the database region, not universal processing residency. Proposed Play collection is optional, non-ephemeral for retained data, with final provider-log/location/ID and service-provider-exception assessment required before submission. No new processor retention period or legal guarantee is invented.

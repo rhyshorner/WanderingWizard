@@ -1,6 +1,6 @@
 {
-  "endpoint": null,
-  "developerContact": null,
+  "endpoint": "https://ioaeedofjucocjetdkmb.supabase.co/functions/v1/submit-report",
+  "developerContact": "rhyshorner@gmail.com",
   "retentionDays": 30,
-  "privacyPolicyUrl": null
+  "privacyPolicyUrl": "https://www.rhyshorner.com/wanderingwizard/privacy/"
 }
