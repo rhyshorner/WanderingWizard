@@ -1,5 +1,11 @@
 # Autonomous engineering record
 
+## 2026-12-17 — Permanent visual asset preservation
+
+Reused discovery rather than rescanning the repository. Preserved six valuable ignored Android JPEGs as tracked listing/case-study candidates under docs/store/assets/google-play/phone-screenshots. Full-resolution pixel and targeted metadata privacy checks passed; all copies are unchanged1080×2340 sources, 2,509,995 bytes total (largest522,959), with no newly introduced duplicate tracked image hashes. Existing canonical icon/feature/README conversation and historical evidence remain in place; no redundant copies, LFS or external hosting.
+
+Collection README records source mapping, observed0.2.0/fantasy-1/native versions, unknown uploaded set/package/device/install track, privacy review and existing regeneration/upload tooling. Permanent visual index now focuses on tracked branding/showcase/Play/portfolio/history sources, with detailed diagnostic discovery retained in earlier Git history. Updated screenshot/preparation provenance; README design, originals, application resource references, scripts and ignore behaviour retained. Targeted link/tracked-path/dimension/hash/whitespace/ignore checks passed; no application builds/test suites, image editing/generation, source deletion, website/infrastructure/security changes, push or deployment.
+
 ## 2026-12-17 — Comprehensive visual discovery and README selection
 
 Enumerated 23,079 files throughout tracked and ignored repository locations outside .git; 479 visual-format assets included 403 irrelevant dependencies/templates/build-cache resources. Measured 76 project-related files and SHA-256-deduplicated to 59 images; reviewed unique screenshot/preview candidates on five ignored contact sheets and strongest candidates at full resolution. Recorded canonical paths, purpose, dimensions, provenance, public suitability, duplicate groups, six presentation categories and Mermaid sources in docs/VISUAL_ASSETS.md. No new artwork or runtime captures generated.

@@ -4,13 +4,13 @@ The upload icon is an unchanged copy of `assets/store/icon-512.png`; the feature
 
 The icon has a full square background with no baked-in corner mask or drop shadow. Its RGBA alpha channel is present even though its pixels are opaque. The feature is RGB without an alpha channel. Visual review found the emblem, title and complete tagline readable, with margins and no clipped text. Play can crop promotional placements; review its upload previews before publishing.
 
-## Phone screenshots — owner captures required
+## Phone screenshots — preserved candidates
 
-`phone-screenshots/` intentionally contains instructions only until current captures are supplied. No suitable final-build phone screenshots were available for this preparation; no screenshots or responses were fabricated.
+The original preparation produced instructions only. Later discovery found eight existing Android JPEGs in ignored upload storage. Seven useful captures are now preserved through the [tracked candidate collection](assets/google-play/README.md), including the existing README conversation image. The collection records source filenames, dimensions, version evidence and privacy review. Exact installed package/track and actual listing usage remain unconfirmed; no uploaded set is inferred.
 
 Existing physical captures in `docs/screenshots/android-usability/` are genuine but show the earlier APK (`b44e388f…`), suggested prompts and/or the older placeholder appearance. They remain historical evidence, not current upload files. `docs/screenshots/android-s22/` is older still. `docs/screenshots/play/` contains headless Windows renders, including a report preview with fake transport; these were excluded. Owner-confirmed acceptance of the final APK does not supply screenshot files or prove installation from Google Play.
 
-After the owner-approved internal-testing upload, install the correct **Google Play-delivered** build on the Galaxy S22 and take 4–6 portrait captures, ideally these five:
+The existing collection meets the current README presentation needs. For a future separately authorised listing update that requires fresh Google Play-delivered evidence, the original five-screen capture plan remains a reference:
 
 | Filename | Capture | Suggested alt text (review against actual image) |
 | --- | --- | --- |
