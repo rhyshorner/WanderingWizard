@@ -1,5 +1,7 @@
 # Architecture
 
+Future design: [proposed post-launch Normal Chat roadmap](../roadmap/POST_LAUNCH_ROADMAP.md) — not authorised for implementation; requires successful public production release and explicit subsequent owner approval.
+
 0.2.0 adds only explicitly confirmed HTTPS reporting beside the local inference path: shared UI → bounded ContentReport → HttpReportSender → developer-configured Reports receiver/private storage. Ordinary generation never calls the sender. Core adds input/output guards with a rolling holdback and Android checks extraction space. Full offline privacy is bundled. See [REPORTING.md](../REPORTING.md); baseline architecture detail follows. No native integration or model change.
 
 The solution separates a small domain library from the native adapter and UI. Core contains personality configuration, ChatML formatting, input validation, safety phrase handling, completed conversation pairs and model manifest/hash verification. Inference owns LLamaSharp weights and a fresh bounded context per request. App owns shared Avalonia controls and marshals streaming chunks to the dispatcher. Windows and Android hosts provide startup, model location and lifecycle integration. Evaluate and test projects are developer tools.

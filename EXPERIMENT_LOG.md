@@ -1,5 +1,9 @@
 # Autonomous engineering record
 
+## 2026-12-17 — Proposed post-launch Normal Chat roadmap
+
+Created docs/roadmap/POST_LAUNCH_ROADMAP.md with prominent unauthorised/proposed status and mandatory public-production-plus-subsequent-owner-approval gate. Inspected actual Conversation.cs, LlamaGenerator.cs, MainView and Android lifecycle/manifest boundaries to distinguish existing coupling/in-memory behaviour from proposed modes, SQLite history, entitlement and Android-only billing. Captured phases0–10, capability matrix, free/premium matrix, crash-safe reserved/charged/recovered trial protocol, offline ownership versus confirmed loss, client-only verification trade-offs, privacy/report compatibility, physical acceptance, rollout/metrics, risks/owner decisions and preliminary13–25-day estimate. Official Google billing security/integration/lifecycle sources informed limitations; requirements must be rechecked at implementation. Added a concise link to architecture documentation, with no speculative README expansion. Local links/phase numbering/status/fences/whitespace checked; no builds/test suites, source/dependency/model/configuration/backend/product changes, deployment/publication or push.
+
 ## 2026-12-17 — Permanent visual asset preservation
 
 Reused discovery rather than rescanning the repository. Preserved six valuable ignored Android JPEGs as tracked listing/case-study candidates under docs/store/assets/google-play/phone-screenshots. Full-resolution pixel and targeted metadata privacy checks passed; all copies are unchanged1080×2340 sources, 2,509,995 bytes total (largest522,959), with no newly introduced duplicate tracked image hashes. Existing canonical icon/feature/README conversation and historical evidence remain in place; no redundant copies, LFS or external hosting.
